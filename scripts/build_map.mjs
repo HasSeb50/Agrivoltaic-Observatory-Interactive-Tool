@@ -11,7 +11,7 @@ const HIGHLIGHT = { Austria: "AT", Czechia: "CZ", France: "FR", Germany: "DE", S
 const inEurope = ([lon, lat]) => lon > -12 && lon < 40 && lat > 34 && lat < 71;
 
 const W = 760, H = 640;
-const projection = geoConicConformal().rotate([-8, 0]).center([0, 45.5]).parallels([40, 52]).scale(1500).translate([W / 2, H / 2]).clipExtent([[-5, -5], [W + 5, H + 5]]); // clip to the visible frame: smaller file
+const projection = geoConicConformal().rotate([-8, 0]).center([0, 45.5]).parallels([40, 52]).scale(1500).translate([W / 2, H / 2]);
 const path = geoPath(projection).digits(1);
 
 const countries = [];
