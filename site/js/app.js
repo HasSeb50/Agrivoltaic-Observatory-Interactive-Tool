@@ -38,7 +38,8 @@ const EXAMPLES = [
 const st = {
   route: { view: "home" }, q: "", scopeAll: true, results: null,
   sf: { types: new Set(), areas: new Set() },           // search filters
-  rf: { areas: new Set(), ver: "all", scope: "all" },   // requirement filters
+  rf: { ver: "all", scope: "all" },                    // requirement filters
+  topic: null,                                          // selected assessment area (left tabs)
   tf: "all", metric: "", focus: null, compare: new Set(CODES), openCrit: new Set(), laneSel: null,
 };
 
@@ -47,7 +48,7 @@ const verBadge = (v) => `<span class="badge ${VER[v]?.[1] || "b-grey"}" title="Q
 const cell = (v) => (v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
-const pctYes = (code) => { const v = corpus.matrix.map((r) => r.values[code]); return `${v.filter((x) => x === "yes").length}/${v.length}`; };
+const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
 
 function parseHash() {
   const [path, qs = ""] = location.hash.replace(/^#/, "").split("?");
@@ -57,42 +58,65 @@ function parseHash() {
   if (["compare", "timeline", "about"].includes(p[0])) return { view: p[0], focus: params.get("focus") };
   return { view: "home" };
 }
+const isBool = (r) => Object.values(r.values).some((v) => v === "yes" || v === "no");
+const rowsOf = (area) => corpus.matrix.filter((r) => r.area === area);
+const BOOL_N = corpus.matrix.filter(isBool).length;
+function topicStat(area, code) { const rs = rowsOf(area).filter(isBool); return { y: rs.filter((r) => r.values[code] === "yes").length, n: rs.length }; }
+const shade = (f) => { const a = [222, 237, 240], b = [10, 107, 124]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",")})`; };
 const go = (h) => { if (location.hash === h) onRoute(); else location.hash = h; };
 
-// ---------- map ----------
+// ---------- map + topics ----------
 function renderMap() {
   const sel = st.route.view === "country" ? st.route.code : null;
   const metric = st.metric && corpus.matrix.find((r) => r.id === st.metric);
+  const topicRows = st.topic ? rowsOf(st.topic).filter(isBool) : [];
+  const byTopic = st.topic && !metric && topicRows.length;
   const paths = mapData.countries.map((c) => {
     if (!c.code) return `<path d="${c.d}"></path>`;
-    let cls = "apv";
+    let cls = "apv", style = "";
     if (metric) { const v = metric.values[c.code]; cls += v === "yes" ? " m-yes" : v === "no" ? " m-no" : v === "not_researched" ? " m-na" : " m-text"; }
+    else if (byTopic) { const t = topicStat(st.topic, c.code); style = ` style="fill:${shade(t.y / t.n)}"`; }
     if (c.code === sel) cls += " sel";
-    return `<path class="${cls}" d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
+    return `<path class="${cls}"${style} d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
   }).join("");
-  const labels = mapData.countries.filter((c) => c.code).map((c) => `<text x="${c.c[0]}" y="${c.c[1]}">${c.code}</text>`).join("");
+  const labels = mapData.countries.filter((c) => c.code).map((c) => {
+    const sub = byTopic ? (({ y, n }) => `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${y}/${n}</tspan>`)(topicStat(st.topic, c.code)) : "";
+    return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
+  }).join("");
   $("#mapTip").hidden = true;
   $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
   $("#mapLegend").innerHTML = metric
     ? `<span><i style="background:#6fbf8f"></i>Yes</span><span><i style="background:#e2c98b"></i>No</span><span><i style="background:#8fb3de"></i>Other / varies</span><span><i style="background:#c9d0d3"></i>Not researched</span>`
-    : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
+    : byTopic
+      ? `<span class="grad"><b>None</b><i></i><b>All</b></span><span>Share of the topic’s criteria answered “Yes”</span>`
+      : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
+  $("#mapTitle").textContent = st.route.view === "country" ? C[st.route.code].name : "Click a country";
+  $("#mapSub").textContent = metric ? `Colour: ${metric.label}` : byTopic ? `Colour: ${AREAS[st.topic]} coverage` : st.topic ? `${AREAS[st.topic]}: no matrix criteria` : "";
+  $("#countryChips").innerHTML = CODES.map((c) => `<button class="chip ${c === sel ? "on" : ""}" data-act="goto" data-v="${c}">${esc(C[c].name)}</button>`).join("");
 }
-function initMapControls() {
-  const opts = ['<option value="">Select a criterion…</option>'];
-  let area = "";
-  for (const r of corpus.matrix) {
-    if (r.area !== area) { if (area) opts.push("</optgroup>"); opts.push(`<optgroup label="${esc(AREAS[r.area])}">`); area = r.area; }
-    opts.push(`<option value="${r.id}">${esc(r.label)}</option>`);
+
+function renderTopics() {
+  const out = ['<h2 class="th">Topics</h2>', `<button class="topic ${st.topic ? "" : "on"}" data-act="topic" data-v="" aria-pressed="${!st.topic}">All topics<small>full overview</small></button>`];
+  for (const a of AREA_KEYS) {
+    const rs = rowsOf(a), on = st.topic === a;
+    out.push(`<button class="topic ${on ? "on" : ""}" data-act="topic" data-v="${a}" aria-pressed="${on}">${esc(AREAS[a])}<small>${rs.length ? rs.length + (rs.length === 1 ? " criterion" : " criteria") : "see deep-dive"}</small></button>`);
+    if (on && rs.length) {
+      out.push(`<div class="crits"><div class="lbl">Colour map by</div><button class="crit ${st.metric ? "" : "on"}" data-act="metric" data-v="">Topic coverage</button>${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
+    }
   }
-  opts.push("</optgroup>");
-  $("#metric").innerHTML = opts.join("");
-  $("#metric").addEventListener("change", (e) => { st.metric = e.target.value; renderMap(); });
+  $("#topics").innerHTML = out.join("");
+}
+
+function initMapControls() {
   const map = $("#map"), tip = $("#mapTip");
   map.addEventListener("mousemove", (e) => {
     const t = e.target.closest("[data-code]");
     if (!t) { tip.hidden = true; return; }
     const code = t.dataset.code, r = st.metric && corpus.matrix.find((x) => x.id === st.metric);
-    tip.textContent = C[code].name + (r ? `: ${r.values[code] === "not_researched" ? "not researched" : r.values[code]}` : "");
+    let extra = "";
+    if (r) extra = `: ${r.values[code] === "not_researched" ? "not researched" : r.values[code]}`;
+    else if (st.topic && rowsOf(st.topic).some(isBool)) { const { y, n } = topicStat(st.topic, code); extra = `: ${y}/${n} criteria`; }
+    tip.textContent = C[code].name + extra;
     const b = map.parentElement.getBoundingClientRect();
     tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.hidden = false;
   });
@@ -102,29 +126,40 @@ function initMapControls() {
   map.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
 }
 
+const topicBanner = () => st.topic ? `<div class="note">Topic: <strong>${esc(AREAS[st.topic])}</strong> <button class="chip" data-act="topic" data-v="" style="margin-left:6px">Show all topics</button></div>` : "";
+
+function topicSummary(a) {
+  const rs = rowsOf(a);
+  if (!rs.length) return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">The comparison matrix has no criteria for this topic. Open a country to read its ${esc(AREAS[a].toLowerCase())} text in the Deep-dive tab.</p></div>`;
+  const body = rs.map((r) => `<tr><th scope="row" title="${esc(r.question)}">${esc(r.label)}</th>${CODES.map((c) => `<td class="c">${cell(r.values[c])}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">All five countries side by side. Click a country on the map for its detail.</p>
+  <div class="tablewrap"><table class="matrix small"><thead><tr><th></th>${CODES.map((c) => `<th class="c"><a href="#/country/${c}/requirements">${c}</a></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+  <p style="margin:10px 0 0"><a href="#/compare">Open the full comparison →</a></p></div>`;
+}
+
 // ---------- panel views ----------
 function home() {
-  return `
+  return `${st.topic ? topicSummary(st.topic) : ""}
   <div class="card hero">
     <h1>Agrivoltaic policy &amp; regulation, country by country</h1>
     <p class="lede">Select a country on the map, or search in plain language across all five: Austria, Czechia, France, Germany and Spain. Each profile covers legal definitions, targets, subsidies, technical and agronomic rules, permitting, energy market access and enforcement.</p>
     <div class="examples" aria-label="Example questions">${EXAMPLES.map((e) => `<button class="chip" data-act="example" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
     <div class="cta">
-      <a href="#/compare"><strong>Compare countries</strong><span>Side-by-side matrix of ${corpus.matrix.length} criteria</span></a>
+      <a href="#/compare"><strong>Compare countries</strong><span>Side-by-side matrix of ${BOOL_N} criteria</span></a>
       <a href="#/timeline"><strong>Policy timeline</strong><span>${corpus.timeline.length} legislative events, 2013–2027</span></a>
       <a href="#/about"><strong>About &amp; method</strong><span>Sources, limitations, how to read “verifiable”</span></a>
     </div>
   </div>
-  <div class="card">
+  ${st.topic ? "" : `<div class="card">
     <h2>At a glance</h2>
-    <p class="lede">Number of the ${corpus.matrix.length} matrix criteria answered “Yes” (a rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
+    <p class="lede">Number of the ${BOOL_N} yes/no matrix criteria answered “Yes” (a rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
     <div class="glance">${CODES.map((c) => `<a class="row" href="#/country/${c}" style="text-decoration:none;color:inherit"><span><strong>${esc(C[c].name)}</strong></span><span class="v badge b-type">${pctYes(c)}</span></a>`).join("")}</div>
-  </div>`;
+  </div>`}`;
 }
 
 function glance(code) {
   let area = "", h = '<div class="glance">';
-  for (const r of corpus.matrix) {
+  for (const r of corpus.matrix.filter((x) => !st.topic || x.area === st.topic)) {
     if (r.area !== area) { area = r.area; h += `<div class="area">${esc(AREAS[area])}</div>`; }
     const f = r.flags?.[code];
     h += `<div class="row"><span title="${esc(r.question)}">${esc(r.label)}</span><span class="v">${cell(r.values[code])}${f ? `<span class="matrix"><span class="flag" title="${esc(f)}">⚑</span></span>` : ""}</span></div>`;
@@ -146,24 +181,22 @@ function overview(code) {
   const flagged = corpus.matrix.some((r) => r.flags?.[code]);
   return `<h2>Assessment</h2>${paras.map((p, i) => `<p data-id="disc-${code.toLowerCase()}-${i}">${esc(p)}</p>`).join("") || "<p>No assessment available.</p>"}
     <h2 style="margin-top:22px">Criteria at a glance</h2>
-    <p class="lede">Hover a label for the full question. Full definitions are in the <a href="#/about">method notes</a>.</p>${glance(code)}
+    <p class="lede">Hover a label for the full question. Full definitions are in the <a href="#/about">method notes</a>.</p>${topicBanner()}${glance(code)}
     ${flagged ? '<div class="note"><span class="matrix"><span class="flag">⚑</span></span> The matrix value differs from the report’s own country text. See the flagged item and check the deep-dive.</div>' : ""}`;
 }
 
 function requirements(code) {
   const all = corpus.requirements.filter((r) => r.country === code);
   const f = st.rf;
-  const list = all.filter((r) => (!f.areas.size || f.areas.has(r.area)) && (f.ver === "all" || r.verifiable === f.ver) && (f.scope === "all" || r.scope === f.scope));
-  const present = AREA_KEYS.filter((a) => all.some((r) => r.area === a));
-  const chips = present.map((a) => `<button class="chip ${f.areas.has(a) ? "on" : ""}" data-act="rf-area" data-v="${a}">${esc(AREAS[a])}</button>`).join("");
+  const list = all.filter((r) => (!st.topic || r.area === st.topic) && (f.ver === "all" || r.verifiable === f.ver) && (f.scope === "all" || r.scope === f.scope));
   const scopes = [...new Set(all.map((r) => r.scope))];
-  let h = `<p class="lede">${all.length} requirements listed in the report. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
+  let h = `<p class="lede">${all.length} requirements listed in the report for this country. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
+  ${topicBanner()}
   <div class="filters">
-    <div class="grp"><span class="lbl">Area</span>${chips}</div>
     <div class="grp"><span class="lbl">Verifiable</span><span class="seg">${[["all", "All"], ["yes", "Yes"], ["no", "No"], ["conditional", "Conditional"]].map(([k, l]) => `<button class="${f.ver === k ? "on" : ""}" data-act="rf-ver" data-v="${k}">${l}</button>`).join("")}</span></div>
     ${scopes.length > 1 ? `<div class="grp"><span class="lbl">Type</span><select data-act="rf-scope" aria-label="Rule type"><option value="all">All</option>${scopes.map((s) => `<option value="${s}" ${f.scope === s ? "selected" : ""}>${SCOPE[s][0]}</option>`).join("")}</select></div>` : ""}
   </div>`;
-  if (!list.length) return h + '<div class="empty">No requirements match these filters.</div>';
+  if (!list.length) return h + (st.topic && !all.some((r) => r.area === st.topic) ? `<div class="empty">The report lists no requirement entries for ${esc(AREAS[st.topic].toLowerCase())} in ${esc(C[code].name)}. <a href="#/country/${code}/deep-dive">Read the deep-dive text →</a></div>` : '<div class="empty">No requirements match these filters.</div>');
   for (const a of AREA_KEYS) {
     const rs = list.filter((r) => r.area === a); if (!rs.length) continue;
     h += `<div class="areahead">${esc(AREAS[a])}</div>` + rs.map(reqCard).join("");
@@ -189,11 +222,12 @@ function timeline(code) {
 
 function deepDive(code) {
   const secs = corpus.sections.filter((s) => s.country === code);
-  let h = '<p class="lede">Full text of the country analysis, organised by assessment area.</p>';
+  let h = '<p class="lede">Full text of the country analysis, organised by assessment area.</p>' + topicBanner();
   for (const a of AREA_KEYS) {
+    if (st.topic && a !== st.topic) continue;
     const ss = secs.filter((s) => s.area === a); if (!ss.length) continue;
     const ids = ss.map((s) => s.id).join(" ");
-    h += `<details class="dd" data-ids="${ids}" ${st.route.focus && ids.includes(st.route.focus.replace(/-p\d+(-\d+)?$/, "")) ? "open" : ""}><summary>${esc(AREAS[a])}</summary><div class="body">`;
+    h += `<details class="dd" data-ids="${ids}" ${(st.topic === a) || (st.route.focus && ids.includes(st.route.focus.replace(/-p\d+(-\d+)?$/, ""))) ? "open" : ""}><summary>${esc(AREAS[a])}</summary><div class="body">`;
     for (const s of ss) {
       if (ss.length > 1 && s.heading.toLowerCase() !== AREAS[a].toLowerCase().replace(/s$/, "") && !/^(legal definitions|technical requirements|agronomic requirements)$/i.test(s.heading)) h += `<h5>${esc(s.heading)}</h5>`;
       s.paragraphs.forEach((p, i) => (h += `<p data-sid="${s.id}-p${i}">${esc(p)}</p>`));
@@ -303,6 +337,7 @@ function renderPanel() {
   $("#panel").innerHTML = h;
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === (r.view === "country" ? "home" : r.view)));
   $(".layout").classList.toggle("wide", ["compare", "timeline", "about"].includes(r.view) && !st.q);
+  renderTopics();
   renderScopeChips();
   applyFocus();
 }
@@ -369,8 +404,10 @@ document.addEventListener("click", (e) => {
   if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
   if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }
   if (act === "sf-area") { toggle(st.sf.areas, v); runSearch(); return; }
-  if (act === "rf-area") toggle(st.rf.areas, v);
-  else if (act === "rf-ver") st.rf.ver = v;
+  if (act === "topic") { st.topic = v || null; st.metric = ""; renderMap(); renderTopics(); renderPanel(); return; }
+  if (act === "metric") { st.metric = v; renderMap(); renderTopics(); return; }
+  if (act === "goto") { go(`#/country/${v}`); return; }
+  if (act === "rf-ver") st.rf.ver = v;
   else if (act === "tf") st.tf = v;
   else if (act === "cmp") { toggle(st.compare, v); if (!st.compare.size) st.compare.add(v); }
   else if (act === "crit") toggle(st.openCrit, v);

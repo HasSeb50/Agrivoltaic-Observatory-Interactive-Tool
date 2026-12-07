@@ -36,17 +36,16 @@
 </header>
 
 <main id="main" class="layout">
-  <aside class="mapcol" id="mapcol" aria-label="Map of covered countries">
+  <nav class="topics" id="topics" aria-label="Topics"></nav>
+  <section class="mapcol" id="mapcol" aria-label="Map of covered countries">
     <div class="mapcard">
-      <div class="maphead">
-        <label for="metric">Colour map by</label>
-        <select id="metric"></select>
-      </div>
+      <div class="maphead"><strong id="mapTitle">Select a country</strong><span id="mapSub"></span></div>
       <div id="map" class="map"></div>
+      <div id="countryChips" class="cchips"></div>
       <div id="mapLegend" class="legend"></div>
       <div id="mapTip" class="tip" hidden></div>
     </div>
-  </aside>
+  </section>
   <section class="panel" id="panel" aria-live="polite"></section>
 </main>
 
