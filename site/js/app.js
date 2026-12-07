@@ -1,4 +1,4 @@
-import { Search, highlight } from "./search.js?v=__V__";
+import { Search, highlight, norm } from "./search.js?v=__V__";
 
 const BASE = new URL("../", import.meta.url);
 const $ = (s, r = document) => r.querySelector(s);
@@ -37,7 +37,7 @@ const EXAMPLES = [
 
 // ---------- state ----------
 const st = {
-  route: { view: "home" }, q: "", scopeAll: true, results: null,
+  route: { view: "home" }, q: "", scopeAll: true, results: null, shown: 10, lastQ: "",
   sf: { types: new Set(), areas: new Set() },           // search filters
   rf: { ver: "all", scope: "all" },                    // requirement filters
   topic: null,                                          // selected assessment area (left tabs)
@@ -359,13 +359,15 @@ function searchView() {
   const scopeLabel = st.route.view === "country" && !st.scopeAll ? C[st.route.code].name : "all countries";
   const typeChips = Object.entries(TYPE).map(([k, l]) => `<button class="chip ${st.sf.types.has(k) ? "on" : ""}" data-act="sf-type" data-v="${k}">${l}</button>`).join("");
   const areaChips = AREA_KEYS.map((a) => `<button class="chip ${st.sf.areas.has(a) ? "on" : ""}" data-act="sf-area" data-v="${a}">${esc(AREAS[a])}</button>`).join("");
+  const shown = R ? R.results.slice(0, st.shown) : [];
   let h = `<div class="card"><div class="country-head"><h2>Results for “${esc(q)}”</h2><button class="chip" data-act="clear">✕ Clear search</button></div>
-  <p class="lede">${R ? `${R.results.length} result${R.results.length === 1 ? "" : "s"} in ${esc(scopeLabel)} · ${R.mode === "hybrid" ? "semantic + keyword" : "keyword"} ranking` : "Searching…"}</p>
+  <p class="lede">${R ? `${R.results.length > st.shown ? `Showing ${st.shown} of ${R.results.length} results` : `${R.results.length} result${R.results.length === 1 ? "" : "s"}`} in ${esc(scopeLabel)} · ${R.mode === "hybrid" ? "semantic + keyword" : "keyword"} ranking` : "Searching…"}</p>
   <div class="filters"><div class="grp"><span class="lbl">Type</span>${typeChips}</div><div class="grp"><span class="lbl">Area</span>${areaChips}</div></div>`;
+  if (R?.suggestion && R.suggestion !== norm(q)) h += `<div class="note">Did you mean <button class="chip" data-act="example" data-q="${esc(R.suggestion)}">${esc(R.suggestion)}</button>?</div>`;
   if (R && search.state !== "ready" && search.state !== "unavailable" && search.state !== "error") h += '<div class="note">Semantic search is still loading; showing keyword results for now. They will refresh automatically.</div>';
   if (R && search.state === "unavailable") h += '<div class="note">Keyword search only: the semantic model is not included in this build.</div>';
   if (R && !R.results.length) h += '<div class="empty">No matches. Try different wording, remove filters, or search all countries.</div>';
-  for (const { doc: d, rel } of R?.results || []) {
+  for (const { doc: d, rel } of shown) {
     const tab = TAB_FOR[d.type];
     const href = d.country === "ALL" ? `#/compare?focus=${d.id}` : `#/country/${d.country}/${tab}?focus=${d.id}`;
     const long = d.text.length > 420;
@@ -374,6 +376,7 @@ function searchView() {
     h += `<article class="res"><div class="meta"><span class="badge b-type">${TYPE[d.type]}</span><span class="badge b-grey">${esc(countryName(d.country))}</span>${d.area ? `<span class="badge b-grey">${esc(AREAS[d.area])}</span>` : ""}${req ? verBadge(req.verifiable) : ""}<span class="rel" title="Relative relevance"><i style="width:${Math.round(rel * 100)}%"></i></span></div>
     <h4>${esc(d.title)}</h4>${d.sub ? `<div class="tr">${esc(d.sub)}</div>` : ""}<p>${body}</p><a class="go" href="${href}">Open in context →</a></article>`;
   }
+  if (R && R.results.length > st.shown) h += `<div class="more"><button class="chip" data-act="more">Show ${Math.min(10, R.results.length - st.shown)} more <span class="src">(${R.results.length - st.shown} remaining)</span></button></div>`;
   return h + "</div>";
 }
 
@@ -426,6 +429,7 @@ async function runSearch() {
   const my = ++seq;
   if (!st.q.trim()) { st.results = null; renderPanel(); return; }
   if (search.state === "idle") search.loadModel();
+  if (st.q !== st.lastQ) { st.shown = 10; st.lastQ = st.q; }
   const scope = { types: st.sf.types, areas: st.sf.areas };
   if (st.route.view === "country" && !st.scopeAll) scope.country = st.route.code;
   const res = await search.search(st.q, scope);
@@ -454,6 +458,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const v = t.dataset.v, act = t.dataset.act, toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
   if (act === "example") { $("#q").value = t.dataset.q; st.q = t.dataset.q; runSearch(); $("#q").focus(); return; }
+  if (act === "more") { st.shown += 10; const y = window.scrollY; renderPanel(); window.scrollTo({ top: y }); return; }
   if (act === "clear") { $("#q").value = ""; st.q = ""; st.results = null; renderPanel(); return; }
   if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
   if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }

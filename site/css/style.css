@@ -174,3 +174,4 @@ a.ev{text-decoration:none;color:inherit}a.ev:hover b{color:var(--teal-d)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .changelog{margin:0;padding-left:18px}.changelog li{margin:0 0 6px;font-size:14px}
 .req .src a{color:inherit;text-decoration:underline}
+.more{margin-top:12px;text-align:center}

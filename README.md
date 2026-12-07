@@ -14,9 +14,11 @@ a policy timeline, and natural-language search that runs entirely in the visitor
 | `scripts/` | Build scripts that turn `data/` into `site/data/`. |
 
 ## Updating content
-1. Edit the JSON files in `data/` (`requirements.json`, `timeline.json`, `matrix.json`; `sections.json`, `discussion.json`, `references.json` are produced from the report by `npm run build:text`).
-2. Run `npm run build:index` (recomputes the search index and fingerprints).
-3. Commit and push. GitHub Pages republishes automatically.
+1. Edit a file in `data/` (`requirements.json`, `timeline.json`, `matrix.json`, `references.json`, `sections.json`, `discussion.json`). This works directly on github.com (pencil icon, then "Commit changes").
+2. That is all. On every push, the deploy workflow rebuilds the search index from `data/` and republishes the site (about 2 minutes). If a file has a JSON syntax error, the run fails in the Actions tab and the live site stays unchanged.
+3. Add a line to `site/data/changelog.json` so the site shows what changed.
+
+To preview locally instead, run `npm run build:index` and `npm run serve`.
 
 ## First-time setup
 ```bash

@@ -15,8 +15,22 @@ const SYN = {
   restoration: ["dismantling", "decommissioning", "reclamation"], fine: ["penalty", "penalties"], penalty: ["fine", "fines", "penalties"],
   yield: ["production", "harvest"], coverage: ["cover", "covered"], definition: ["defined", "defines"],
   tender: ["auction", "bid"], tariff: ["premium", "remuneration"], cap: ["common agricultural policy", "direct payments"],
+  money: ["funding", "grant", "subsidy", "payment", "income"], pay: ["payment", "cost", "guarantee", "financial"], paid: ["payment", "cost"], payment: ["pay", "funding", "premium"],
+  farmer: ["agricultural", "farm", "agriculture"], farm: ["agricultural", "agriculture", "farmer"], farmland: ["agricultural", "land", "soil"], agriculture: ["farm", "farmer"],
+  rent: ["lease", "tenancy", "ownership", "land"], lease: ["rent", "tenancy", "ownership"],
+  shade: ["shading", "light", "radiation", "sunlight"], shadow: ["shading", "light", "radiation"], sunlight: ["light", "radiation", "shading"], light: ["radiation", "shading"],
+  law: ["act", "legislation", "decree", "regulation"], rule: ["requirement", "regulation", "condition"], violation: ["noncompliance", "penalty", "sanction"], breach: ["noncompliance", "penalty", "sanction"], break: ["noncompliance", "penalty"],
+  connection: ["grid", "connect", "connected"], grid: ["connection", "network"],
   monitoring: ["inspection", "control", "compliance", "reports"], inspection: ["monitoring", "control"],
 };
+
+// multi-word expressions that map to the vocabulary used in the report
+const PHRASES = [
+  [/end of (life|use|operation|the project)|after (use|operation)/, ["decommissioning", "dismantling", "restoration", "removal"]],
+  [/who (pays|is paying|bears)|pay for/, ["guarantee", "cost", "payment"]],
+  [/building permit|construction permit/, ["building", "permit", "authorisation"]],
+  [/crop loss|lower yield|yield (falls|drops|decline)|drop in yield/, ["yield", "loss", "reference"]],
+];
 
 export const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 export function stem(w) {
@@ -29,6 +43,22 @@ export function stem(w) {
 }
 export function tokens(s, { keepStop = false } = {}) {
   return (norm(s).match(/[a-z0-9]+/g) || []).filter((w) => keepStop || !STOP.has(w)).map(stem);
+}
+
+// Damerau-Levenshtein (adjacent swaps count as one typo); gives up early once above `max`.
+function editDistance(a, b, max) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j), pp = null;
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let min = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      cur[j] = v; if (v < min) min = v;
+    }
+    if (min > max) return max + 1;
+    pp = prev; prev = cur;
+  }
+  return prev[b.length];
 }
 
 export class Search {
@@ -55,12 +85,35 @@ export class Search {
       m.forEach((_, t) => this.df.set(t, (this.df.get(t) || 0) + 1));
     }
     this.avg = this.len.reduce((a, b) => a + b, 0) / this.docs.length;
+    // vocabulary of whole words, used for "did you mean" hints
+    this.vocab = new Map();
+    for (const d of this.docs) for (const w of norm(d.title + " " + d.kw).match(/[a-z]{4,}/g) || []) this.vocab.set(w, (this.vocab.get(w) || 0) + 1);
+  }
+
+  /** If the query contains a word that is not in the corpus but is one or two typos away from one that is, return the corrected query. */
+  suggest(q) {
+    let changed = false;
+    const fixed = norm(q).replace(/[a-z]{4,}/g, (w) => {
+      if (this.vocab.has(w) || STOP.has(w) || SYN[w] || SYN[stem(w)] || this.df.has(stem(w))) return w;
+      const maxD = w.length <= 5 ? 1 : 2;
+      let best = null, bd = 99, bc = 0;
+      for (const [v, c] of this.vocab) {
+        if (Math.abs(v.length - w.length) > maxD) continue;
+        const d = editDistance(w, v, maxD);
+        if (d < bd || (d === bd && c > bc)) { best = v; bd = d; bc = c; }
+      }
+      if (best && bd <= maxD) { changed = true; return best; }
+      return w;
+    });
+    return changed ? fixed : null;
   }
 
   #queryTerms(q) {
     const base = tokens(q);
     const terms = new Map(base.map((t) => [t, 1]));
-    for (const w of norm(q).match(/[a-z]+/g) || []) for (const s of SYN[w] || []) for (const t of tokens(s)) if (!terms.has(t)) terms.set(t, 0.4);
+    const nq = norm(q);
+    for (const w of nq.match(/[a-z]+/g) || []) for (const s of SYN[w] || SYN[stem(w)] || []) for (const t of tokens(s)) if (!terms.has(t)) terms.set(t, 0.4);
+    for (const [re, syn] of PHRASES) if (re.test(nq)) for (const s of syn) for (const t of tokens(s)) if (!terms.has(t)) terms.set(t, 0.4);
     return terms;
   }
 
@@ -150,7 +203,7 @@ export class Search {
       }
       sem.sort((a, b) => b[1] - a[1]);
       const top = sem[0]?.[1] ?? 0;
-      sem = sem.filter(([, s]) => s >= Math.max(0.5, top - 0.07)).slice(0, 25);
+      sem = sem.filter(([, s]) => s >= Math.max(0.5, top - 0.07)).slice(0, 40);
     }
 
     // weighted reciprocal-rank fusion
@@ -160,11 +213,11 @@ export class Search {
       e.score += w / (20 + r); e[key] = s; fused.set(i, e);
     });
     add(sem, 1, "sem"); add(kw, semantic ? 0.35 : 1, "kw");
-    const ranked = [...fused.values()].sort((a, b) => b.score - a.score).slice(0, 25);
+    const ranked = [...fused.values()].sort((a, b) => b.score - a.score).slice(0, 40);
     const best = ranked[0]?.score || 1;
     return {
       mode: semantic ? "hybrid" : "keyword",
-      terms: [...this.#queryTerms(q).keys()],
+      terms: [...this.#queryTerms(q).keys()], suggestion: this.suggest(q),
       results: ranked.map((e) => ({ doc: this.docs[e.i], rel: e.score / best, sem: e.sem, kw: e.kw })),
     };
   }

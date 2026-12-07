@@ -1,4 +1,4 @@
-# Publishes the contents of ./site to GitHub Pages on every push to main.
+# Publishes ./site to GitHub Pages on every push to main. The search index is rebuilt from data/*.json first.
 name: Deploy site
 on:
   push:
@@ -19,6 +19,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install build tools
+        run: npm ci --onnxruntime-node-install-cuda=skip
+      - name: Rebuild search index from the data files (data/*.json)
+        # Re-reads data/*.json and recomputes the search embeddings, so edits made on github.com are searchable after deploy.
+        run: node scripts/build_index.mjs
       - name: Stamp build version (forces browsers to fetch fresh files)
         run: sed -i "s/__V__/${GITHUB_SHA::8}/g" site/index.html site/js/app.js
       - uses: actions/configure-pages@v5
