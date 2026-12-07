@@ -55,7 +55,7 @@ button,select,input{font:inherit;color:inherit}
 .map path.apv{fill:#9fd0da;cursor:pointer;stroke:#fff;stroke-width:1}
 .map path.apv:hover,.map path.apv:focus{filter:brightness(.9);outline:none}
 .map path.apv.sel{fill:var(--teal);stroke:#0a3f4a;stroke-width:2.2}
-.map path.m-yes{fill:#6fbf8f}.map path.m-no{fill:#e2c98b}.map path.m-text{fill:#8fb3de}.map path.m-na{fill:#c9d0d3}
+.map path.m-yes{fill:#6fbf8f}.map path.m-no{fill:#e2c98b}.map path.m-text{fill:#8fb3de}.map path.m-reg{fill:#b9a3de}.map path.m-na{fill:#c9d0d3}
 .map text{font-size:14px;font-weight:800;fill:#0a3f4a;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#ffffffd9;stroke-width:3.5px}
 .map text .sub{font-size:12px;font-weight:700}
 .cchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px}
@@ -88,6 +88,7 @@ button,select,input{font:inherit;color:inherit}
 
 /* badges */
 .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-reg{background:#ece3f7;color:#5b3d8f}
 .b-yes{background:var(--yes-bg);color:var(--yes)}.b-no{background:var(--no-bg);color:var(--no)}.b-cond{background:var(--info-bg);color:var(--info)}
 .b-type{background:var(--teal-l);color:var(--teal-d)}.b-grey{background:#e8edef;color:#4a5a61}.b-warn{background:var(--warn-bg);color:var(--warn)}
 .b-ok{background:var(--yes-bg);color:var(--yes)}.b-plan{background:var(--info-bg);color:var(--info)}.b-pend{background:#fff1cc;color:#7a5a00}
@@ -131,7 +132,7 @@ table.matrix{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
 .matrix thead th{position:sticky;top:0;background:#e6f2f5;z-index:1}
 .matrix tr.area td{background:#f0f5f6;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .matrix td.c,.matrix th.c{text-align:center}
-table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{padding:6px 7px}.matrix.small .badge{padding:1px 7px;font-size:11.5px}.matrix tbody tr.crit{cursor:pointer}.matrix tbody tr.crit:hover td{background:#f7fbfc}
+table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{padding:6px 7px}.matrix.small .badge{padding:2px 7px;font-size:11.5px;white-space:normal;line-height:1.25;display:inline-block}.matrix tbody tr.crit{cursor:pointer}.matrix tbody tr.crit:hover td{background:#f7fbfc}
 .matrix .flag{color:var(--warn);cursor:help;font-weight:700;margin-left:3px}
 .matrix tr.detail td{background:#fafcfc;padding:10px 14px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}

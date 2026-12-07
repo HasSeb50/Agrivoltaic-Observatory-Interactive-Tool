@@ -45,7 +45,8 @@ const st = {
 
 // ---------- helpers ----------
 const verBadge = (v) => `<span class="badge ${VER[v]?.[1] || "b-grey"}" title="Quantitatively and unmistakably verifiable?">${VER[v]?.[0] || "?"}</span>`;
-const cell = (v) => (v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
+const valLabel = (v) => (v === "regional" ? "Regionally dependent" : v === "not_researched" ? "Not researched" : v === "yes" ? "Yes" : v === "no" ? "No" : v);
+const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally dependent</span>' : v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
 const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
@@ -74,7 +75,7 @@ function renderMap() {
   const paths = mapData.countries.map((c) => {
     if (!c.code) return `<path d="${c.d}"></path>`;
     let cls = "apv", style = "";
-    if (metric) { const v = metric.values[c.code]; cls += v === "yes" ? " m-yes" : v === "no" ? " m-no" : v === "not_researched" ? " m-na" : " m-text"; }
+    if (metric) { const v = metric.values[c.code]; cls += v === "yes" ? " m-yes" : v === "no" ? " m-no" : v === "not_researched" ? " m-na" : v === "regional" ? " m-reg" : " m-text"; }
     else if (byTopic) { const t = topicStat(st.topic, c.code); style = ` style="fill:${shade(t.y / t.n)}"`; }
     if (c.code === sel) cls += " sel";
     return `<path class="${cls}"${style} d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
@@ -85,8 +86,10 @@ function renderMap() {
   }).join("");
   $("#mapTip").hidden = true;
   $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
+  const LEG = { yes: ["#6fbf8f", "Yes"], no: ["#e2c98b", "No"], regional: ["#b9a3de", "Regionally dependent"], text: ["#8fb3de", "Other / descriptive"], not_researched: ["#c9d0d3", "Not researched"] };
+  const present = metric ? [...new Set(CODES.map((c) => { const v = metric.values[c]; return LEG[v] ? v : "text"; }))] : [];
   $("#mapLegend").innerHTML = metric
-    ? `<span><i style="background:#6fbf8f"></i>Yes</span><span><i style="background:#e2c98b"></i>No</span><span><i style="background:#8fb3de"></i>Other / varies</span><span><i style="background:#c9d0d3"></i>Not researched</span>`
+    ? present.map((k) => `<span><i style="background:${LEG[k][0]}"></i>${LEG[k][1]}</span>`).join("")
     : byTopic
       ? `<span class="grad"><b>None</b><i></i><b>All</b></span><span>Share of the topic’s criteria answered “Yes”</span>`
       : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
@@ -114,7 +117,7 @@ function initMapControls() {
     if (!t) { tip.hidden = true; return; }
     const code = t.dataset.code, r = st.metric && corpus.matrix.find((x) => x.id === st.metric);
     let extra = "";
-    if (r) extra = `: ${r.values[code] === "not_researched" ? "not researched" : r.values[code]}`;
+    if (r) extra = `: ${valLabel(r.values[code])}`;
     else if (st.topic && rowsOf(st.topic).some(isBool)) { const { y, n } = topicStat(st.topic, code); extra = `: ${y}/${n} criteria`; }
     tip.textContent = C[code].name + extra;
     const b = map.parentElement.getBoundingClientRect();
