@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "build:text": "python3 scripts/build_text_data.py",
+    "build:tables": "python3 scripts/build_tables.py",
     "build:map": "node scripts/build_map.mjs",
     "build:index": "node scripts/build_index.mjs",
-    "build": "npm run build:text && npm run build:map && npm run build:index",
+    "build": "npm run build:text && npm run build:tables && npm run build:map && npm run build:index",
     "serve": "npx http-server site -p 8080 -c-1"
   },
   "devDependencies": {

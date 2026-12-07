@@ -175,3 +175,8 @@ a.ev{text-decoration:none;color:inherit}a.ev:hover b{color:var(--teal-d)}
 .changelog{margin:0;padding-left:18px}.changelog li{margin:0 0 6px;font-size:14px}
 .req .src a{color:inherit;text-decoration:underline}
 .more{margin-top:12px;text-align:center}
+.rtable{margin:14px 0 0}.rtable figcaption{font-size:13.5px;color:var(--muted);font-style:italic;margin-bottom:8px}
+.reportt th,.reportt td{text-align:left;vertical-align:top}.reportt tbody th{font-weight:600;white-space:normal}.reportt .num{text-align:right}
+.rtable .src{margin:6px 0 0}
+table.matrix.reportt{min-width:0;font-size:13px}.reportt th,.reportt td{padding:7px 8px;height:auto}.reportt thead th{vertical-align:bottom}.reportt td:last-child{white-space:nowrap}
+.reportt td.num{white-space:nowrap}

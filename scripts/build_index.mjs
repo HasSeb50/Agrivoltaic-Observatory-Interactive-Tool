@@ -12,6 +12,7 @@ const sections = read("sections.json");
 const discussion = read("discussion.json");
 const references = read("references.json");
 const matrix = read("matrix.json");
+const tables = read("tables.json");
 
 const CN = Object.fromEntries(countries.map((c) => [c.code, c.name]));
 const AREA = matrix.areas;
@@ -55,6 +56,12 @@ for (const s of sections) {
       title: s.heading, text: c,
       index: `${CN[s.country]}. ${AREA[s.area]}. ${s.heading}. ${c}`,
     })));
+}
+// numeric aid table: one searchable item per table, written out as sentences
+for (const t of tables.filter((x) => x.kind === "aid")) {
+  const text = `${t.caption.replace(/^Table \d+:\s*/, "")} ` + t.rows.map((r) => `${r[0]}: ` + r.slice(1).map((v, k) => `${t.header[k + 1]} = ${v} EUR/kWp`).join("; ")).join(". ") + ".";
+  docs.push({ id: t.id, type: "detail", country: t.country, area: t.area, title: "Maximum aid per kWp (RENOINN / PRTR)", text,
+    index: `${CN[t.country]}. ${AREA[t.area]}. Maximum aid per kWp. ${text}` });
 }
 for (const [code, paras] of Object.entries(discussion.countries)) {
   paras.forEach((p, i) =>
@@ -102,7 +109,7 @@ if (fs.existsSync(path.join(modelDir, "onnx/model_quantized.onnx")) && fs.statSy
 const out = {
   built: new Date().toISOString(), model: hasEmb ? model : null,
   countries, areas: AREA, criteria: CRIT, matrix: matrix.rows,
-  requirements, timeline, sections, discussion, references,
+  requirements, timeline, sections, discussion, references, tables,
   docs: docs.map(({ index, ...d }) => ({ ...d, kw: index })),
 };
 fs.writeFileSync("site/data/corpus.json", JSON.stringify(out));

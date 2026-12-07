@@ -39,7 +39,7 @@ const EXAMPLES = [
 const st = {
   route: { view: "home" }, q: "", scopeAll: true, results: null, shown: 10, lastQ: "",
   sf: { types: new Set(), areas: new Set() },           // search filters
-  rf: { ver: "all", scope: "all" },                    // requirement filters
+  rf: { ver: "all", scope: "all", view: "cards" },                    // requirement filters
   topic: null,                                          // selected assessment area (left tabs)
   tf: "all", metric: "", focus: null, compare: new Set(CODES), openCrit: new Set(), laneSel: null,
 };
@@ -221,7 +221,10 @@ function requirements(code) {
   const f = st.rf;
   const list = all.filter((r) => (!st.topic || r.area === st.topic) && (f.ver === "all" || r.verifiable === f.ver) && (f.scope === "all" || r.scope === f.scope));
   const scopes = [...new Set(all.map((r) => r.scope))];
-  let h = `<p class="lede">${all.length} requirements listed in the report for this country. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
+  const rt = (corpus.tables || []).find((t) => t.country === code && t.kind === "requirements");
+  const viewSwitch = rt ? `<div class="filters"><div class="grp"><span class="lbl">View</span><span class="seg"><button class="${f.view === "cards" ? "on" : ""}" data-act="rf-view" data-v="cards">Cards</button><button class="${f.view === "table" ? "on" : ""}" data-act="rf-view" data-v="table">Report table</button></span></div></div>` : "";
+  if (rt && f.view === "table") return viewSwitch + reportTable(rt, true);
+  let h = viewSwitch + `<p class="lede">${all.length} requirements listed in the report for this country. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
   ${topicBanner()}
   <div class="filters">
     <div class="grp"><span class="lbl">Verifiable</span><span class="seg">${[["all", "All"], ["yes", "Yes"], ["no", "No"], ["conditional", "Conditional"]].map(([k, l]) => `<button class="${f.ver === k ? "on" : ""}" data-act="rf-ver" data-v="${k}">${l}</button>`).join("")}</span></div>
@@ -240,6 +243,16 @@ const instrument = (s) => s.split(";").map((part) => {
   const m = INSTR_REF.find(([re]) => re.test(part)), u = m && REFS[m[1]]?.url;
   return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the source listed in the report’s references (new tab)">${esc(part.trim())} ↗</a>` : esc(part.trim());
 }).join("; ");
+// A table as printed in the report: requirement name, definition, verifiable? (or a numeric table).
+function reportTable(t, withCaption) {
+  const cap = (t.caption || `${C[t.country].name}: requirements`).replace(/^Table \d+:?\s*/, "");
+  const numeric = t.kind === "aid";
+  const body = t.rows.map((r) => `<tr>${r.map((v, k) => `<${k ? "td" : "th scope=\"row\""} class="${numeric && k ? "num" : ""}">${!numeric && k === r.length - 1 ? verCell(v) : esc(v)}</${k ? "td" : "th"}>`).join("")}</tr>`).join("");
+  return `<figure class="rtable" ${numeric ? `data-id="${t.id}"` : ""}><figcaption>${esc(cap)}</figcaption>
+  <div class="tablewrap"><table class="matrix reportt"><thead><tr>${t.header.map((h, k) => `<th class="${numeric && k ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+  ${t.notes.map((n) => `<p class="src">${esc(n)}</p>`).join("")}<p class="src">Reproduced from the report.${withCaption ? " Switch to “Cards” for filters, source links and the rule type." : ""}</p></figure>`;
+}
+const verCell = (v) => { const k = v.replace(/\*+$/, "").toLowerCase(), star = v.slice(k.length); return VER[k] ? `<span class="badge ${VER[k][1]}">${VER[k][0]}</span>${esc(star)}` : esc(v); };
 const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"><strong>${esc(corpus.criteria[r.criterion] || "Requirement")}</strong>${verBadge(r.verifiable)}<span class="badge ${SCOPE[r.scope][1]}">${SCOPE[r.scope][0]}</span></div>
   <p>${esc(r.text)}</p>${r.verifiable_note ? `<p class="src">* ${esc(r.verifiable_note)}</p>` : ""}${r.instrument ? `<p class="src">Source: ${instrument(r.instrument)}</p>` : ""}</article>`;
 
@@ -275,6 +288,7 @@ function deepDive(code) {
       if (ss.length > 1 && s.heading.toLowerCase() !== AREAS[a].toLowerCase().replace(/s$/, "") && !/^(legal definitions|technical requirements|agronomic requirements)$/i.test(s.heading)) h += `<h5>${esc(s.heading)}</h5>`;
       s.paragraphs.forEach((p, i) => (h += `<p data-sid="${s.id}-p${i}">${esc(p)}</p>`));
     }
+    for (const t of (corpus.tables || []).filter((x) => x.country === code && x.area === a)) h += reportTable(t);
     h += "</div></details>";
   }
   return h;
@@ -467,6 +481,7 @@ document.addEventListener("click", (e) => {
   if (act === "metric") { st.metric = v; syncHash(); renderMap(); renderTopics(); return; }
   if (act === "goto") { go(`#/country/${v}`); return; }
   if (act === "rf-ver") st.rf.ver = v;
+  else if (act === "rf-view") st.rf.view = v;
   else if (act === "tf") st.tf = v;
   else if (act === "cmp") { toggle(st.compare, v); if (!st.compare.size) st.compare.add(v); }
   else if (act === "crit") toggle(st.openCrit, v);

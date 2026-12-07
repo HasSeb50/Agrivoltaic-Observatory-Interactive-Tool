@@ -1,0 +1,351 @@
+[
+ {
+  "id": "table-at-requirements",
+  "country": "AT",
+  "kind": "requirements",
+  "caption": "Table 3: Overview of policies and regulation for APV installations in Austria, and whether these are quantitative and measurable.",
+  "notes": [
+   "*= can be quantitative and verifiable when the specifications are provided in the permit application."
+  ],
+  "header": [
+   "Requirement",
+   "Definition",
+   "Quantitatively and unmistakably verifiable?"
+  ],
+  "rows": [
+   [
+    "Land area loss to infrastructure",
+    "<7% land loss to installations and structures of the PV panels",
+    "Yes"
+   ],
+   [
+    "Panel coverage",
+    "Solar panels must be distributed evenly over the whole area",
+    "No"
+   ],
+   [
+    "Module height",
+    "Elevated modules must be >2m above the ground",
+    "Yes"
+   ],
+   [
+    "Module height",
+    "The sizing of the modules must have gaps between poles or vertical installations that are large enough for the planned form of land use, which is either producing plant or animal products",
+    "Yes*"
+   ],
+   [
+    "Agronomic requirement",
+    "Maintain workability of the land (entirety of the agriculturally usable area can be farmed)",
+    "No"
+   ],
+   [
+    "Agronomic requirement",
+    "Water availability must be adapted to the crops",
+    "No"
+   ],
+   [
+    "Environmental specifications",
+    "Soil erosion caused by APV installation must be minimized",
+    "No"
+   ],
+   [
+    "Land area for agriculture",
+    "Planned agricultural use of the land must be >= 75% of the total area",
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "id": "table-cz-requirements",
+  "country": "CZ",
+  "kind": "requirements",
+  "caption": null,
+  "notes": [],
+  "header": [
+   "Requirement",
+   "Definition",
+   "Quantitatively and unmistakably verifiable?"
+  ],
+  "rows": [
+   [
+    "",
+    "≥95% of land area needs to be used for agricultural activity in horizontal systems",
+    "Yes"
+   ],
+   [
+    "",
+    "≥80% of land area needs to be used for agricultural activity in vertical systems",
+    "Yes"
+   ],
+   [
+    "",
+    "Horizontal systems must be ≥2.10 meters above the ground",
+    "Yes"
+   ],
+   [
+    "",
+    "Maximum height of vertical systems is 3:1 ratio of distance between module rows and maximum height",
+    "Yes"
+   ],
+   [
+    "",
+    "APV is in a specified agricultural land-use category vineyards, hopyards, tree nurseries, container-grown crops, or truffle areas",
+    "No"
+   ],
+   [
+    "",
+    "Damage to the soil by the APV installation and removal needs to be minimized",
+    "No"
+   ],
+   [
+    "",
+    "Need to submit a reclamation plan for after the removal of the PV modules",
+    "No"
+   ],
+   [
+    "",
+    "Land must be registered in the LPIS and be approved for APV by the ZPF",
+    "No"
+   ],
+   [
+    "",
+    "Building permit and Energy generation license needed if APV system capacity ≥100 kW",
+    "Yes"
+   ],
+   [
+    "",
+    "Agricultural continuity is monitored throughout the system’s lifespan by the ZPF protection authority, MZe and SZIF",
+    "No"
+   ]
+  ]
+ },
+ {
+  "id": "table-fr-requirements",
+  "country": "FR",
+  "kind": "requirements",
+  "caption": "Table 1: Overview of policies and regulation for APV installations in France",
+  "notes": [],
+  "header": [
+   "Requirement",
+   "Definition",
+   "Quantitatively and unmistakably verifiable?"
+  ],
+  "rows": [
+   [
+    "",
+    "≤ 10% of the APV area may become unusable for farming (e.g. foundations, areas machines cannot reach)",
+    "Yes"
+   ],
+   [
+    "",
+    "≤ 40% coverage rate for installations above 10 MWp, unless they use a \"proven technology\"",
+    "Yes"
+   ],
+   [
+    "",
+    "Panel height and row spacing must allow normal farming, farm machinery and animal welfare. No minimum height or distance is set",
+    "No"
+   ],
+   [
+    "",
+    "The installation must be reversible",
+    "No"
+   ],
+   [
+    "",
+    "The installation must provide at least one direct service to the farm: better agronomic potential, climate adaptation, protection against climatic hazards, or animal welfare",
+    "No"
+   ],
+   [
+    "",
+    "Average crop yield must be > 90% of the yield on a control zone or local reference (five-year average, excluding the best and worst year). Livestock farms are assessed on stocking density or fodder production",
+    "Yes"
+   ],
+   [
+    "",
+    "Control zone without panels of ≥ 5% of the APV plot, up to a maximum of 1 ha",
+    "Yes"
+   ],
+   [
+    "",
+    "The installation must benefit an active farmer. It can operate without one for ≤ 18 months",
+    "Yes"
+   ],
+   [
+    "",
+    "The farmer's income from the plot must not fall below the average income before installation",
+    "Yes"
+   ],
+   [
+    "",
+    "3 kWp up to 3 MWp needs a prior declaration. Projects ≥ 3 MWp needs a building permit and a full environmental impact assessment",
+    "Yes"
+   ],
+   [
+    "",
+    "Authorisation for ≤ 40 years with possible extension of 10 years. This is followed by dismantling and site restoration",
+    "Yes"
+   ],
+   [
+    "",
+    "Financial guarantee for dismantling: €1,000 × P² below 10 MWp and €10,000 × P above (P = peak capacity in MWp)",
+    "Yes"
+   ],
+   [
+    "",
+    "Monitoring reports at commissioning and in year 6, then every 5 years (proven technology), every 3 years (non-proven, coverage < 40%) or every year (all others)",
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "id": "table-de-requirements",
+  "country": "DE",
+  "kind": "requirements",
+  "caption": "Table 6: Synthesis for policies and regulation with regard to APV installations in Germany",
+  "notes": [],
+  "header": [
+   "Requirement",
+   "Definition",
+   "Quantitatively and unmistakably verifiable?"
+  ],
+  "rows": [
+   [
+    "",
+    "≤ 10% land loss to installations and structures of the category I APV panels",
+    "Yes"
+   ],
+   [
+    "",
+    "≤ 15% land loss to installations and structures of the category II APV panels",
+    "Yes"
+   ],
+   [
+    "",
+    "Category I APV systems must be ≥2.10 meter above the ground",
+    "Yes"
+   ],
+   [
+    "",
+    "Vertically oriented PV modules must be ≥0.8m above the ground",
+    "Yes"
+   ],
+   [
+    "",
+    "≤25000 square meters of land may be covered with PV systems",
+    "Yes"
+   ],
+   [
+    "",
+    "The agricultural yield must be ≥66% of the reference yield",
+    "Yes"
+   ],
+   [
+    "",
+    "Post spacing must match the width of the standard agricultural machinery",
+    "No"
+   ],
+   [
+    "",
+    "Only one installation is allowed to be operating per farm",
+    "Yes"
+   ],
+   [
+    "",
+    "A declaration of undertaking must be submitted for receiving building permission",
+    "No"
+   ]
+  ]
+ },
+ {
+  "id": "table-es-requirements",
+  "country": "ES",
+  "kind": "requirements",
+  "caption": "Table 7: Synthesis for policies and regulation with regard to APV installations in Spain.",
+  "notes": [
+   "* Requirement for RENOINN grants, not mandatory outside of RENOINN.",
+   "** Positively evaluated for RENOINN grants, not mandatory."
+  ],
+  "header": [
+   "Requirement",
+   "Definition",
+   "Quantitatively and unmistakably verifiable?"
+  ],
+  "rows": [
+   [
+    "Agriculture as primary use",
+    "Agriculture must remain the primary use, and the farmable part must allow agricultural activity.",
+    "No"
+   ],
+   [
+    "Minimum capacity",
+    "Total of more than 200 kWp. Grouped installations must each exceed 15 kWp, share one owner and one subprogramme. *",
+    "Yes"
+   ],
+   [
+    "Ground cover",
+    "Less than 40% of project area. Up to 80% with panels of at least 25% transparency mounted above the crop. **",
+    "Yes"
+   ],
+   [
+    "Loss of farmable area",
+    "No more than 10%. *",
+    "Yes"
+   ],
+   [
+    "Structure height",
+    "1.1 interspersed with crop; 1.2 raised 2–4 m; 1.3 raised over 4 m. Measured from the base of the agricultural surface to the lower panel edge, or to the rotation axis for trackers. *",
+    "Yes"
+   ],
+   [
+    "Agreement with the farmer",
+    "Binding agreement on conditions of farming and compatibility, where the developer does not farm. **",
+    "No"
+   ],
+   [
+    "Control zone",
+    "At least 5% of the APV area, same crop and terrain, close to the plant. **",
+    "Yes"
+   ],
+   [
+    "Monitoring sensors",
+    "Meteorological and crop sensors. **",
+    "No"
+   ]
+  ]
+ },
+ {
+  "id": "table-es-aid",
+  "country": "ES",
+  "kind": "aid",
+  "area": "subsidy-eligibility",
+  "caption": "Table 8: Maximum PRTR aid (€/kWp) per module by subprogram. Aid increases with structure height and decreases with peak generation capacity.",
+  "notes": [],
+  "header": [
+   "Photovoltaic generation actions",
+   "10 kWp < P ≤ 100 kWp",
+   "100 kWp < P ≤ 1,000 kWp",
+   "P > 1,000 kWp"
+  ],
+  "rows": [
+   [
+    "1.1. Agrivoltaics interspersed with the crop",
+    "1,000",
+    "800",
+    "600"
+   ],
+   [
+    "1.2. Agrivoltaics with structure over the crop, 2 m ≤ h ≤ 4 m",
+    "1,150",
+    "950",
+    "750"
+   ],
+   [
+    "1.3. Agrivoltaics with structure over the crop, h > 4 m",
+    "1,300",
+    "1,100",
+    "900"
+   ]
+  ]
+ }
+]
