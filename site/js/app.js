@@ -434,7 +434,7 @@ function updateStatus(state, detail) {
     loading: [`<span class="dot load"></span>Loading semantic model… ${detail?.pct ?? 0}%`],
     ready: ['<span class="dot ok"></span>Semantic search ready'],
     unavailable: ['<span class="dot"></span>Keyword search'],
-    error: ['<span class="dot"></span>Semantic search unavailable, using keyword search'],
+    error: [`<span class="dot"></span>Semantic search could not load, using keyword search <button class="linkbtn" data-act="retry-model" title="Reloads the page and downloads the model again. Details: ${esc(detail?.message || "")}">Retry</button>`],
   };
   el.innerHTML = map[state][0];
 }
@@ -473,6 +473,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const v = t.dataset.v, act = t.dataset.act, toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
   if (act === "example") { $("#q").value = t.dataset.q; st.q = t.dataset.q; runSearch(); $("#q").focus(); return; }
+  if (act === "retry-model") { try { sessionStorage.setItem("retryQ", st.q); } catch {} location.reload(); return; }
   if (act === "more") { st.shown += 10; const y = window.scrollY; renderPanel(); window.scrollTo({ top: y }); return; }
   if (act === "clear") { $("#q").value = ""; st.q = ""; st.results = null; renderPanel(); return; }
   if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
@@ -496,3 +497,5 @@ document.addEventListener("keydown", (e) => { const t = e.target.closest?.('tr[d
 initMapControls();
 updateStatus(search.state);
 onRoute();
+// after "Retry" reloaded the page: run the visitor's search again
+try { const rq = sessionStorage.getItem("retryQ"); if (rq) { sessionStorage.removeItem("retryQ"); $("#q").value = rq; st.q = rq; runSearch(); } } catch {}

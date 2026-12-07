@@ -165,6 +165,9 @@ export class Search {
       });
       this.#set("ready");
     } catch (e) {
+      // A download interrupted earlier can leave a broken copy in the browser's model cache.
+      // Remove it, so the next page load downloads a fresh copy (the runtime cannot recover within the same page).
+      try { if (typeof caches !== "undefined") await caches.delete("transformers-cache"); } catch {}
       console.error("Semantic model failed to load; using keyword search only.", e);
       this.#set("error", { message: String(e.message || e) });
     }
