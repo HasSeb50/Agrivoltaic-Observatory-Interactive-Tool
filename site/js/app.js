@@ -4,9 +4,10 @@ const BASE = new URL("../", import.meta.url);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const [corpus, mapData] = await Promise.all([
+const [corpus, mapData, changelog] = await Promise.all([
   fetch(new URL("data/corpus.json?v=__V__", BASE)).then((r) => r.json()),
   fetch(new URL("data/map.json", BASE)).then((r) => r.json()),
+  fetch(new URL("data/changelog.json?v=__V__", BASE)).then((r) => r.json()).catch(() => []),
 ]);
 const C = Object.fromEntries(corpus.countries.map((c) => [c.code, c]));
 const CODES = corpus.countries.map((c) => c.code);
@@ -55,9 +56,30 @@ function parseHash() {
   const [path, qs = ""] = location.hash.replace(/^#/, "").split("?");
   const p = path.split("/").filter(Boolean);
   const params = new URLSearchParams(qs);
-  if (p[0] === "country" && C[p[1]]) return { view: "country", code: p[1], tab: TABS.some((t) => t[0] === p[2]) ? p[2] : "overview", focus: params.get("focus") };
-  if (["compare", "timeline", "about"].includes(p[0])) return { view: p[0], focus: params.get("focus") };
-  return { view: "home" };
+  const topic = AREAS[params.get("topic")] ? params.get("topic") : null;
+  const metric = topic && corpus.matrix.some((r) => r.id === params.get("metric") && r.area === topic) ? params.get("metric") : "";
+  const ex = { focus: params.get("focus"), topic, metric };
+  if (p[0] === "country" && C[p[1]]) return { view: "country", code: p[1], tab: TABS.some((t) => t[0] === p[2]) ? p[2] : "overview", ...ex };
+  if (["compare", "timeline", "about"].includes(p[0])) return { view: p[0], ...ex };
+  return { view: "home", ...ex };
+}
+// Keep the address bar in step with the view, topic and map colouring, so any link can be shared.
+function syncHash() {
+  const r = st.route;
+  const path = r.view === "country" ? `country/${r.code}/${r.tab}` : r.view === "home" ? "" : r.view;
+  const q = new URLSearchParams();
+  if (st.topic) q.set("topic", st.topic);
+  if (st.topic && st.metric) q.set("metric", st.metric);
+  if (r.focus) q.set("focus", r.focus);
+  const h = `#/${path}${q.toString() ? "?" + q : ""}`;
+  if (location.hash !== h) history.replaceState(null, "", h);
+}
+const BASE_TITLE = document.title;
+function setTitle() {
+  const r = st.route, tab = TABS.find((t) => t[0] === r.tab)?.[1];
+  const name = { compare: "Compare countries", timeline: "Policy timeline", about: "About & method" }[r.view];
+  const t = r.view === "country" ? `${C[r.code].name}: ${tab}` : name;
+  document.title = t ? `${t} | APV Observatory` : BASE_TITLE;
 }
 const isBool = (r) => Object.values(r.values).some((v) => v === "yes" || v === "no");
 const rowsOf = (area) => corpus.matrix.filter((r) => r.area === area);
@@ -70,6 +92,9 @@ const evNote = (t) => t.link_note || "";
 const go = (h) => { if (location.hash === h) onRoute(); else location.hash = h; };
 
 // ---------- map + topics ----------
+// Symbols repeat the colour so the map can be read without telling green from amber.
+const SYM = { yes: "✓", no: "✕", regional: "~", text: "•", not_researched: "?" };
+const symKey = (v) => (SYM[v] ? v : "text");
 function renderMap() {
   const sel = st.route.view === "country" ? st.route.code : null;
   const metric = st.metric && corpus.matrix.find((r) => r.id === st.metric);
@@ -84,8 +109,9 @@ function renderMap() {
     return `<path class="${cls}"${style} d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
   }).join("");
   const labels = mapData.countries.filter((c) => c.code).map((c) => {
-    const sub = byTopic ? (({ y, n }) => `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${y}/${n}</tspan>`)(topicStat(st.topic, c.code)) : "";
-    return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
+    const sub = byTopic ? (({ y, n }) => `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${y}/${n}</tspan>`)(topicStat(st.topic, c.code))
+      : metric ? `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${SYM[symKey(metric.values[c.code])]}</tspan>` : "";
+    return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic || metric ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
   }).join("");
   $("#mapTip").hidden = true;
   $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
@@ -94,7 +120,7 @@ function renderMap() {
   const ORDER = Object.keys(LEG); // fixed order: Yes, No, Regionally dependent, Other, Not researched
   present.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   $("#mapLegend").innerHTML = metric
-    ? present.map((k) => `<span><i style="background:${LEG[k][0]}"></i>${LEG[k][1]}</span>`).join("")
+    ? present.map((k) => `<span><i style="background:${LEG[k][0]}">${SYM[k]}</i>${LEG[k][1]}</span>`).join("")
     : byTopic
       ? `<span class="grad"><b>None</b><i></i><b>All</b></span><span>Share of the topic’s criteria answered “Yes”</span>`
       : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
@@ -211,8 +237,14 @@ function requirements(code) {
   }
   return h;
 }
+// Instrument text -> entry in the report's reference list (only where a matching reference exists).
+const INSTR_REF = [[/Investitionszuschüsse/, "ref-021"], [/425\/2024/, "ref-052"], [/334\/1992/, "ref-055"], [/283\/2021/, "ref-044"], [/458\/2000/, "ref-031"], [/2023-175|APER/, "ref-033"], [/DGPE instruction/, "ref-017"], [/5 juillet 2024/, "ref-003"], [/2026-674/, "ref-015"], [/DIN SPEC 91434/, "ref-018"], [/GAPDZV/, "ref-051"], [/BauGB/, "ref-004"], [/TED\/765\/2024/, "ref-040"]];
+const instrument = (s) => s.split(";").map((part) => {
+  const m = INSTR_REF.find(([re]) => re.test(part)), u = m && REFS[m[1]]?.url;
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the source listed in the report’s references (new tab)">${esc(part.trim())} ↗</a>` : esc(part.trim());
+}).join("; ");
 const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"><strong>${esc(corpus.criteria[r.criterion] || "Requirement")}</strong>${verBadge(r.verifiable)}<span class="badge ${SCOPE[r.scope][1]}">${SCOPE[r.scope][0]}</span></div>
-  <p>${esc(r.text)}</p>${r.verifiable_note ? `<p class="src">* ${esc(r.verifiable_note)}</p>` : ""}${r.instrument ? `<p class="src">Source: ${esc(r.instrument)}</p>` : ""}</article>`;
+  <p>${esc(r.text)}</p>${r.verifiable_note ? `<p class="src">* ${esc(r.verifiable_note)}</p>` : ""}${r.instrument ? `<p class="src">Source: ${instrument(r.instrument)}</p>` : ""}</article>`;
 
 function tlCard(t, showCountry) {
   const [sl, sc] = STATUS[t.status];
@@ -303,6 +335,8 @@ function timelineAll() {
   <div style="margin-top:14px">${sel ? tlCard(sel, true) + `<p><a href="#/country/${sel.country}/timeline?focus=${sel.id}">Open in ${esc(C[sel.country].name)} profile →</a></p>` : ''}</div></div>`;
 }
 
+const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+if (changelog[0]) $("#updated").textContent = fmtDate(changelog[0].date);
 function about() {
   const lim = corpus.discussion.cross.find((s) => /limitations/i.test(s.heading));
   return `<div class="card"><h2>About this observatory</h2>
@@ -318,7 +352,8 @@ function about() {
   ${lim ? `<h3>${esc(lim.heading)}</h3>${lim.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}` : ""}
   <h3>Disclaimer</h3>
   <p>The source report was produced by MSc students as part of an academic programme and is not an official publication of their university. This site is informational and not legal advice: always verify against the primary legal text.</p>
-  <p class="src" style="color:var(--muted)">Content built ${esc(new Date(corpus.built).toLocaleDateString("en-GB"))}.</p></div>`;
+  <h3>Updates</h3>
+  <ul class="changelog">${changelog.map((c) => `<li><strong>${esc(fmtDate(c.date))}</strong> ${esc(c.text)}</li>`).join("")}</ul></div>`;
 }
 
 // ---------- search results ----------
@@ -404,6 +439,8 @@ async function runSearch() {
 // ---------- events ----------
 function onRoute() {
   st.route = parseHash();
+  if (st.route.topic) { st.topic = st.route.topic; st.metric = st.route.metric; }
+  syncHash(); setTitle();
   st.scopeAll = st.route.view !== "country"; // inside a country, search that country by default
   st.q = ""; st.results = null; $("#q").value = "";
   renderMap(); renderPanel();
@@ -424,8 +461,8 @@ document.addEventListener("click", (e) => {
   if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
   if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }
   if (act === "sf-area") { toggle(st.sf.areas, v); runSearch(); return; }
-  if (act === "topic") { st.topic = v || null; const one = st.topic ? rowsOf(st.topic) : []; st.metric = one.length === 1 ? one[0].id : ""; renderMap(); renderTopics(); renderPanel(); return; }
-  if (act === "metric") { st.metric = v; renderMap(); renderTopics(); return; }
+  if (act === "topic") { st.topic = v || null; const one = st.topic ? rowsOf(st.topic) : []; st.metric = one.length === 1 ? one[0].id : ""; syncHash(); renderMap(); renderTopics(); renderPanel(); return; }
+  if (act === "metric") { st.metric = v; syncHash(); renderMap(); renderTopics(); return; }
   if (act === "goto") { go(`#/country/${v}`); return; }
   if (act === "rf-ver") st.rf.ver = v;
   else if (act === "tf") st.tf = v;

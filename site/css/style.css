@@ -172,3 +172,7 @@ a.ev{text-decoration:none;color:inherit}a.ev:hover b{color:var(--teal-d)}
   .map svg{max-height:340px}.top-inner{padding-bottom:0}.brand small{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.legend i:not(:empty){width:auto;min-width:11px;padding:0 3px;font-style:normal;font-size:10px;font-weight:700;line-height:11px;color:#1d2b30;text-align:center}
+.map text .sub{fill:#10242b}
+.changelog{margin:0;padding-left:18px}.changelog li{margin:0 0 6px;font-size:14px}
+.req .src a{color:inherit;text-decoration:underline}
