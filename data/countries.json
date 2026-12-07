@@ -1,0 +1,7 @@
+[
+  {"code":"AT","name":"Austria","iso":"AUT","native":"Österreich"},
+  {"code":"CZ","name":"Czechia","iso":"CZE","native":"Česko"},
+  {"code":"FR","name":"France","iso":"FRA","native":"France"},
+  {"code":"DE","name":"Germany","iso":"DEU","native":"Deutschland"},
+  {"code":"ES","name":"Spain","iso":"ESP","native":"España"}
+]

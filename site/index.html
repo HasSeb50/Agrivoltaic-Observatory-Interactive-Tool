@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Agrivoltaics Policy &amp; Regulatory Observatory</title>
+<meta name="description" content="Interactive overview of agrivoltaic (APV) policy and regulation in Austria, Czechia, France, Germany and Spain, with natural-language search.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#/" aria-label="Observatory home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><strong>APV Observatory</strong><small>Agrivoltaic policy &amp; regulation in Europe</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Map</a>
+      <a href="#/compare" data-nav="compare">Compare</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+  </div>
+  <div class="searchbar">
+    <form id="searchForm" role="search" autocomplete="off">
+      <label class="sr" for="q">Search regulations</label>
+      <input id="q" type="search" placeholder="Ask in plain language, e.g. “minimum panel height”, “who has to dismantle the plant?”" spellcheck="false">
+      <button type="submit">Search</button>
+    </form>
+    <div class="searchmeta">
+      <span id="scopeChips"></span>
+      <span id="modelStatus" class="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <aside class="mapcol" id="mapcol" aria-label="Map of covered countries">
+    <div class="mapcard">
+      <div class="maphead">
+        <label for="metric">Colour map by</label>
+        <select id="metric"></select>
+      </div>
+      <div id="map" class="map"></div>
+      <div id="mapLegend" class="legend"></div>
+      <div id="mapTip" class="tip" hidden></div>
+    </div>
+  </aside>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<footer class="foot">
+  <p>Based on the final report “Building a European agrivoltaic observatory through a pilot study of five European countries” (ACT project 3.730, December 2026). Informational overview only, not legal advice: confirm against the primary legal text before making investment decisions. Many source texts were AI-translated from their original languages.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+import { Search, highlight } from "./search.js";
+
+const BASE = new URL("../", import.meta.url);
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const [corpus, mapData] = await Promise.all([
+  fetch(new URL("data/corpus.json", BASE)).then((r) => r.json()),
+  fetch(new URL("data/map.json", BASE)).then((r) => r.json()),
+]);
+const C = Object.fromEntries(corpus.countries.map((c) => [c.code, c]));
+const CODES = corpus.countries.map((c) => c.code);
+const AREAS = corpus.areas;
+const AREA_KEYS = Object.keys(AREAS);
+const search = new Search(corpus, BASE.href);
+
+const VER = { yes: ["Yes", "b-yes"], no: ["No", "b-no"], conditional: ["Conditional", "b-cond"] };
+const SCOPE = {
+  binding: ["Binding rule", "b-grey"],
+  subsidy_condition: ["Condition for subsidy / grant", "b-grey"],
+  standard: ["Technical standard", "b-grey"],
+  optional_scored: ["Optional, scored in grant", "b-grey"],
+};
+const STATUS = { in_force: ["In force", "b-ok"], adopted_not_in_force: ["Adopted, not yet in force", "b-pend"], planned: ["Planned / not yet adopted", "b-plan"] };
+const TYPE = { requirement: "Requirement", timeline: "Timeline", detail: "Deep-dive", assessment: "Assessment" };
+const TAB_FOR = { requirement: "requirements", timeline: "timeline", detail: "deep-dive", assessment: "overview" };
+const TABS = [["overview", "Overview"], ["requirements", "Requirements"], ["timeline", "Timeline"], ["deep-dive", "Deep-dive"], ["sources", "Sources"]];
+const EXAMPLES = [
+  "How high must panels be above the ground?",
+  "Who has to dismantle the installation at end of life?",
+  "Is there a grant specifically for agrivoltaics?",
+  "What happens if yield drops?",
+  "Do I need a building permit?",
+  "Are there fines for non-compliance?",
+];
+
+// ---------- state ----------
+const st = {
+  route: { view: "home" }, q: "", scopeAll: true, results: null,
+  sf: { types: new Set(), areas: new Set() },           // search filters
+  rf: { areas: new Set(), ver: "all", scope: "all" },   // requirement filters
+  tf: "all", metric: "", focus: null, compare: new Set(CODES), openCrit: new Set(), laneSel: null,
+};
+
+// ---------- helpers ----------
+const verBadge = (v) => `<span class="badge ${VER[v]?.[1] || "b-grey"}" title="Quantitatively and unmistakably verifiable?">${VER[v]?.[0] || "?"}</span>`;
+const cell = (v) => (v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
+const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
+const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
+const pctYes = (code) => { const v = corpus.matrix.map((r) => r.values[code]); return `${v.filter((x) => x === "yes").length}/${v.length}`; };
+
+function parseHash() {
+  const [path, qs = ""] = location.hash.replace(/^#/, "").split("?");
+  const p = path.split("/").filter(Boolean);
+  const params = new URLSearchParams(qs);
+  if (p[0] === "country" && C[p[1]]) return { view: "country", code: p[1], tab: TABS.some((t) => t[0] === p[2]) ? p[2] : "overview", focus: params.get("focus") };
+  if (["compare", "timeline", "about"].includes(p[0])) return { view: p[0], focus: params.get("focus") };
+  return { view: "home" };
+}
+const go = (h) => { if (location.hash === h) onRoute(); else location.hash = h; };
+
+// ---------- map ----------
+function renderMap() {
+  const sel = st.route.view === "country" ? st.route.code : null;
+  const metric = st.metric && corpus.matrix.find((r) => r.id === st.metric);
+  const paths = mapData.countries.map((c) => {
+    if (!c.code) return `<path d="${c.d}"></path>`;
+    let cls = "apv";
+    if (metric) { const v = metric.values[c.code]; cls += v === "yes" ? " m-yes" : v === "no" ? " m-no" : v === "not_researched" ? " m-na" : " m-text"; }
+    if (c.code === sel) cls += " sel";
+    return `<path class="${cls}" d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
+  }).join("");
+  const labels = mapData.countries.filter((c) => c.code).map((c) => `<text x="${c.c[0]}" y="${c.c[1]}">${c.code}</text>`).join("");
+  $("#mapTip").hidden = true;
+  $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
+  $("#mapLegend").innerHTML = metric
+    ? `<span><i style="background:#6fbf8f"></i>Yes</span><span><i style="background:#e2c98b"></i>No</span><span><i style="background:#8fb3de"></i>Other / varies</span><span><i style="background:#c9d0d3"></i>Not researched</span>`
+    : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
+}
+function initMapControls() {
+  const opts = ['<option value="">Select a criterion…</option>'];
+  let area = "";
+  for (const r of corpus.matrix) {
+    if (r.area !== area) { if (area) opts.push("</optgroup>"); opts.push(`<optgroup label="${esc(AREAS[r.area])}">`); area = r.area; }
+    opts.push(`<option value="${r.id}">${esc(r.label)}</option>`);
+  }
+  opts.push("</optgroup>");
+  $("#metric").innerHTML = opts.join("");
+  $("#metric").addEventListener("change", (e) => { st.metric = e.target.value; renderMap(); });
+  const map = $("#map"), tip = $("#mapTip");
+  map.addEventListener("mousemove", (e) => {
+    const t = e.target.closest("[data-code]");
+    if (!t) { tip.hidden = true; return; }
+    const code = t.dataset.code, r = st.metric && corpus.matrix.find((x) => x.id === st.metric);
+    tip.textContent = C[code].name + (r ? `: ${r.values[code] === "not_researched" ? "not researched" : r.values[code]}` : "");
+    const b = map.parentElement.getBoundingClientRect();
+    tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.hidden = false;
+  });
+  map.addEventListener("mouseleave", () => (tip.hidden = true));
+  const open = (e) => { const t = e.target.closest("[data-code]"); if (t) go(`#/country/${t.dataset.code}`); };
+  map.addEventListener("click", open);
+  map.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
+}
+
+// ---------- panel views ----------
+function home() {
+  return `
+  <div class="card hero">
+    <h1>Agrivoltaic policy &amp; regulation, country by country</h1>
+    <p class="lede">Select a country on the map, or search in plain language across all five: Austria, Czechia, France, Germany and Spain. Each profile covers legal definitions, targets, subsidies, technical and agronomic rules, permitting, energy market access and enforcement.</p>
+    <div class="examples" aria-label="Example questions">${EXAMPLES.map((e) => `<button class="chip" data-act="example" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
+    <div class="cta">
+      <a href="#/compare"><strong>Compare countries</strong><span>Side-by-side matrix of ${corpus.matrix.length} criteria</span></a>
+      <a href="#/timeline"><strong>Policy timeline</strong><span>${corpus.timeline.length} legislative events, 2013–2027</span></a>
+      <a href="#/about"><strong>About &amp; method</strong><span>Sources, limitations, how to read “verifiable”</span></a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>At a glance</h2>
+    <p class="lede">Number of the ${corpus.matrix.length} matrix criteria answered “Yes” (a rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
+    <div class="glance">${CODES.map((c) => `<a class="row" href="#/country/${c}" style="text-decoration:none;color:inherit"><span><strong>${esc(C[c].name)}</strong></span><span class="v badge b-type">${pctYes(c)}</span></a>`).join("")}</div>
+  </div>`;
+}
+
+function glance(code) {
+  let area = "", h = '<div class="glance">';
+  for (const r of corpus.matrix) {
+    if (r.area !== area) { area = r.area; h += `<div class="area">${esc(AREAS[area])}</div>`; }
+    const f = r.flags?.[code];
+    h += `<div class="row"><span title="${esc(r.question)}">${esc(r.label)}</span><span class="v">${cell(r.values[code])}${f ? `<span class="matrix"><span class="flag" title="${esc(f)}">⚑</span></span>` : ""}</span></div>`;
+  }
+  return h + "</div>";
+}
+
+function countryView(code) {
+  const { tab } = st.route, c = C[code];
+  const tabs = TABS.map(([k, l]) => `<a href="#/country/${code}/${k}" class="${k === tab ? "on" : ""}">${l}</a>`).join("");
+  const body = { overview, requirements, timeline, "deep-dive": deepDive, sources }[tab](code);
+  return `<div class="card"><div class="country-head"><div><h1>${esc(c.name)}</h1>${c.native !== c.name ? `<small>${esc(c.native)}</small>` : ""}</div>
+    <span class="badge b-type" title="Matrix criteria answered Yes (a rule or target exists)">${pctYes(code)} criteria covered</span></div>
+    <nav class="tabs" aria-label="Sections">${tabs}</nav>${body}</div>`;
+}
+
+function overview(code) {
+  const paras = corpus.discussion.countries[code] || [];
+  const flagged = corpus.matrix.some((r) => r.flags?.[code]);
+  return `<h2>Assessment</h2>${paras.map((p, i) => `<p data-id="disc-${code.toLowerCase()}-${i}">${esc(p)}</p>`).join("") || "<p>No assessment available.</p>"}
+    <h2 style="margin-top:22px">Criteria at a glance</h2>
+    <p class="lede">Hover a label for the full question. Full definitions are in the <a href="#/about">method notes</a>.</p>${glance(code)}
+    ${flagged ? '<div class="note"><span class="matrix"><span class="flag">⚑</span></span> The matrix value differs from the report’s own country text. See the flagged item and check the deep-dive.</div>' : ""}`;
+}
+
+function requirements(code) {
+  const all = corpus.requirements.filter((r) => r.country === code);
+  const f = st.rf;
+  const list = all.filter((r) => (!f.areas.size || f.areas.has(r.area)) && (f.ver === "all" || r.verifiable === f.ver) && (f.scope === "all" || r.scope === f.scope));
+  const present = AREA_KEYS.filter((a) => all.some((r) => r.area === a));
+  const chips = present.map((a) => `<button class="chip ${f.areas.has(a) ? "on" : ""}" data-act="rf-area" data-v="${a}">${esc(AREAS[a])}</button>`).join("");
+  const scopes = [...new Set(all.map((r) => r.scope))];
+  let h = `<p class="lede">${all.length} requirements listed in the report. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
+  <div class="filters">
+    <div class="grp"><span class="lbl">Area</span>${chips}</div>
+    <div class="grp"><span class="lbl">Verifiable</span><span class="seg">${[["all", "All"], ["yes", "Yes"], ["no", "No"], ["conditional", "Conditional"]].map(([k, l]) => `<button class="${f.ver === k ? "on" : ""}" data-act="rf-ver" data-v="${k}">${l}</button>`).join("")}</span></div>
+    ${scopes.length > 1 ? `<div class="grp"><span class="lbl">Type</span><select data-act="rf-scope" aria-label="Rule type"><option value="all">All</option>${scopes.map((s) => `<option value="${s}" ${f.scope === s ? "selected" : ""}>${SCOPE[s][0]}</option>`).join("")}</select></div>` : ""}
+  </div>`;
+  if (!list.length) return h + '<div class="empty">No requirements match these filters.</div>';
+  for (const a of AREA_KEYS) {
+    const rs = list.filter((r) => r.area === a); if (!rs.length) continue;
+    h += `<div class="areahead">${esc(AREAS[a])}</div>` + rs.map(reqCard).join("");
+  }
+  return h;
+}
+const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"><strong>${esc(corpus.criteria[r.criterion] || "Requirement")}</strong>${verBadge(r.verifiable)}<span class="badge ${SCOPE[r.scope][1]}">${SCOPE[r.scope][0]}</span></div>
+  <p>${esc(r.text)}</p>${r.verifiable_note ? `<p class="src">* ${esc(r.verifiable_note)}</p>` : ""}${r.instrument ? `<p class="src">Source: ${esc(r.instrument)}</p>` : ""}</article>`;
+
+function tlCard(t, showCountry) {
+  const [sl, sc] = STATUS[t.status];
+  return `<article class="tl ${t.status}" data-id="${t.id}"><div class="when">${esc(t.date_label)}${t.date_note ? ` · ${esc(t.date_note)}` : ""}${showCountry ? ` · ${esc(C[t.country].name)}` : ""}</div>
+  <h4>${esc(t.title)} <span class="badge ${sc}">${sl}</span></h4><div class="src" style="font-size:12.5px;color:var(--muted)">${esc(t.citation)} · ${esc(t.actor)} · ${esc(t.category)}</div><p>${esc(t.text)}</p></article>`;
+}
+function timeline(code) {
+  const evs = corpus.timeline.filter((t) => t.country === code && (st.tf === "all" || t.status === st.tf));
+  let h = `<div class="filters"><div class="grp"><span class="lbl">Show</span><span class="seg">${[["all", "All"], ["in_force", "In force"], ["adopted_not_in_force", "Adopted"], ["planned", "Planned"]].map(([k, l]) => `<button class="${st.tf === k ? "on" : ""}" data-act="tf" data-v="${k}">${l}</button>`).join("")}</span></div></div>`;
+  if (!evs.length) return h + '<div class="empty">No events with this status.</div>';
+  let phase = null; h += '<div class="tl-list">';
+  for (const t of evs) { if (t.phase !== phase) { phase = t.phase; h += `<div class="phase">${esc(phase)}</div>`; } h += tlCard(t); }
+  return h + "</div>";
+}
+
+function deepDive(code) {
+  const secs = corpus.sections.filter((s) => s.country === code);
+  let h = '<p class="lede">Full text of the country analysis, organised by assessment area.</p>';
+  for (const a of AREA_KEYS) {
+    const ss = secs.filter((s) => s.area === a); if (!ss.length) continue;
+    const ids = ss.map((s) => s.id).join(" ");
+    h += `<details class="dd" data-ids="${ids}" ${st.route.focus && ids.includes(st.route.focus.replace(/-p\d+(-\d+)?$/, "")) ? "open" : ""}><summary>${esc(AREAS[a])}</summary><div class="body">`;
+    for (const s of ss) {
+      if (ss.length > 1 && s.heading.toLowerCase() !== AREAS[a].toLowerCase().replace(/s$/, "") && !/^(legal definitions|technical requirements|agronomic requirements)$/i.test(s.heading)) h += `<h5>${esc(s.heading)}</h5>`;
+      s.paragraphs.forEach((p, i) => (h += `<p data-sid="${s.id}-p${i}">${esc(p)}</p>`));
+    }
+    h += "</div></details>";
+  }
+  return h;
+}
+
+function sources(code) {
+  const own = corpus.references.filter((r) => r.cited_in.includes(code));
+  const gen = corpus.references.filter((r) => !r.cited_in.length);
+  const li = (r) => `<li>${esc(r.text)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">link ↗</a>` : ""}</li>`;
+  return `<p class="lede">References cited in the ${esc(C[code].name)} analysis. Matching is automatic (by title or author), so check the full list if a source seems missing.</p>
+  <ol class="refs">${own.map(li).join("")}</ol>
+  <details class="dd"><summary>General and background references (${gen.length})</summary><div class="body"><ol class="refs">${gen.map(li).join("")}</ol></div></details>`;
+}
+
+function compare() {
+  const cols = CODES.filter((c) => st.compare.has(c));
+  const sel = `<div class="filters"><div class="grp"><span class="lbl">Countries</span>${CODES.map((c) => `<button class="chip ${st.compare.has(c) ? "on" : ""}" data-act="cmp" data-v="${c}">${esc(C[c].name)}</button>`).join("")}</div></div>`;
+  let area = "", rows = "";
+  for (const r of corpus.matrix) {
+    if (r.area !== area) { area = r.area; rows += `<tr class="area"><td colspan="${cols.length + 1}">${esc(AREAS[area])}</td></tr>`; }
+    const open = st.openCrit.has(r.id);
+    rows += `<tr class="crit" data-act="crit" data-v="${r.id}" tabindex="0" aria-expanded="${open}"><th scope="row" title="${esc(r.question)}">${open ? "▾" : "▸"} ${esc(r.label)}</th>${cols.map((c) => `<td class="c">${cell(r.values[c])}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`;
+    if (open) {
+      const critKey = r.id;
+      rows += `<tr class="detail"><td colspan="${cols.length + 1}"><p class="lede" style="margin-top:0">${esc(r.question)}</p><div class="cols">${cols.map((c) => {
+        const rs = corpus.requirements.filter((q) => q.country === c && q.criterion === critKey);
+        const flag = r.flags?.[c];
+        return `<div class="col"><h6>${esc(C[c].name)}</h6>${rs.length ? rs.map((q) => `<p style="margin:0 0 6px">${esc(q.text)} ${verBadge(q.verifiable)}</p>`).join("") : '<span class="src" style="color:var(--muted)">No requirement entry listed in the report for this criterion.</span>'}${flag ? `<p class="src" style="color:var(--warn)">⚑ ${esc(flag)}</p>` : ""}<a href="#/country/${c}/requirements">Open ${esc(C[c].name)} →</a></div>`;
+      }).join("")}</div></td></tr>`;
+    }
+  }
+  const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
+  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a row to read the underlying rules side by side. <span class="matrix"><span class="flag">⚑</span></span> marks a matrix value that disagrees with the report’s own country text and awaits confirmation.</p>${sel}
+    <div class="tablewrap"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
+}
+
+function timelineAll() {
+  const dated = corpus.timeline.filter((t) => t.date);
+  const years = []; for (let y = Math.min(...dated.map((t) => +t.date.slice(0, 4))); y <= Math.max(...dated.map((t) => +t.date.slice(0, 4))); y++) years.push(y);
+  const undated = corpus.timeline.filter((t) => !t.date);
+  const sel = corpus.timeline.find((t) => t.id === st.laneSel);
+  // compress long empty stretches: show only years that have events
+  const used = years.filter((y) => dated.some((t) => +t.date.slice(0, 4) === y));
+  const head = `<tr><th class="cn">Country</th>${used.map((y) => `<th>${y}</th>`).join("")}<th>Undated</th></tr>`;
+  const body = CODES.map((c) => `<tr><td class="cn"><a href="#/country/${c}/timeline">${esc(C[c].name)}</a></td>${used.map((y) => `<td>${dated.filter((t) => t.country === c && +t.date.slice(0, 4) === y).map((t) => `<button class="ev ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}"><b>${esc(t.date_label.replace(/ \d{4}$/, ""))}</b><span>${esc(t.title)}</span></button>`).join("")}</td>`).join("")}<td>${undated.filter((t) => t.country === c).map((t) => `<button class="ev ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}"><b>${esc(t.date_label)}</b><span>${esc(t.title)}</span></button>`).join("")}</td></tr>`).join("");
+  return `<div class="card"><h2>Policy timeline, all countries</h2><p class="lede">Years without events are omitted. Dashed outlines are adopted-but-not-in-force or planned measures. Select an event for details.</p>
+  <div class="lanes"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  <div style="margin-top:14px">${sel ? tlCard(sel, true) + `<p><a href="#/country/${sel.country}/timeline?focus=${sel.id}">Open in ${esc(C[sel.country].name)} profile →</a></p>` : '<p class="lede">Select an event above.</p>'}</div></div>`;
+}
+
+function about() {
+  const lim = corpus.discussion.cross.find((s) => /limitations/i.test(s.heading));
+  return `<div class="card"><h2>About this observatory</h2>
+  <p>This tool turns the findings of a pilot study of agrivoltaic (APV) policy in five EU countries into an interactive reference for developers and investors. All content comes from the study’s final report (ACT project 3.730, December 2026): the comparison matrix, per-country requirement tables, policy timelines, country deep-dives, assessments and references.</p>
+  <h3>How to read the matrix</h3>
+  <p>The study divides APV regulation into eight assessment areas: ${Object.values(AREAS).map(esc).join(", ")}. Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a rule or target exists, not that it is favourable.</p>
+  <h3>What “verifiable” means</h3>
+  <p>Each requirement is tagged by whether it is <em>quantitatively and unmistakably verifiable</em> (for example “at least 2.10 m above ground”) or qualitative (for example “water availability must be adapted to the crops”). “Conditional” means it becomes verifiable once specifications are provided in the permit application.</p>
+  <h3>Rule types</h3>
+  <p>Where the report makes clear what a requirement attaches to, it is labelled: <strong>binding rule</strong> (general law), <strong>condition for subsidy / grant</strong> (applies to obtain the support), <strong>technical standard</strong> (e.g. DIN SPEC 91434, not binding on its own) or <strong>optional, scored in grant</strong>.</p>
+  <h3>How search works</h3>
+  <p>Search runs entirely in your browser. A small language model (downloaded once, then cached) turns your question into a numeric fingerprint and compares it with pre-computed fingerprints of every requirement, timeline entry and report paragraph; exact keyword matching runs alongside so numbers and legal names are still found. Nothing you type is sent anywhere.</p>
+  ${lim ? `<h3>${esc(lim.heading)}</h3>${lim.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}` : ""}
+  <h3>Disclaimer</h3>
+  <p>The source report was produced by MSc students as part of an academic programme and is not an official publication of their university. This site is informational and not legal advice: always verify against the primary legal text.</p>
+  <p class="src" style="color:var(--muted)">Content built ${esc(new Date(corpus.built).toLocaleDateString("en-GB"))}.</p></div>`;
+}
+
+// ---------- search results ----------
+function searchView() {
+  const R = st.results, q = st.q;
+  const scopeLabel = st.route.view === "country" && !st.scopeAll ? C[st.route.code].name : "all countries";
+  const typeChips = Object.entries(TYPE).map(([k, l]) => `<button class="chip ${st.sf.types.has(k) ? "on" : ""}" data-act="sf-type" data-v="${k}">${l}</button>`).join("");
+  const areaChips = AREA_KEYS.map((a) => `<button class="chip ${st.sf.areas.has(a) ? "on" : ""}" data-act="sf-area" data-v="${a}">${esc(AREAS[a])}</button>`).join("");
+  let h = `<div class="card"><div class="country-head"><h2>Results for “${esc(q)}”</h2><button class="chip" data-act="clear">✕ Clear search</button></div>
+  <p class="lede">${R ? `${R.results.length} result${R.results.length === 1 ? "" : "s"} in ${esc(scopeLabel)} · ${R.mode === "hybrid" ? "semantic + keyword" : "keyword"} ranking` : "Searching…"}</p>
+  <div class="filters"><div class="grp"><span class="lbl">Type</span>${typeChips}</div><div class="grp"><span class="lbl">Area</span>${areaChips}</div></div>`;
+  if (R && search.state !== "ready" && search.state !== "unavailable" && search.state !== "error") h += '<div class="note">Semantic search is still loading; showing keyword results for now. They will refresh automatically.</div>';
+  if (R && search.state === "unavailable") h += '<div class="note">Keyword search only: the semantic model is not included in this build.</div>';
+  if (R && !R.results.length) h += '<div class="empty">No matches. Try different wording, remove filters, or search all countries.</div>';
+  for (const { doc: d, rel } of R?.results || []) {
+    const tab = TAB_FOR[d.type];
+    const href = d.country === "ALL" ? `#/compare?focus=${d.id}` : `#/country/${d.country}/${tab}?focus=${d.id}`;
+    const long = d.text.length > 420;
+    const body = highlight(esc(long ? d.text.slice(0, 420).replace(/\s+\S*$/, "") + "…" : d.text), q);
+    const req = d.type === "requirement" ? corpus.requirements.find((r) => r.id === d.id) : null;
+    h += `<article class="res"><div class="meta"><span class="badge b-type">${TYPE[d.type]}</span><span class="badge b-grey">${esc(countryName(d.country))}</span>${d.area ? `<span class="badge b-grey">${esc(AREAS[d.area])}</span>` : ""}${req ? verBadge(req.verifiable) : ""}<span class="rel" title="Relative relevance"><i style="width:${Math.round(rel * 100)}%"></i></span></div>
+    <h4>${esc(d.title)}</h4><p>${body}</p><a class="go" href="${href}">Open in context →</a></article>`;
+  }
+  return h + "</div>";
+}
+
+// ---------- render ----------
+function renderPanel() {
+  const r = st.route; let h;
+  if (st.q) h = searchView();
+  else if (r.view === "country") h = countryView(r.code);
+  else if (r.view === "compare") h = compare();
+  else if (r.view === "timeline") h = timelineAll();
+  else if (r.view === "about") h = about();
+  else h = home();
+  $("#panel").innerHTML = h;
+  document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === (r.view === "country" ? "home" : r.view)));
+  $(".layout").classList.toggle("wide", ["compare", "timeline", "about"].includes(r.view) && !st.q);
+  renderScopeChips();
+  applyFocus();
+}
+function applyFocus() {
+  const f = st.route.focus; if (!f || st.q) return;
+  const base = f.replace(/-p\d+(-\d+)?$/, "");
+  const el = document.querySelector(`[data-id="${f}"],[data-id="${f.replace(/-\d+$/, "")}"],[data-sid="${f.replace(/-\d+$/, "")}"],[data-sid="${f}"],[data-cross="${f.replace(/^cross-/, "").replace(/-\d+(-\d+)?$/, "")}-${(f.match(/-(\d+)(?:-\d+)?$/) || [])[1]}"]`)
+    || document.querySelector(`details[data-ids~="${base}"]`);
+  if (!el) return;
+  const d = el.closest("details"); if (d) d.open = true;
+  el.classList.add("focus");
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function renderScopeChips() {
+  const el = $("#scopeChips");
+  if (st.route.view !== "country") { el.innerHTML = ""; return; }
+  const n = C[st.route.code].name;
+  el.innerHTML = `Search in: <button class="chip ${st.scopeAll ? "" : "on"}" data-act="scope" data-v="one">${esc(n)} only</button> <button class="chip ${st.scopeAll ? "on" : ""}" data-act="scope" data-v="all">All countries</button>`;
+}
+function updateStatus(state, detail) {
+  const el = $("#modelStatus");
+  const map = {
+    idle: ['<span class="dot"></span>Semantic search loads on first search (~35 MB, cached afterwards)'],
+    loading: [`<span class="dot load"></span>Loading semantic model… ${detail?.pct ?? 0}%`],
+    ready: ['<span class="dot ok"></span>Semantic search ready'],
+    unavailable: ['<span class="dot"></span>Keyword search'],
+    error: ['<span class="dot"></span>Semantic search unavailable, using keyword search'],
+  };
+  el.innerHTML = map[state][0];
+}
+
+let seq = 0;
+async function runSearch() {
+  const my = ++seq;
+  if (!st.q.trim()) { st.results = null; renderPanel(); return; }
+  if (search.state === "idle") search.loadModel();
+  const scope = { types: st.sf.types, areas: st.sf.areas };
+  if (st.route.view === "country" && !st.scopeAll) scope.country = st.route.code;
+  const res = await search.search(st.q, scope);
+  if (my !== seq) return;
+  st.results = res; renderPanel();
+}
+
+// ---------- events ----------
+function onRoute() {
+  st.route = parseHash();
+  st.scopeAll = st.route.view !== "country"; // inside a country, search that country by default
+  st.q = ""; st.results = null; $("#q").value = "";
+  renderMap(); renderPanel();
+  if (!st.route.focus) window.scrollTo({ top: 0 });
+}
+window.addEventListener("hashchange", onRoute);
+
+$("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); st.q = $("#q").value; runSearch(); });
+let deb; $("#q").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { st.q = e.target.value; runSearch(); }, 280); });
+$("#q").addEventListener("focus", () => { if (search.state === "idle") search.loadModel(); }, { once: true });
+search.onState((s, d) => { updateStatus(s, d); if (s === "ready" && st.q) runSearch(); });
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const v = t.dataset.v, act = t.dataset.act, toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
+  if (act === "example") { $("#q").value = t.dataset.q; st.q = t.dataset.q; runSearch(); $("#q").focus(); return; }
+  if (act === "clear") { $("#q").value = ""; st.q = ""; st.results = null; renderPanel(); return; }
+  if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
+  if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }
+  if (act === "sf-area") { toggle(st.sf.areas, v); runSearch(); return; }
+  if (act === "rf-area") toggle(st.rf.areas, v);
+  else if (act === "rf-ver") st.rf.ver = v;
+  else if (act === "tf") st.tf = v;
+  else if (act === "cmp") { toggle(st.compare, v); if (!st.compare.size) st.compare.add(v); }
+  else if (act === "crit") toggle(st.openCrit, v);
+  else if (act === "ev") st.laneSel = v;
+  else return;
+  const y = window.scrollY; renderPanel(); window.scrollTo({ top: y });
+});
+document.addEventListener("change", (e) => { if (e.target.dataset.act === "rf-scope") { st.rf.scope = e.target.value; renderPanel(); } });
+document.addEventListener("keydown", (e) => { const t = e.target.closest?.('tr[data-act="crit"]'); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+
+initMapControls();
+updateStatus(search.state);
+onRoute();

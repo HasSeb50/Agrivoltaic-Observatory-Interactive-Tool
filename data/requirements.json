@@ -1,0 +1,483 @@
+[
+ {
+  "id": "at-01",
+  "country": "AT",
+  "area": "technical",
+  "criterion": "land_loss_infrastructure",
+  "text": "Maximum 7% land loss to installations and structures of the PV panels.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-02",
+  "country": "AT",
+  "area": "technical",
+  "criterion": "panel_coverage",
+  "text": "Solar panels must be distributed evenly over the whole area.",
+  "verifiable": "no",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-03",
+  "country": "AT",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Elevated modules must be more than 2 m above the ground (lowest edge of the module table at least 2 m); vertically mounted modules are also accepted.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-04",
+  "country": "AT",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "The sizing of the modules must leave gaps between poles or vertical installations that are large enough for the planned form of land use, producing either plant or animal products.",
+  "verifiable": "conditional",
+  "verifiable_note": "Can be quantitative and verifiable when the specifications are provided in the permit application.",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-05",
+  "country": "AT",
+  "area": "agronomic",
+  "criterion": "agro_land_area",
+  "text": "Maintain workability of the land: the entirety of the agriculturally usable area can be farmed.",
+  "verifiable": "no",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-06",
+  "country": "AT",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Water availability must be adapted to the crops.",
+  "verifiable": "no",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-07",
+  "country": "AT",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Soil erosion caused by the APV installation must be minimised.",
+  "verifiable": "no",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "at-08",
+  "country": "AT",
+  "area": "agronomic",
+  "criterion": "agro_land_area",
+  "text": "Planned agricultural use of the land must be possible on at least 75% of the total area.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "EAG Investitionszuschüsseverordnung-Strom 2026, § 9"
+ },
+ {
+  "id": "cz-01",
+  "country": "CZ",
+  "area": "agronomic",
+  "criterion": "agro_land_area",
+  "text": "At least 95% of the land area must be used for agricultural activity in horizontal systems.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-02",
+  "country": "CZ",
+  "area": "agronomic",
+  "criterion": "agro_land_area",
+  "text": "At least 80% of the land area must be used for agricultural activity in vertical systems.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-03",
+  "country": "CZ",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Horizontal systems must be at least 2.10 m above the ground.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-04",
+  "country": "CZ",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Vertical systems: the ratio of the distance between module rows to the maximum height is 3:1. 50 cm on either side of a module is not counted as agriculturally usable land.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-05",
+  "country": "CZ",
+  "area": "agronomic",
+  "criterion": "approved_crops",
+  "text": "APV is only allowed in specified agricultural land-use categories: vineyards, hopyards, tree nurseries, container-grown crops or truffle areas.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-06",
+  "country": "CZ",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Damage to the soil by the APV installation and its removal must be minimised.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Decree No. 425/2024 Coll."
+ },
+ {
+  "id": "cz-07",
+  "country": "CZ",
+  "area": "permitting",
+  "criterion": "decommissioning",
+  "text": "A reclamation plan for after the removal of the PV modules must be submitted.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Act No. 334/1992 Coll."
+ },
+ {
+  "id": "cz-08",
+  "country": "CZ",
+  "area": "permitting",
+  "criterion": "land_use_restrictions",
+  "text": "Land must be registered in the LPIS (Land Parcel Identification System) and be approved for APV by the Agricultural Land Fund (ZPF) protection authority.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Act No. 334/1992 Coll."
+ },
+ {
+  "id": "cz-09",
+  "country": "CZ",
+  "area": "permitting",
+  "criterion": "other",
+  "text": "A building permit and an energy generation licence are needed if the APV system capacity is 100 kW or more.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Building Act No. 283/2021 Coll.; Energy Act No. 458/2000 Coll."
+ },
+ {
+  "id": "cz-10",
+  "country": "CZ",
+  "area": "enforcement",
+  "criterion": "monitoring",
+  "text": "Agricultural continuity is monitored throughout the system's lifespan by the ZPF protection authority, the Ministry of Agriculture (MZe) and the State Agricultural Intervention Fund (SZIF).",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Joint methodological guideline 2026"
+ },
+ {
+  "id": "fr-01",
+  "country": "FR",
+  "area": "technical",
+  "criterion": "land_loss_infrastructure",
+  "text": "At most 10% of the APV area may become unusable for farming (e.g. foundations, areas machines cannot reach).",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-118"
+ },
+ {
+  "id": "fr-02",
+  "country": "FR",
+  "area": "technical",
+  "criterion": "panel_coverage",
+  "text": "Coverage rate of at most 40% for installations above 10 MWp, unless they use a \"proven technology\" (the list of proven technologies has not yet been published).",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-118 and R314-119"
+ },
+ {
+  "id": "fr-03",
+  "country": "FR",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Panel height and row spacing must allow normal farming, farm machinery and animal welfare. No minimum height or distance is set.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-118"
+ },
+ {
+  "id": "fr-04",
+  "country": "FR",
+  "area": "permitting",
+  "criterion": "decommissioning",
+  "text": "The installation must be reversible.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Loi n° 2023-175 (APER)"
+ },
+ {
+  "id": "fr-05",
+  "country": "FR",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "The installation must provide at least one direct service to the farm: better agronomic potential, climate adaptation, protection against climatic hazards, or animal welfare.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "Energy Code art. L314-36; DGPE instruction 2025-93, section 2.8"
+ },
+ {
+  "id": "fr-06",
+  "country": "FR",
+  "area": "agronomic",
+  "criterion": "yield_loss",
+  "text": "Average crop yield must be more than 90% of the yield on a control zone or local reference (five-year average excluding best and worst year). Livestock farms are assessed on stocking density or fodder production.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-114; Arrêté du 5 juillet 2024, art. 3"
+ },
+ {
+  "id": "fr-07",
+  "country": "FR",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "A control zone without panels of at least 5% of the APV plot, up to a maximum of 1 ha, is required (with exceptions, e.g. proven technology or coverage below 40%).",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-114 and R314-115"
+ },
+ {
+  "id": "fr-08",
+  "country": "FR",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "The installation must benefit an active farmer. It may operate without one for at most 18 months.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-109"
+ },
+ {
+  "id": "fr-09",
+  "country": "FR",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "The farmer's income from the plot must not fall below the average income before installation.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-117"
+ },
+ {
+  "id": "fr-10",
+  "country": "FR",
+  "area": "permitting",
+  "criterion": "other",
+  "text": "3 kWp up to 3 MWp needs a prior declaration. Projects of 3 MWp or more need a building permit and a full environmental impact assessment.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'urbanisme art. R*421-1; Décret n° 2026-674, art. 18"
+ },
+ {
+  "id": "fr-11",
+  "country": "FR",
+  "area": "permitting",
+  "criterion": "decommissioning",
+  "text": "Authorisation for at most 40 years, with a possible extension of 10 years, followed by dismantling and site restoration.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Loi n° 2023-175; DGPE instruction 2025-93"
+ },
+ {
+  "id": "fr-12",
+  "country": "FR",
+  "area": "permitting",
+  "criterion": "decommissioning",
+  "text": "Financial guarantee for dismantling: EUR 1,000 × P² below 10 MWp and EUR 10,000 × P above (P = peak capacity in MWp).",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Arrêté du 5 juillet 2024"
+ },
+ {
+  "id": "fr-13",
+  "country": "FR",
+  "area": "enforcement",
+  "criterion": "monitoring",
+  "text": "Monitoring reports at commissioning and in year 6, then every 5 years (proven technology), every 3 years (non-proven, coverage below 40%) or every year (all others).",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "Code de l'énergie, art. R314-120 to R314-123"
+ },
+ {
+  "id": "de-01",
+  "country": "DE",
+  "area": "technical",
+  "criterion": "land_loss_infrastructure",
+  "text": "At most 10% land loss to installations and structures for category I APV (elevated systems).",
+  "verifiable": "yes",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434"
+ },
+ {
+  "id": "de-02",
+  "country": "DE",
+  "area": "technical",
+  "criterion": "land_loss_infrastructure",
+  "text": "At most 15% land loss to installations and structures for category II APV (ground-level systems). The 15% figure is also in the CAP definition.",
+  "verifiable": "yes",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434; GAPDZV § 12"
+ },
+ {
+  "id": "de-03",
+  "country": "DE",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Category I APV systems must be at least 2.10 m above the ground.",
+  "verifiable": "yes",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434"
+ },
+ {
+  "id": "de-04",
+  "country": "DE",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Vertically oriented PV modules must be at least 0.8 m above the ground.",
+  "verifiable": "yes",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434"
+ },
+ {
+  "id": "de-05",
+  "country": "DE",
+  "area": "technical",
+  "criterion": "panel_coverage",
+  "text": "At most 25,000 square metres of land may be covered with PV systems.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "BauGB § 35 Abs. 1 Nr. 9"
+ },
+ {
+  "id": "de-06",
+  "country": "DE",
+  "area": "agronomic",
+  "criterion": "yield_loss",
+  "text": "The agricultural yield must be at least 66% of the reference yield (three-year average on the same or comparable land).",
+  "verifiable": "yes",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434"
+ },
+ {
+  "id": "de-07",
+  "country": "DE",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Post spacing must match the width of standard agricultural machinery.",
+  "verifiable": "no",
+  "scope": "standard",
+  "instrument": "DIN SPEC 91434"
+ },
+ {
+  "id": "de-08",
+  "country": "DE",
+  "area": "permitting",
+  "criterion": "other",
+  "text": "Only one installation is allowed to operate per farm.",
+  "verifiable": "yes",
+  "scope": "binding",
+  "instrument": "BauGB § 35 Abs. 1 Nr. 9"
+ },
+ {
+  "id": "de-09",
+  "country": "DE",
+  "area": "permitting",
+  "criterion": "decommissioning",
+  "text": "A declaration of undertaking (to dismantle and remove ground surfacing when use ends) must be submitted to receive building permission.",
+  "verifiable": "no",
+  "scope": "binding",
+  "instrument": "BauGB § 35"
+ },
+ {
+  "id": "es-01",
+  "country": "ES",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Agriculture must remain the primary use, and the farmable part must allow agricultural activity.",
+  "verifiable": "no",
+  "scope": "subsidy_condition",
+  "instrument": "Orden TED/765/2024 (RENOINN), art. 6"
+ },
+ {
+  "id": "es-02",
+  "country": "ES",
+  "area": "technical",
+  "criterion": "energy_output",
+  "text": "Minimum capacity: more than 200 kWp in total. Grouped installations must each exceed 15 kWp, share one owner and one subprogramme.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "Orden TED/765/2024 (RENOINN), Anexo 1"
+ },
+ {
+  "id": "es-03",
+  "country": "ES",
+  "area": "technical",
+  "criterion": "panel_coverage",
+  "text": "Ground cover below 40% of the project area; up to 80% with panels of at least 25% transparency mounted above the crop.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "Orden TED/765/2024 (RENOINN), Anexo 1"
+ },
+ {
+  "id": "es-04",
+  "country": "ES",
+  "area": "technical",
+  "criterion": "land_loss_infrastructure",
+  "text": "No more than 10% loss of farmable area.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "Orden TED/765/2024 (RENOINN), Anexo 1"
+ },
+ {
+  "id": "es-05",
+  "country": "ES",
+  "area": "technical",
+  "criterion": "module_height",
+  "text": "Structure height by subprogramme: 1.1 interspersed with the crop; 1.2 raised 2–4 m; 1.3 raised over 4 m. Measured from the base of the agricultural surface to the lower panel edge, or to the rotation axis for trackers.",
+  "verifiable": "yes",
+  "scope": "subsidy_condition",
+  "instrument": "Orden TED/765/2024 (RENOINN), Anexo 1"
+ },
+ {
+  "id": "es-06",
+  "country": "ES",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Binding agreement with the farmer on conditions of farming and compatibility, where the developer does not farm the land. Positively evaluated for RENOINN grants, not mandatory.",
+  "verifiable": "no",
+  "scope": "optional_scored",
+  "instrument": "Orden TED/765/2024 (RENOINN)"
+ },
+ {
+  "id": "es-07",
+  "country": "ES",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Control zone of at least 5% of the APV area, same crop and terrain, close to the plant. Positively evaluated for RENOINN grants, not mandatory.",
+  "verifiable": "yes",
+  "scope": "optional_scored",
+  "instrument": "Orden TED/765/2024 (RENOINN)"
+ },
+ {
+  "id": "es-08",
+  "country": "ES",
+  "area": "agronomic",
+  "criterion": "other",
+  "text": "Meteorological and crop sensors. Positively evaluated for RENOINN grants, not mandatory.",
+  "verifiable": "no",
+  "scope": "optional_scored",
+  "instrument": "Orden TED/765/2024 (RENOINN)"
+ }
+]
