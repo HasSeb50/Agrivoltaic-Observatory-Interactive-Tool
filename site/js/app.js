@@ -88,6 +88,8 @@ function renderMap() {
   $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
   const LEG = { yes: ["#6fbf8f", "Yes"], no: ["#e2c98b", "No"], regional: ["#b9a3de", "Regionally dependent"], text: ["#8fb3de", "Other / descriptive"], not_researched: ["#c9d0d3", "Not researched"] };
   const present = metric ? [...new Set(CODES.map((c) => { const v = metric.values[c]; return LEG[v] ? v : "text"; }))] : [];
+  const ORDER = Object.keys(LEG); // fixed order: Yes, No, Regionally dependent, Other, Not researched
+  present.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   $("#mapLegend").innerHTML = metric
     ? present.map((k) => `<span><i style="background:${LEG[k][0]}"></i>${LEG[k][1]}</span>`).join("")
     : byTopic
