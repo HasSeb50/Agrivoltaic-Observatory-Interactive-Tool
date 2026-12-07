@@ -27,6 +27,7 @@ def clean(t: str) -> str:
     t = re.sub(r"<img[^>]*/>", "", t)
     t = re.sub(r"\[\^(\d+)\]", lambda m: f" [note: {FOOTNOTES.get(m.group(1), '')}]", t)
     t = t.replace("\\[", "[").replace("\\]", "]").replace("\\|", "|")
+    t = t.replace("Claud.", "Claude.")  # typo in the source report
     t = t.replace("\\<", "<").replace("\\>", ">").replace("\\*", "*")
     t = re.sub(r"\*\*+", "", t)            # bold markers (incl. stray ones)
     t = re.sub(r"(?<!\w)\*([^*\n]+)\*(?!\w)", r"\1", t)  # italics
