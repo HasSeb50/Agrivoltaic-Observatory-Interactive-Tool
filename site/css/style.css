@@ -137,6 +137,8 @@ table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .cols .col{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:13.5px}
 .cols .col h6{margin:0 0 4px;font-size:13px}
+.cols .col>a{display:block;margin-top:8px}
+.cols .col>.src{display:block;margin:0 0 4px}
 
 /* swimlane timeline */
 .lanes{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
