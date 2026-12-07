@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 const [corpus, mapData, changelog] = await Promise.all([
   fetch(new URL("data/corpus.json?v=__V__", BASE)).then((r) => r.json()),
-  fetch(new URL("data/map.json", BASE)).then((r) => r.json()),
+  fetch(new URL("data/map.json?v=__V__", BASE)).then((r) => r.json()),
   fetch(new URL("data/changelog.json?v=__V__", BASE)).then((r) => r.json()).catch(() => []),
 ]);
 const C = Object.fromEntries(corpus.countries.map((c) => [c.code, c]));
