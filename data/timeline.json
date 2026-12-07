@@ -5,7 +5,7 @@
   "date": "2021-07-27",
   "date_label": "27 July 2021",
   "date_note": "in force 28 July 2021",
-  "title": "EAG – Renewable Energy Expansion Act",
+  "title": "Erneuerbaren-Ausbau-Gesetz (EAG)",
   "citation": "BGBl. I Nr. 150/2021",
   "phase": "Legal basis",
   "category": "Legal definition and targets",
@@ -13,7 +13,8 @@
   "actor": "Austrian federal level",
   "text": "Renewable Energy Expansion Act: defines agrivoltaics (§ 5), targets 100% renewable electricity by 2030 (+27 TWh, of which 11 TWh PV) and creates the support instruments.",
   "ref": "ref-019",
-  "link_note": "Current consolidated text of the EAG (Austrian legal information system)"
+  "link_note": "Current consolidated text of the EAG (Austrian legal information system)",
+  "title_en": "Renewable Energy Expansion Act"
  },
  {
   "id": "at-t2",
@@ -37,7 +38,7 @@
   "date": "2022-04-06",
   "date_label": "6 April 2022",
   "date_note": "first funding call opened 21 April 2022",
-  "title": "EAG-IZV 2022",
+  "title": "EAG-Investitionszuschüsseverordnung-Strom (EAG-IZV) 2022",
   "citation": "BGBl. II Nr. 149/2022",
   "phase": "Support schemes",
   "category": "Investment grants",
@@ -45,7 +46,8 @@
   "actor": "Austrian federal level",
   "text": "First investment-grant ordinance under the EAG, covering new renewable plants and storage; the first funding call opened on 21 April 2022.",
   "ref": "ref-021",
-  "link_note": "Current consolidated version of the EAG-IZV ordinance (19 Jan 2026)"
+  "link_note": "Current consolidated version of the EAG-IZV ordinance (19 Jan 2026)",
+  "title_en": "Electricity investment grants ordinance under the Renewable Energy Expansion Act"
  },
  {
   "id": "at-t4",
@@ -53,7 +55,7 @@
   "date": "2023-03-15",
   "date_label": "15 March 2023",
   "date_note": "updated yearly; latest Jan 2026",
-  "title": "EAG-IZV",
+  "title": "EAG-Investitionszuschüsseverordnung-Strom (EAG-IZV)",
   "citation": "BGBl. II Nr. 64/2023",
   "phase": "Agrivoltaic criteria",
   "category": "Agrivoltaic grant criteria",
@@ -61,7 +63,8 @@
   "actor": "Austrian federal level",
   "text": "Current grant ordinance: agrivoltaic plants get a 30% surcharge if they qualify as innovative PV.",
   "ref": "ref-021",
-  "link_note": "Current consolidated version of the EAG-IZV ordinance (19 Jan 2026)"
+  "link_note": "Current consolidated version of the EAG-IZV ordinance (19 Jan 2026)",
+  "title_en": "Investment grants ordinance: 30% surcharge for agrivoltaic plants qualifying as innovative PV"
  },
  {
   "id": "at-t5",
@@ -69,14 +72,15 @@
   "date": "2026-07-01",
   "date_label": "1 July 2026",
   "date_note": "planning tools apply from 2 July 2026",
-  "title": "EABG – Renewable Expansion Acceleration Act",
+  "title": "Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG)",
   "citation": "BGBl. I Nr. 47/2026",
   "phase": "Permitting reform",
   "category": "Permitting reform",
   "status": "in_force",
   "actor": "Austrian federal level",
   "text": "Implements the EU RED III directive: redesigns permitting for energy installations, including PV. Planning tools apply from 2 July 2026. Increased the renewable electricity target for 2030 to 30 TWh.",
-  "ref": "ref-020"
+  "ref": "ref-020",
+  "title_en": "Renewable Expansion Acceleration Act"
  },
  {
   "id": "at-t6",
@@ -84,14 +88,15 @@
   "date": "2027-01-01",
   "date_label": "1 January 2027",
   "date_note": "adopted, not yet in force",
-  "title": "EABG permitting rules apply",
+  "title": "Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG)",
   "citation": "EABG",
   "phase": "Permitting reform",
   "category": "Faster permits",
   "status": "adopted_not_in_force",
   "actor": "Austrian federal level",
   "text": "The act's accelerated permitting procedures for energy installations take effect.",
-  "ref": "ref-020"
+  "ref": "ref-020",
+  "title_en": "Accelerated permitting rules take effect"
  },
  {
   "id": "cz-t1",
@@ -99,7 +104,7 @@
   "date": "2024-05-29",
   "date_label": "29 May 2024",
   "date_note": "in force 1 July 2024",
-  "title": "Zákon 183/2024 Sb.",
+  "title": "Zákon č. 183/2024 Sb.",
   "citation": "Act 183/2024 Coll.",
   "phase": "Legal basis and targets",
   "category": "Legal definition",
@@ -107,7 +112,8 @@
   "actor": "Czech State",
   "text": "Amends the Agricultural Land Fund Protection Act (334/1992): new § 8a defines agrivoltaics as solar plants on registered farmland that stays farmed.",
   "ref": "ref-056",
-  "link_note": "Current consolidated text of Act 334/1992, which includes the new § 8a"
+  "link_note": "Current consolidated text of Act 334/1992, which includes the new § 8a",
+  "title_en": "Act amending the Agricultural Land Fund Protection Act (defines agrivoltaics)"
  },
  {
   "id": "cz-t2",
@@ -115,14 +121,15 @@
   "date": "2024-12-17",
   "date_label": "17 December 2024",
   "date_note": "in force 1 January 2025",
-  "title": "Vyhláška 425/2024 Sb.",
+  "title": "Vyhláška č. 425/2024 Sb. o agrovoltaické výrobně elektřiny",
   "citation": "Decree 425/2024 Coll.",
   "phase": "Legal basis and targets",
   "category": "Technical rules",
   "status": "in_force",
   "actor": "Czech State",
   "text": "Detailed decree: horizontal systems (modules at least 2.10 m high, 95% still farmed) or vertical rows (80% still farmed); only listed crop types, such as vineyards and hop gardens.",
-  "ref": "ref-052"
+  "ref": "ref-052",
+  "title_en": "Decree on agrivoltaic electricity production plants"
  },
  {
   "id": "cz-t3",
@@ -130,14 +137,15 @@
   "date": "2024-12-18",
   "date_label": "18 December 2024",
   "date_note": "government resolution No. 960",
-  "title": "Vnitrostátní plán (NECP update)",
+  "title": "Vnitrostátní plán (aktualizace)",
   "citation": "Government resolution No. 960",
   "phase": "Legal basis and targets",
   "category": "2030 targets",
   "status": "in_force",
   "actor": "Czech State",
   "text": "Updated national energy and climate plan: renewables to cover 30% of energy consumption by 2030, with about 10.1 GW of installed solar capacity.",
-  "ref": "ref-039"
+  "ref": "ref-039",
+  "title_en": "National Energy and Climate Plan (NECP), updated"
  },
  {
   "id": "cz-t4",
@@ -145,14 +153,15 @@
   "date": "2025-08-01",
   "date_label": "1 August 2025",
   "date_note": "building-act changes in force",
-  "title": "Lex OZE III",
+  "title": "Lex OZE III (zákon č. 87/2025 Sb.)",
   "citation": "87/2025 Sb.",
   "phase": "Rule updates",
   "category": "Simpler permits",
   "status": "in_force",
   "actor": "Czech State",
   "text": "Renewables law package: the limit for solar plants without a building permit rises from 50 kW to 100 kW.",
-  "ref": "ref-031"
+  "ref": "ref-031",
+  "title_en": "Renewable energy law package III: building-permit threshold for solar plants raised to 100 kW"
  },
  {
   "id": "cz-t5",
@@ -160,13 +169,14 @@
   "date": "2025-11-04",
   "date_label": "4 November 2025",
   "date_note": "in force 1 December 2025",
-  "title": "Vyhláška 463/2025 Sb.",
+  "title": "Vyhláška č. 463/2025 Sb.",
   "citation": "Decree 463/2025 Coll.",
   "phase": "Rule updates",
   "category": "Rules widened",
   "status": "in_force",
   "actor": "Czech State",
-  "text": "Amends Decree 425/2024: widens the conditions for agrivoltaics and adds rules for battery storage at agrivoltaic plants, following Lex OZE III."
+  "text": "Amends Decree 425/2024: widens the conditions for agrivoltaics and adds rules for battery storage at agrivoltaic plants, following Lex OZE III.",
+  "title_en": "Decree amending Decree 425/2024: wider agrivoltaic conditions and battery storage rules"
  },
  {
   "id": "cz-t6",
@@ -174,14 +184,15 @@
   "date": "2025-12-01",
   "date_label": "December 2025",
   "date_note": "applications from 15 January 2026",
-  "title": "Výzva RES+ č. 6/2025",
+  "title": "Výzva RES+ č. 6/2025 – Agrofotovoltaické elektrárny",
   "citation": "RES+ Call No. 6/2025",
   "phase": "Dedicated grant",
   "category": "Dedicated grant",
   "status": "in_force",
   "actor": "State Environmental Fund (SFŽP)",
   "text": "First grant call for agrivoltaics (Modernisation Fund): 10 kWp to 1 MWp, up to 30% of eligible costs; CZK 300 million, later cut to CZK 100 million.",
-  "ref": "ref-053"
+  "ref": "ref-053",
+  "title_en": "RES+ Call No. 6/2025: agrivoltaic power plants (grant call)"
  },
  {
   "id": "cz-t7",
@@ -196,7 +207,8 @@
   "status": "in_force",
   "actor": "Czech State",
   "text": "Joint guideline of the Environment, Agriculture and Regional Development ministries on how authorities approve agrivoltaic plants, and how MZe and SZIF inspect them.",
-  "ref": "ref-049"
+  "ref": "ref-049",
+  "title_en": "Joint methodological guideline of the environment, agriculture and regional development ministries"
  },
  {
   "id": "fr-t1",
@@ -204,7 +216,7 @@
   "date": "2023-03-10",
   "date_label": "10 March 2023",
   "date_note": "",
-  "title": "Loi n° 2023-175 (APER law)",
+  "title": "Loi n° 2023-175 (loi APER)",
   "citation": "Loi n° 2023-175",
   "phase": "Legal basis",
   "category": "Legal definition",
@@ -212,7 +224,8 @@
   "actor": "French State",
   "text": "Defines agrivoltaics in the Energy Code (art. L314-36) and sets permitting rules: prefect approval, binding CDPENAF opinion, reversibility.",
   "ref": "ref-033",
-  "link_note": "Legifrance, art. 54 of the law"
+  "link_note": "Legifrance, art. 54 of the law",
+  "title_en": "Law on accelerating renewable energy production"
  },
  {
   "id": "fr-t2",
@@ -227,7 +240,8 @@
   "status": "in_force",
   "actor": "French State",
   "text": "Sets the agronomic requirements: an active farmer, yields above 90% of a control zone or local reference, and farm income kept at its previous level.",
-  "ref": "ref-013"
+  "ref": "ref-013",
+  "title_en": "Decree on the development of agrivoltaics and conditions for solar installations on agricultural land"
  },
  {
   "id": "fr-t3",
@@ -242,7 +256,8 @@
   "status": "in_force",
   "actor": "French State",
   "text": "Implementing order: yields compared on a five-year average without the best and worst year, livestock criteria, and financial guarantees for dismantling.",
-  "ref": "ref-003"
+  "ref": "ref-003",
+  "title_en": "Ministerial order on agrivoltaic development: yield comparison and dismantling guarantees"
  },
  {
   "id": "fr-t4",
@@ -250,14 +265,15 @@
   "date": "2025-02-18",
   "date_label": "18 February 2025",
   "date_note": "",
-  "title": "DGPE instruction 2025-93",
+  "title": "Instruction DGPE 2025-93",
   "citation": "DGPE instruction 2025-93",
   "phase": "Implementation rules",
   "category": "Practical guidance",
   "status": "in_force",
   "actor": "French State",
   "text": "Ministry of Agriculture guidance on applying the rules: definition, permitting, CAP eligibility (whole plot except panel supports), monitoring and dismantling.",
-  "ref": "ref-017"
+  "ref": "ref-017",
+  "title_en": "Ministry of Agriculture instruction on applying the agrivoltaic rules"
  },
  {
   "id": "fr-t5",
@@ -273,7 +289,8 @@
   "actor": "French State",
   "text": "National energy plan to 2035. Allows a dedicated agrivoltaic tender once the sector is economically mature, and adds a yearly technology-neutral tender.",
   "ref": "ref-027",
-  "link_note": "The PPE3 plan document (the decree itself has no link in the report)"
+  "link_note": "The PPE3 plan document (the decree itself has no link in the report)",
+  "title_en": "Third multiannual energy plan (PPE3), 2026–2035"
  },
  {
   "id": "fr-t6",
@@ -281,7 +298,7 @@
   "date": "2026-07-01",
   "date_label": "July 2026",
   "date_note": "",
-  "title": "Appel d'offres simplifié",
+  "title": "Appel d'offres simplifié (CRE)",
   "citation": "CRE simplified tender",
   "phase": "Planning, support and permitting",
   "category": "Small-project support",
@@ -289,7 +306,8 @@
   "actor": "Energy Regulatory Commission (CRE)",
   "text": "Ground-mounted and agrivoltaic projects of 100 to 500 kWp, previously unsupported, can now compete; winners get a contract for difference for 20 years.",
   "ref": "ref-012",
-  "link_note": "CRE tender specifications"
+  "link_note": "CRE tender specifications",
+  "title_en": "Simplified tender for ground-mounted and agrivoltaic projects of 100–500 kWp"
  },
  {
   "id": "fr-t7",
@@ -304,7 +322,8 @@
   "status": "in_force",
   "actor": "French State",
   "text": "Broad simplification decree; under its art. 18, installations from 3 MWp need a full environmental impact assessment.",
-  "ref": "ref-015"
+  "ref": "ref-015",
+  "title_en": "Simplification decree: environmental impact assessment from 3 MWp"
  },
  {
   "id": "fr-t8",
@@ -312,7 +331,7 @@
   "date": "2027-01-01",
   "date_label": "January 2027",
   "date_note": "planned",
-  "title": "Technology-neutral tender",
+  "title": "Appel d'offres PPE3 « neutre »",
   "citation": "PPE3",
   "phase": "Developments to watch",
   "category": "Price-based competition",
@@ -320,7 +339,8 @@
   "actor": "French State",
   "text": "First yearly round in which solar, onshore wind and hydropower compete mainly on price. Farm organisations warn of strong uncertainty for farms.",
   "ref": "ref-027",
-  "link_note": "The PPE3 plan document, which foresees the tender"
+  "link_note": "The PPE3 plan document, which foresees the tender",
+  "title_en": "Technology-neutral tender: solar, onshore wind and hydropower compete on price"
  },
  {
   "id": "fr-t9",
@@ -328,7 +348,7 @@
   "date": null,
   "date_label": "Not yet scheduled",
   "date_note": "planned or not yet adopted",
-  "title": "Dedicated agrivoltaic tender",
+  "title": "Appel d'offres agrivoltaïque dédié",
   "citation": "PPE3",
   "phase": "Developments to watch",
   "category": "Future dedicated support",
@@ -336,7 +356,8 @@
   "actor": "French State",
   "text": "Foreseen in PPE3 once the sector is economically mature; no dedicated agrivoltaic tender exists yet.",
   "ref": "ref-027",
-  "link_note": "The PPE3 plan document, which foresees the tender"
+  "link_note": "The PPE3 plan document, which foresees the tender",
+  "title_en": "Dedicated agrivoltaic tender (not yet scheduled)"
  },
  {
   "id": "de-t1",
@@ -351,7 +372,8 @@
   "status": "in_force",
   "actor": "German Institute for Standardisation (DIN)",
   "text": "Pre-standard for agrivoltaics: category I (at least 2.10 m clear height) and category II (farming between rows); max 10% or 15% land loss; yield at least 66% of reference.",
-  "ref": "ref-018"
+  "ref": "ref-018",
+  "title_en": "Agri-photovoltaic systems: requirements for primary agricultural use"
  },
  {
   "id": "de-t2",
@@ -359,14 +381,15 @@
   "date": "2022-01-24",
   "date_label": "24 January 2022",
   "date_note": "applies from 2023, new CAP period",
-  "title": "GAPDZV",
+  "title": "GAP-Direktzahlungen-Verordnung (GAPDZV)",
   "citation": "BGBl. I S. 139",
   "phase": "Standard and definition",
   "category": "CAP eligibility",
   "status": "in_force",
   "actor": "German federal level",
   "text": "CAP Direct Payments Ordinance: land with an agrivoltaic system stays eligible for direct payments if normal farming is still possible and usable area falls by at most 15% (§ 12).",
-  "ref": "ref-051"
+  "ref": "ref-051",
+  "title_en": "CAP Direct Payments Ordinance"
  },
  {
   "id": "de-t3",
@@ -374,7 +397,7 @@
   "date": "2022-07-20",
   "date_label": "20 July 2022",
   "date_note": "main parts in force 1 January 2023",
-  "title": "EEG 2023",
+  "title": "Erneuerbare-Energien-Gesetz (EEG 2023)",
   "citation": "BGBl. I S. 1237",
   "phase": "Support framework",
   "category": "Targets and tenders",
@@ -382,7 +405,8 @@
   "actor": "German federal level",
   "text": "Renewable Energy Sources Act: 215 GW solar by 2030 (§ 4); agrivoltaics can compete in ground-mounted solar tenders (§ 37) for a market premium.",
   "ref": "ref-026",
-  "link_note": "Consolidated EEG text"
+  "link_note": "Consolidated EEG text",
+  "title_en": "Renewable Energy Sources Act 2023"
  },
  {
   "id": "de-t4",
@@ -390,7 +414,7 @@
   "date": "2023-07-03",
   "date_label": "3 July 2023",
   "date_note": "in force 7 July 2023",
-  "title": "BauGB § 35 Abs. 1 Nr. 9",
+  "title": "Baugesetzbuch (BauGB) § 35 Abs. 1 Nr. 9",
   "citation": "BGBl. 2023 I Nr. 176",
   "phase": "Permitting",
   "category": "Simpler permitting",
@@ -398,7 +422,8 @@
   "actor": "German federal level",
   "text": "Building Code: farm-linked agrivoltaic systems up to 2.5 ha may be built in undeveloped rural areas without a development plan; one per farm; dismantling undertaking required.",
   "ref": "ref-004",
-  "link_note": "Baugesetzbuch (BauGB) full text"
+  "link_note": "Baugesetzbuch (BauGB) full text",
+  "title_en": "Building Code: farm-linked agrivoltaic systems in rural areas"
  },
  {
   "id": "de-t5",
@@ -406,13 +431,14 @@
   "date": "2024-05-16",
   "date_label": "16 May 2024",
   "date_note": "adopted 26 April 2024",
-  "title": "Solarpaket I (EEG amendment)",
+  "title": "Solarpaket I (EEG-Änderung)",
   "citation": "Solarpaket I",
   "phase": "Dedicated support",
   "category": "Dedicated tender segment",
   "status": "in_force",
   "actor": "German federal level",
-  "text": "Agrivoltaics and other special solar systems get their own tender sub-segment with a higher maximum bid (9.5 ct/kWh in 2024), replacing the earlier bonus."
+  "text": "Agrivoltaics and other special solar systems get their own tender sub-segment with a higher maximum bid (9.5 ct/kWh in 2024), replacing the earlier bonus.",
+  "title_en": "Solar Package I: amendment of the Renewable Energy Sources Act"
  },
  {
   "id": "es-t1",
@@ -420,13 +446,14 @@
   "date": "2013-12-26",
   "date_label": "26 December 2013",
   "date_note": "",
-  "title": "Ley 24/2013",
+  "title": "Ley 24/2013 del Sector Eléctrico",
   "citation": "Ley 24/2013",
   "phase": "General framework",
   "category": "Standard permitting",
   "status": "in_force",
   "actor": "Spanish State",
-  "text": "Electricity Sector Act: agrivoltaics follows the standard PV route (art. 53): prior authorisation, construction authorisation and final operating authorisation."
+  "text": "Electricity Sector Act: agrivoltaics follows the standard PV route (art. 53): prior authorisation, construction authorisation and final operating authorisation.",
+  "title_en": "Electricity Sector Act"
  },
  {
   "id": "es-t2",
@@ -440,7 +467,8 @@
   "category": "Regional definition",
   "status": "in_force",
   "actor": "Government of Catalonia",
-  "text": "First official definition of agrivoltaics in Spain, for Catalonia only: farming must continue for the whole project life, keeping at least 60% of crop yield."
+  "text": "First official definition of agrivoltaics in Spain, for Catalonia only: farming must continue for the whole project life, keeping at least 60% of crop yield.",
+  "title_en": "First official regional definition of agrivoltaics"
  },
  {
   "id": "es-t3",
@@ -455,7 +483,8 @@
   "status": "in_force",
   "actor": "Spanish State",
   "text": "RENOINN aid rules, with a definition of agrivoltaics for aid only: three height subprogrammes, at least 200 kWp, under 40% ground cover, at most 10% farmland lost.",
-  "ref": "ref-040"
+  "ref": "ref-040",
+  "title_en": "Order setting the RENOINN aid rules for innovative renewable energy projects"
  },
  {
   "id": "es-t4",
@@ -463,14 +492,15 @@
   "date": "2024-09-24",
   "date_label": "24 September 2024",
   "date_note": "",
-  "title": "PNIEC 2023–2030 (RD 986/2024)",
+  "title": "PNIEC 2023–2030 (Real Decreto 986/2024)",
   "citation": "RD 986/2024",
   "phase": "Definitions and targets",
   "category": "2030 targets",
   "status": "in_force",
   "actor": "Spanish State",
   "text": "Updated national energy and climate plan: 81% renewable electricity and 76 GW of solar PV by 2030, including 19 GW of self-consumption.",
-  "ref": "ref-036"
+  "ref": "ref-036",
+  "title_en": "National Integrated Energy and Climate Plan 2023–2030"
  },
  {
   "id": "es-t5",
@@ -478,7 +508,7 @@
   "date": "2025-08-05",
   "date_label": "5 August 2025",
   "date_note": "final resolution",
-  "title": "RENOINN 1 grants awarded",
+  "title": "RENOINN 1 – ayudas concedidas",
   "citation": "RENOINN 1",
   "phase": "Grants and CAP access",
   "category": "First grants",
@@ -486,7 +516,8 @@
   "actor": "National energy agency (IDAE)",
   "text": "EUR 148.5 million for 199 innovative projects; agrivoltaics with storage is the largest line, with EUR 77.1 million for 62 projects.",
   "ref": "ref-037",
-  "link_note": "Government press release on the awards"
+  "link_note": "Government press release on the awards",
+  "title_en": "First round of RENOINN innovative renewable energy grants awarded"
  },
  {
   "id": "es-t6",
@@ -501,7 +532,8 @@
   "status": "in_force",
   "actor": "Spanish State",
   "text": "CAP rules: agrivoltaic land can be eligible for CAP payments if farming remains the priority activity; applies from the 2026 CAP applications.",
-  "ref": "ref-046"
+  "ref": "ref-046",
+  "title_en": "Royal Decree on CAP rules: agrivoltaic land eligible if farming remains the priority"
  },
  {
   "id": "es-t7",
@@ -509,7 +541,7 @@
   "date": "2026-08-01",
   "date_label": "August 2026",
   "date_note": "call opened December 2025",
-  "title": "RENOINN 2 grants awarded",
+  "title": "RENOINN 2 – ayudas concedidas",
   "citation": "RENOINN 2",
   "phase": "Scaling up",
   "category": "Scaled-up grants",
@@ -517,6 +549,7 @@
   "actor": "National energy agency (IDAE)",
   "text": "Second, larger round: EUR 433.4 million for 524 projects; agrivoltaics with storage is again the largest line, with EUR 234 million.",
   "ref": "ref-038",
-  "link_note": "Ministry press release on the awards"
+  "link_note": "Ministry press release on the awards",
+  "title_en": "Second, larger round of RENOINN grants awarded"
  }
 ]

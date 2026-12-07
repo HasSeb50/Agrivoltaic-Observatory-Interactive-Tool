@@ -217,7 +217,7 @@ const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"
 function tlCard(t, showCountry) {
   const [sl, sc] = STATUS[t.status];
   return `<article class="tl ${t.status}" data-id="${t.id}"><div class="when">${esc(t.date_label)}${t.date_note ? ` · ${esc(t.date_note)}` : ""}${showCountry ? ` · ${esc(C[t.country].name)}` : ""}</div>
-  <h4>${esc(t.title)} <span class="badge ${sc}">${sl}</span></h4><div class="src" style="font-size:12.5px;color:var(--muted)">${esc(t.citation)} · ${esc(t.actor)} · ${esc(t.category)}</div><p>${esc(t.text)}</p>${docLink(t)}</article>`;
+  <h4>${esc(t.title)} <span class="badge ${sc}">${sl}</span></h4>${t.title_en ? `<div class="tr">${esc(t.title_en)}</div>` : ""}<div class="src" style="font-size:12.5px;color:var(--muted)">${esc(t.citation)} · ${esc(t.actor)} · ${esc(t.category)}</div><p>${esc(t.text)}</p>${docLink(t)}</article>`;
 }
 function docLink(t) {
   const u = evUrl(t);
@@ -294,8 +294,8 @@ function timelineAll() {
   const evBtn = (t, label) => {
     const u = evUrl(t);
     return u
-      ? `<a class="ev ${t.status}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the policy document in a new tab${evNote(t) ? " (" + esc(evNote(t)) + ")" : ""}"><b>${esc(label)} <span class="ext" aria-hidden="true">↗</span></b><span>${esc(t.title)}</span><span class="sr"> (opens in a new tab)</span></a>`
-      : `<button class="ev nolink ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}" title="No online document listed. Click for the summary."><b>${esc(label)}</b><span>${esc(t.title)}</span></button>`;
+      ? `<a class="ev ${t.status}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the policy document in a new tab${evNote(t) ? " (" + esc(evNote(t)) + ")" : ""}"><b>${esc(label)} <span class="ext" aria-hidden="true">↗</span></b><span class="nm">${esc(t.title)}</span>${t.title_en ? `<em class="tr">${esc(t.title_en)}</em>` : ""}<span class="sr"> (opens in a new tab)</span></a>`
+      : `<button class="ev nolink ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}" title="No online document listed. Click for the summary."><b>${esc(label)}</b><span class="nm">${esc(t.title)}</span>${t.title_en ? `<em class="tr">${esc(t.title_en)}</em>` : ""}</button>`;
   };
   const body = CODES.map((c) => `<tr><td class="cn"><a href="#/country/${c}/timeline">${esc(C[c].name)}</a></td>${used.map((y) => `<td>${dated.filter((t) => t.country === c && +t.date.slice(0, 4) === y).map((t) => evBtn(t, t.date_label.replace(/ \d{4}$/, ""))).join("")}</td>`).join("")}<td>${undated.filter((t) => t.country === c).map((t) => evBtn(t, t.date_label)).join("")}</td></tr>`).join("");
   return `<div class="card"><h2>Policy timeline, all countries</h2><p class="lede">Click an event to open the policy document in a new tab (<span class="ext">↗</span>). Events without an arrow have no online document in the report’s reference list: click them for a summary. Dashed outlines are adopted-but-not-in-force or planned measures. Years without events are omitted.</p>
@@ -340,7 +340,7 @@ function searchView() {
     const body = highlight(esc(long ? d.text.slice(0, 420).replace(/\s+\S*$/, "") + "…" : d.text), q);
     const req = d.type === "requirement" ? corpus.requirements.find((r) => r.id === d.id) : null;
     h += `<article class="res"><div class="meta"><span class="badge b-type">${TYPE[d.type]}</span><span class="badge b-grey">${esc(countryName(d.country))}</span>${d.area ? `<span class="badge b-grey">${esc(AREAS[d.area])}</span>` : ""}${req ? verBadge(req.verifiable) : ""}<span class="rel" title="Relative relevance"><i style="width:${Math.round(rel * 100)}%"></i></span></div>
-    <h4>${esc(d.title)}</h4><p>${body}</p><a class="go" href="${href}">Open in context →</a></article>`;
+    <h4>${esc(d.title)}</h4>${d.sub ? `<div class="tr">${esc(d.sub)}</div>` : ""}<p>${body}</p><a class="go" href="${href}">Open in context →</a></article>`;
   }
   return h + "</div>";
 }

@@ -147,6 +147,10 @@ table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{
 .ev{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:7px;background:#fbfdfd;padding:4px 6px;margin:0 0 4px;cursor:pointer;font-size:12px}
 .ev:hover,.ev.on{border-color:var(--teal);background:var(--teal-l)}.ev.planned,.ev.adopted_not_in_force{border-style:dashed}
 .ev b{display:block}.ev span{color:var(--muted)}
+.ev .nm{display:block;color:var(--ink);font-weight:600;font-size:12.5px;line-height:1.3}
+.tr{font-style:italic;color:var(--muted);font-size:.86em;line-height:1.3}
+.ev .tr{display:block;font-size:10.5px;margin-top:2px}
+.tl .tr{font-size:13px;margin:0 0 4px}.res .tr{font-size:13px;margin:0 0 4px}
 a.ev{text-decoration:none;color:inherit}a.ev:hover b{color:var(--teal-d)}
 .ext{color:var(--teal);font-weight:700}.ev b .ext{float:right;margin-left:4px}
 .ev.nolink{border-color:#e6ebed;background:#fff}

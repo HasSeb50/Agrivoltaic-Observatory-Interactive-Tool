@@ -44,8 +44,8 @@ for (const r of requirements) {
 for (const t of timeline) {
   docs.push({
     id: t.id, type: "timeline", country: t.country, area: null, date: t.date, status: t.status,
-    title: `${t.title} (${t.date_label})`, text: t.text,
-    index: `${CN[t.country]}. ${t.title}. ${t.citation}. ${t.date_label}. ${t.category}. ${t.text}`,
+    title: `${t.title} (${t.date_label})`, sub: t.title_en || null, text: t.text,
+    index: `${CN[t.country]}. ${t.title}. ${t.title_en || ""}. ${t.citation}. ${t.date_label}. ${t.category}. ${t.text}`,
   });
 }
 for (const s of sections) {
