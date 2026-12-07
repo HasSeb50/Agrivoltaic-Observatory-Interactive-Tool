@@ -92,9 +92,6 @@ const evNote = (t) => t.link_note || "";
 const go = (h) => { if (location.hash === h) onRoute(); else location.hash = h; };
 
 // ---------- map + topics ----------
-// Symbols repeat the colour so the map can be read without telling green from amber.
-const SYM = { yes: "✓", no: "✕", regional: "~", text: "•", not_researched: "?" };
-const symKey = (v) => (SYM[v] ? v : "text");
 function renderMap() {
   const sel = st.route.view === "country" ? st.route.code : null;
   const metric = st.metric && corpus.matrix.find((r) => r.id === st.metric);
@@ -110,8 +107,8 @@ function renderMap() {
   }).join("");
   const labels = mapData.countries.filter((c) => c.code).map((c) => {
     const sub = byTopic ? (({ y, n }) => `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${y}/${n}</tspan>`)(topicStat(st.topic, c.code))
-      : metric ? `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${SYM[symKey(metric.values[c.code])]}</tspan>` : "";
-    return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic || metric ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
+      : "";
+    return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
   }).join("");
   $("#mapTip").hidden = true;
   $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
@@ -120,7 +117,7 @@ function renderMap() {
   const ORDER = Object.keys(LEG); // fixed order: Yes, No, Regionally dependent, Other, Not researched
   present.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   $("#mapLegend").innerHTML = metric
-    ? present.map((k) => `<span><i style="background:${LEG[k][0]}">${SYM[k]}</i>${LEG[k][1]}</span>`).join("")
+    ? present.map((k) => `<span><i style="background:${LEG[k][0]}"></i>${LEG[k][1]}</span>`).join("")
     : byTopic
       ? `<span class="grad"><b>None</b><i></i><b>All</b></span><span>Share of the topic’s criteria answered “Yes”</span>`
       : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
