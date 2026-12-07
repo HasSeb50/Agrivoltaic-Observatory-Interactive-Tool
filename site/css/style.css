@@ -148,6 +148,7 @@ table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{
 .ev:hover,.ev.on{border-color:var(--teal);background:var(--teal-l)}.ev.planned,.ev.adopted_not_in_force{border-style:dashed}
 .ev b{display:block}.ev span{color:var(--muted)}
 
+.foot .ver{font-size:11.5px;opacity:.8}
 .foot{max-width:1280px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:12.5px}
 @media (max-width:1180px){
   .layout{grid-template-columns:200px minmax(0,1fr)}.layout .panel{grid-column:1/-1}
