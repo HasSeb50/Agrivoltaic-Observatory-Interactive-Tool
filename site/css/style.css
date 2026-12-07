@@ -77,8 +77,8 @@ button,select,input{font:inherit;color:inherit}
 .chip:hover{border-color:var(--teal)}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .country-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .country-head h1{margin:0;font-size:26px}.country-head small{color:var(--muted)}
-.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:12px 0 14px;overflow-x:auto}
-.tabs a{padding:9px 11px;font-size:14px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:12px 0 14px;flex-wrap:wrap}
+.tabs a{padding:9px 6px;font-size:13.5px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
 .tabs a:hover{color:var(--ink)}.tabs a.on{color:var(--teal-d);border-color:var(--teal)}
 .filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px;font-size:13px}
 .filters .grp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.filters .lbl{color:var(--muted);font-weight:600}
