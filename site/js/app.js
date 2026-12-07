@@ -109,7 +109,7 @@ function renderTopics() {
     const rs = rowsOf(a), on = st.topic === a;
     out.push(`<button class="topic ${on ? "on" : ""}" data-act="topic" data-v="${a}" aria-pressed="${on}">${esc(AREAS[a])}<small>${rs.length ? rs.length + (rs.length === 1 ? " criterion" : " criteria") : "see deep-dive"}</small></button>`);
     if (on && rs.length) {
-      out.push(`<div class="crits"><div class="lbl">Colour map by</div><button class="crit ${st.metric ? "" : "on"}" data-act="metric" data-v="">Topic coverage</button>${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
+      out.push(`<div class="crits"><div class="lbl">Colour map by</div>${rs.length > 1 ? `<button class="crit ${st.metric ? "" : "on"}" data-act="metric" data-v="">Topic coverage</button>` : ""}${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
     }
   }
   $("#topics").innerHTML = out.join("");
@@ -424,7 +424,7 @@ document.addEventListener("click", (e) => {
   if (act === "scope") { st.scopeAll = v === "all"; renderScopeChips(); if (st.q) runSearch(); return; }
   if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }
   if (act === "sf-area") { toggle(st.sf.areas, v); runSearch(); return; }
-  if (act === "topic") { st.topic = v || null; st.metric = ""; renderMap(); renderTopics(); renderPanel(); return; }
+  if (act === "topic") { st.topic = v || null; const one = st.topic ? rowsOf(st.topic) : []; st.metric = one.length === 1 ? one[0].id : ""; renderMap(); renderTopics(); renderPanel(); return; }
   if (act === "metric") { st.metric = v; renderMap(); renderTopics(); return; }
   if (act === "goto") { go(`#/country/${v}`); return; }
   if (act === "rf-ver") st.rf.ver = v;
