@@ -45,8 +45,8 @@ button,select,input{font:inherit;color:inherit}
 .topic:hover{background:var(--bg)}.topic.on{background:var(--teal-l);color:var(--teal-d);border-left-color:var(--teal)}
 .crits{margin:2px 0 8px 14px;padding-left:8px;border-left:2px solid var(--teal-l)}
 .crits .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 4px 2px}
-.crit{display:block;width:100%;text-align:left;border:0;background:transparent;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink)}
-.crit:hover{background:var(--bg)}.crit.on{background:var(--teal);color:#fff}
+.crits .crit{display:block;width:100%;text-align:left;border:0;background:transparent;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink)}
+.crits .crit:hover{background:var(--bg)}.crits .crit.on{background:var(--teal);color:#fff}
 .mapcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;position:relative}
 .maphead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
 .maphead strong{font-size:18px}.maphead span{font-size:13px;color:var(--muted);text-align:right}
@@ -130,7 +130,7 @@ table.matrix{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
 .matrix th,.matrix td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .matrix thead th{position:sticky;top:0;background:#e6f2f5;z-index:1}
 .matrix tr.area td{background:#f0f5f6;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.matrix td.c{text-align:center}
+.matrix td.c,.matrix th.c{text-align:center}
 table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{padding:6px 7px}.matrix.small .badge{padding:1px 7px;font-size:11.5px}.matrix tbody tr.crit{cursor:pointer}.matrix tbody tr.crit:hover td{background:#f7fbfc}
 .matrix .flag{color:var(--warn);cursor:help;font-weight:700;margin-left:3px}
 .matrix tr.detail td{background:#fafcfc;padding:10px 14px}
@@ -157,7 +157,7 @@ table.matrix.small{min-width:0;font-size:13px}.matrix.small th,.matrix.small td{
   .layout{grid-template-columns:minmax(0,1fr)}
   .topics{display:flex;overflow-x:auto;gap:6px;padding:8px;flex-wrap:nowrap}.topics .th{display:none}
   .topic{width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.topic small{display:none}.topic.on{border-color:var(--teal)}
-  .crits{display:flex;gap:6px;margin:0;padding:0;border:0}.crits .lbl{display:none}.crit{width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px}
+  .crits{display:flex;gap:6px;margin:0;padding:0;border:0}.crits .lbl{display:none}.crits .crit{width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px}
   .map svg{max-height:340px}.top-inner{padding-bottom:0}.brand small{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
