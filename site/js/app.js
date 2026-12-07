@@ -64,6 +64,9 @@ const rowsOf = (area) => corpus.matrix.filter((r) => r.area === area);
 const BOOL_N = corpus.matrix.filter(isBool).length;
 function topicStat(area, code) { const rs = rowsOf(area).filter(isBool); return { y: rs.filter((r) => r.values[code] === "yes").length, n: rs.length }; }
 const shade = (f) => { const a = [222, 237, 240], b = [10, 107, 124]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",")})`; };
+const REFS = Object.fromEntries(corpus.references.map((r) => [r.id, r]));
+const evUrl = (t) => (t.ref && REFS[t.ref]?.url) || null;
+const evNote = (t) => t.link_note || "";
 const go = (h) => { if (location.hash === h) onRoute(); else location.hash = h; };
 
 // ---------- map + topics ----------
@@ -214,7 +217,13 @@ const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"
 function tlCard(t, showCountry) {
   const [sl, sc] = STATUS[t.status];
   return `<article class="tl ${t.status}" data-id="${t.id}"><div class="when">${esc(t.date_label)}${t.date_note ? ` · ${esc(t.date_note)}` : ""}${showCountry ? ` · ${esc(C[t.country].name)}` : ""}</div>
-  <h4>${esc(t.title)} <span class="badge ${sc}">${sl}</span></h4><div class="src" style="font-size:12.5px;color:var(--muted)">${esc(t.citation)} · ${esc(t.actor)} · ${esc(t.category)}</div><p>${esc(t.text)}</p></article>`;
+  <h4>${esc(t.title)} <span class="badge ${sc}">${sl}</span></h4><div class="src" style="font-size:12.5px;color:var(--muted)">${esc(t.citation)} · ${esc(t.actor)} · ${esc(t.category)}</div><p>${esc(t.text)}</p>${docLink(t)}</article>`;
+}
+function docLink(t) {
+  const u = evUrl(t);
+  return u
+    ? `<p class="doclink"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the policy document ↗</a>${evNote(t) ? ` <span class="src">· ${esc(evNote(t))}</span>` : ""}</p>`
+    : `<p class="doclink src">No online document is listed for this event in the report’s references.</p>`;
 }
 function timeline(code) {
   const evs = corpus.timeline.filter((t) => t.country === code && (st.tf === "all" || t.status === st.tf));
@@ -282,10 +291,16 @@ function timelineAll() {
   // compress long empty stretches: show only years that have events
   const used = years.filter((y) => dated.some((t) => +t.date.slice(0, 4) === y));
   const head = `<tr><th class="cn">Country</th>${used.map((y) => `<th>${y}</th>`).join("")}<th>Undated</th></tr>`;
-  const body = CODES.map((c) => `<tr><td class="cn"><a href="#/country/${c}/timeline">${esc(C[c].name)}</a></td>${used.map((y) => `<td>${dated.filter((t) => t.country === c && +t.date.slice(0, 4) === y).map((t) => `<button class="ev ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}"><b>${esc(t.date_label.replace(/ \d{4}$/, ""))}</b><span>${esc(t.title)}</span></button>`).join("")}</td>`).join("")}<td>${undated.filter((t) => t.country === c).map((t) => `<button class="ev ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}"><b>${esc(t.date_label)}</b><span>${esc(t.title)}</span></button>`).join("")}</td></tr>`).join("");
-  return `<div class="card"><h2>Policy timeline, all countries</h2><p class="lede">Years without events are omitted. Dashed outlines are adopted-but-not-in-force or planned measures. Select an event for details.</p>
+  const evBtn = (t, label) => {
+    const u = evUrl(t);
+    return u
+      ? `<a class="ev ${t.status}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the policy document in a new tab${evNote(t) ? " (" + esc(evNote(t)) + ")" : ""}"><b>${esc(label)} <span class="ext" aria-hidden="true">↗</span></b><span>${esc(t.title)}</span><span class="sr"> (opens in a new tab)</span></a>`
+      : `<button class="ev nolink ${t.status} ${st.laneSel === t.id ? "on" : ""}" data-act="ev" data-v="${t.id}" title="No online document listed. Click for the summary."><b>${esc(label)}</b><span>${esc(t.title)}</span></button>`;
+  };
+  const body = CODES.map((c) => `<tr><td class="cn"><a href="#/country/${c}/timeline">${esc(C[c].name)}</a></td>${used.map((y) => `<td>${dated.filter((t) => t.country === c && +t.date.slice(0, 4) === y).map((t) => evBtn(t, t.date_label.replace(/ \d{4}$/, ""))).join("")}</td>`).join("")}<td>${undated.filter((t) => t.country === c).map((t) => evBtn(t, t.date_label)).join("")}</td></tr>`).join("");
+  return `<div class="card"><h2>Policy timeline, all countries</h2><p class="lede">Click an event to open the policy document in a new tab (<span class="ext">↗</span>). Events without an arrow have no online document in the report’s reference list: click them for a summary. Dashed outlines are adopted-but-not-in-force or planned measures. Years without events are omitted.</p>
   <div class="lanes"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
-  <div style="margin-top:14px">${sel ? tlCard(sel, true) + `<p><a href="#/country/${sel.country}/timeline?focus=${sel.id}">Open in ${esc(C[sel.country].name)} profile →</a></p>` : '<p class="lede">Select an event above.</p>'}</div></div>`;
+  <div style="margin-top:14px">${sel ? tlCard(sel, true) + `<p><a href="#/country/${sel.country}/timeline?focus=${sel.id}">Open in ${esc(C[sel.country].name)} profile →</a></p>` : ''}</div></div>`;
 }
 
 function about() {
