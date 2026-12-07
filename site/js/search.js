@@ -65,6 +65,8 @@ export class Search {
   constructor(corpus, baseUrl) {
     this.docs = corpus.docs;
     this.model = corpus.model;
+    this.built = corpus.built; // ties embeddings.bin to this corpus version (avoids a stale cached file after an update)
+    this.qcache = new Map();   // query text -> embedding, so filter changes do not re-run the model
     this.base = baseUrl;
     this.vectors = null;
     this.extractor = null;
@@ -78,7 +80,7 @@ export class Search {
   #buildBM25() {
     this.tf = []; this.len = []; this.df = new Map();
     for (const d of this.docs) {
-      const toks = tokens(d.title + " " + d.kw);
+      const toks = tokens(d.title + " " + d.kw + " " + d.text);
       const m = new Map();
       toks.forEach((t) => m.set(t, (m.get(t) || 0) + 1));
       this.tf.push(m); this.len.push(toks.length);
@@ -87,7 +89,7 @@ export class Search {
     this.avg = this.len.reduce((a, b) => a + b, 0) / this.docs.length;
     // vocabulary of whole words, used for "did you mean" hints
     this.vocab = new Map();
-    for (const d of this.docs) for (const w of norm(d.title + " " + d.kw).match(/[a-z]{4,}/g) || []) this.vocab.set(w, (this.vocab.get(w) || 0) + 1);
+    for (const d of this.docs) for (const w of norm(d.title + " " + d.kw + " " + d.text).match(/[a-z]{4,}/g) || []) this.vocab.set(w, (this.vocab.get(w) || 0) + 1);
   }
 
   /** If the query contains a word that is not in the corpus but is one or two typos away from one that is, return the corrected query. */
@@ -142,7 +144,7 @@ export class Search {
     try {
       const [{ pipeline, env }, buf] = await Promise.all([
         import(new URL("vendor/transformers.min.js", this.base).href),
-        fetch(new URL("data/embeddings.bin", this.base)).then((r) => { if (!r.ok) throw new Error("embeddings.bin " + r.status); return r.arrayBuffer(); }),
+        fetch(new URL("data/embeddings.bin?v=" + encodeURIComponent(this.built || ""), this.base)).then((r) => { if (!r.ok) throw new Error("embeddings.bin " + r.status); return r.arrayBuffer(); }),
       ]);
       this.vectors = new Float32Array(buf);
       env.allowRemoteModels = false;
@@ -169,7 +171,10 @@ export class Search {
   }
 
   async #embed(q) {
+    if (this.qcache.has(q)) return this.qcache.get(q);
     const out = await this.extractor(this.model.queryPrefix + q, { pooling: "cls", normalize: true });
+    if (this.qcache.size > 50) this.qcache.delete(this.qcache.keys().next().value);
+    this.qcache.set(q, out.data);
     return out.data;
   }
 

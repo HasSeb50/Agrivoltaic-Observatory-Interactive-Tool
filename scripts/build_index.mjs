@@ -110,7 +110,8 @@ const out = {
   built: new Date().toISOString(), model: hasEmb ? model : null,
   countries, areas: AREA, criteria: CRIT, matrix: matrix.rows,
   requirements, timeline, sections, discussion, references, tables,
-  docs: docs.map(({ index, ...d }) => ({ ...d, kw: index })),
+  // kw holds only the extra keyword context; the doc text itself is not stored twice
+  docs: docs.map(({ index, ...d }) => ({ ...d, kw: index.includes(d.text) ? index.replace(d.text, " ").replace(/\s+/g, " ").trim() : index })),
 };
 fs.writeFileSync("site/data/corpus.json", JSON.stringify(out));
 const byType = docs.reduce((a, d) => ((a[d.type] = (a[d.type] || 0) + 1), a), {});
