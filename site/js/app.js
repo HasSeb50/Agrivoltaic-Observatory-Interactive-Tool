@@ -1,11 +1,11 @@
-import { Search, highlight } from "./search.js";
+import { Search, highlight } from "./search.js?v=__V__";
 
 const BASE = new URL("../", import.meta.url);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const [corpus, mapData] = await Promise.all([
-  fetch(new URL("data/corpus.json", BASE)).then((r) => r.json()),
+  fetch(new URL("data/corpus.json?v=__V__", BASE)).then((r) => r.json()),
   fetch(new URL("data/map.json", BASE)).then((r) => r.json()),
 ]);
 const C = Object.fromEntries(corpus.countries.map((c) => [c.code, c]));
