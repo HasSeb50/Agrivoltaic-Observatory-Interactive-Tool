@@ -8,6 +8,7 @@ const topo = JSON.parse(fs.readFileSync("node_modules/world-atlas/countries-50m.
 const fc = feature(topo, topo.objects.countries);
 
 const HIGHLIGHT = { Austria: "AT", Czechia: "CZ", France: "FR", Germany: "DE", Spain: "ES" };
+const EXCLUDE = new Set(["Syria"]); // non-European countries that fall inside the frame
 const inEurope = ([lon, lat]) => lon > -12 && lon < 40 && lat > 34 && lat < 71;
 
 const W = 760, H = 640;
@@ -25,6 +26,7 @@ for (const f of fc.features) {
     geom = { type: "MultiPolygon", coordinates: keep };
   } else if (!inEurope(geoCentroid(geom))) continue;
   const name = f.properties.name;
+  if (EXCLUDE.has(name)) continue;
   const d = path({ type: "Feature", geometry: geom, properties: {} });
   if (!d) continue;
   const code = HIGHLIGHT[name] || null;
