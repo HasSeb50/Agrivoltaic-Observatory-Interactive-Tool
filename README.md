@@ -20,6 +20,11 @@ a policy timeline, and natural-language search that runs entirely in the visitor
 
 To preview locally instead, run `npm run build:index` and `npm run serve`.
 
+## Criteria background text
+The pop-up behind each matrix value comes from `data/criteria_context.json`, built from the ACT criteria document:
+`pandoc -t gfm --wrap=none ACT_Criteria.docx -o criteria.md && python3 scripts/build_criteria.py criteria.md`.
+The file can also be edited directly.
+
 ## First-time setup
 ```bash
 npm install --onnxruntime-node-install-cuda=skip

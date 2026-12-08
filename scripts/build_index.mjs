@@ -13,6 +13,7 @@ const discussion = read("discussion.json");
 const references = read("references.json");
 const matrix = read("matrix.json");
 const tables = read("tables.json");
+const context = fs.existsSync("data/criteria_context.json") ? read("criteria_context.json") : {};
 
 const CN = Object.fromEntries(countries.map((c) => [c.code, c.name]));
 const AREA = matrix.areas;
@@ -109,7 +110,7 @@ if (fs.existsSync(path.join(modelDir, "onnx/model_quantized.onnx")) && fs.statSy
 const out = {
   built: new Date().toISOString(), model: hasEmb ? model : null,
   countries, areas: AREA, criteria: CRIT, matrix: matrix.rows,
-  requirements, timeline, sections, discussion, references, tables,
+  requirements, timeline, sections, discussion, references, tables, context,
   // kw holds only the extra keyword context; the doc text itself is not stored twice
   docs: docs.map(({ index, ...d }) => ({ ...d, kw: index.includes(d.text) ? index.replace(d.text, " ").replace(/\s+/g, " ").trim() : index })),
 };

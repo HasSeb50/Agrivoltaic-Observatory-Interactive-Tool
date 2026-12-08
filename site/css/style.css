@@ -181,3 +181,11 @@ a.ev{text-decoration:none;color:inherit}a.ev:hover b{color:var(--teal-d)}
 table.matrix.reportt{min-width:0;font-size:13px}.reportt th,.reportt td{padding:7px 8px;height:auto}.reportt thead th{vertical-align:bottom}.reportt td:last-child{white-space:nowrap}
 .reportt td.num{white-space:nowrap}
 .linkbtn{background:none;border:0;padding:0;margin-left:4px;color:var(--teal-d);text-decoration:underline;cursor:pointer;font:inherit}
+.cellbtn{background:none;border:0;padding:0;cursor:pointer;font:inherit;border-radius:10px}.cellbtn:hover .badge,.cellbtn:focus-visible .badge{outline:2px solid var(--teal);outline-offset:1px}
+dialog.ctx{max-width:680px;width:calc(100% - 32px);max-height:85vh;border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 20px 60px #0003;color:var(--ink)}
+dialog.ctx::backdrop{background:#0d2a3166}
+.ctx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ctx-head h2{margin:2px 0 0}
+.ctx .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+.ctx-body p{line-height:1.6}.ctx h3{font-size:15px;margin:18px 0 6px}.ctx .refs li{margin-bottom:6px;font-size:14px}
+.ctx-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.flag-note{font-size:13px;color:var(--warn)}

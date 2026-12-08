@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Background text per matrix criterion and country (the "ACT Criteria" document).
+
+Run:  pandoc -t gfm --wrap=none ACT_Criteria.docx -o criteria.md
+      python3 scripts/build_criteria.py criteria.md
+Output: data/criteria_context.json
+  { "<matrix row id>": { "AT": { "text": "...", "sources": [ {"cite": "...", "ref": "ref-019"|null} ] }, ... } }
+In-text citations (in parentheses) are matched to entries in data/references.json where possible.
+"""
+import json, re, sys, unicodedata
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+matrix = json.loads((ROOT / "data" / "matrix.json").read_text(encoding="utf-8"))
+refs = json.loads((ROOT / "data" / "references.json").read_text(encoding="utf-8"))
+CODES = ["AT", "CZ", "FR", "DE", "ES"]
+
+# document row label -> matrix row id, where the wording differs
+ALIAS = {"national subsidy eligibility": "national_agri_subsidy", "land lost to infrastructure": "land_loss_infrastructure"}
+# citations whose wording does not match the reference list automatically
+CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
+
+
+class Table(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.rows, self.row, self.cell = [], None, None
+    def handle_starttag(self, t, a):
+        if t == "tr": self.row = []
+        elif t in ("td", "th"): self.cell = []
+        elif t == "p" and self.cell: self.cell.append("\n\n")
+    def handle_endtag(self, t):
+        if t in ("td", "th"): self.row.append(re.sub(r"[ \t]+", " ", "".join(self.cell)).strip()); self.cell = None
+        elif t == "tr": self.rows.append(self.row)
+    def handle_data(self, d):
+        if self.cell is not None: self.cell.append(d)
+
+
+def words(s):
+    return re.sub(r"[^a-z0-9§ ]+", " ", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()).split()
+
+
+def citations(text):
+    """Top-level parenthetical groups that look like citations (contain a year, § or article)."""
+    out, depth, start = [], 0, None
+    for i, ch in enumerate(text):
+        if ch == "(":
+            if depth == 0: start = i
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+            if depth == 0: out.append(text[start + 1:i])
+    return [g for g in out if re.search(r"\b(19|20)\d{2}\b|§|art\.|Section", g)]
+
+
+def ref_for(part):
+    for pat, rid in CITE_REF:
+        if re.search(pat, part): return rid
+    name = re.split(r",\s*(?:\(?\d{4}|n\.d\.)|\s\(\d{4}", part)[0]
+    w = [x for x in words(name) if len(x) > 2 and not x.isdigit()][:4]
+    if not w: return None
+    nums = re.findall(r"(?<![A-Za-z0-9])\d+[-/]\d+", part)  # law numbers such as 2026-76 or 425/2024 must match exactly (not article numbers like R314-118)
+    year = re.search(r"\b(19|20)\d{2}\b", re.sub(r"\d+[-/]\d+", "", part))
+    cands = [r for r in refs if all(x in set(words(r["text"])) for x in w) and all(n in r["text"] for n in nums)]
+    dated = [r for r in cands if year and year.group(0) in r["text"]]  # prefer the same year: MITECO 2025 is not MITECO 2024
+    if dated: return dated[0]["id"]
+    if cands: return cands[0]["id"]
+    return None
+
+
+t = Table(); t.feed(Path(sys.argv[1]).read_text(encoding="utf-8"))
+by_label = {r["label"].lower(): r["id"] for r in matrix["rows"]}
+out, skipped = {}, []
+for row in t.rows:
+    if not row or row[0] == "Criteria": continue
+    rid = ALIAS.get(row[0].lower()) or by_label.get(row[0].lower())
+    if not rid: skipped.append(row[0]); continue
+    out[rid] = {}
+    for code, text in zip(CODES, row[1:]):
+        srcs, seen = [], set()
+        for g in citations(text):
+            for part in re.split(r";\s*", g):
+                part = part.strip()
+                if part and part not in seen:
+                    seen.add(part); srcs.append({"cite": part, "ref": ref_for(part)})
+        out[rid][code] = {"text": text, "sources": srcs}
+
+(ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+print("criteria:", len(out), "skipped (not in matrix):", skipped)
+for rid, cs in out.items():
+    for c, v in cs.items():
+        for s in v["sources"]:
+            print(f"  {rid}/{c}: {s['cite'][:60]!r} -> {s['ref']}")

@@ -40,6 +40,8 @@ const st = {
 const verBadge = (v) => `<span class="badge ${VER[v]?.[1] || "b-grey"}" title="Quantitatively and unmistakably verifiable?">${VER[v]?.[0] || "?"}</span>`;
 const valLabel = (v) => (v === "regional" ? "Regionally dependent" : v === "not_researched" ? "Not researched" : v === "yes" ? "Yes" : v === "no" ? "No" : v);
 const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally dependent</span>' : v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
+// A matrix value that opens its background text (criterion x country) when context exists.
+const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
 const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
@@ -156,8 +158,8 @@ const topicBanner = () => st.topic ? `<div class="note">Topic: <strong>${esc(ARE
 function topicSummary(a) {
   const rs = rowsOf(a);
   if (!rs.length) return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">The comparison matrix has no criteria for this topic. Open a country to read its ${esc(AREAS[a].toLowerCase())} text in the Deep-dive tab.</p></div>`;
-  const body = rs.map((r) => `<tr><th scope="row" title="${esc(r.question)}">${esc(r.label)}</th>${CODES.map((c) => `<td class="c">${cell(r.values[c])}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">All five countries side by side. Click a country on the map for its detail.</p>
+  const body = rs.map((r) => `<tr><th scope="row" title="${esc(r.question)}">${esc(r.label)}</th>${CODES.map((c) => `<td class="c">${ctxCell(r, c)}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`).join("");
+  return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">All five countries side by side. Click a value for its background and sources.</p>
   <div class="tablewrap"><table class="matrix small"><thead><tr><th></th>${CODES.map((c) => `<th class="c"><a href="#/country/${c}/requirements">${c}</a></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
   <p style="margin:10px 0 0"><a href="#/compare">Open the full comparison →</a></p></div>`;
 }
@@ -177,7 +179,7 @@ function glance(code) {
   for (const r of corpus.matrix.filter((x) => !st.topic || x.area === st.topic)) {
     if (r.area !== area) { area = r.area; h += `<div class="area">${esc(AREAS[area])}</div>`; }
     const f = r.flags?.[code];
-    h += `<div class="row"><span title="${esc(r.question)}">${esc(r.label)}</span><span class="v">${cell(r.values[code])}${f ? `<span class="matrix"><span class="flag" title="${esc(f)}">⚑</span></span>` : ""}</span></div>`;
+    h += `<div class="row"><span title="${esc(r.question)}">${esc(r.label)}</span><span class="v">${ctxCell(r, code)}${f ? `<span class="matrix"><span class="flag" title="${esc(f)}">⚑</span></span>` : ""}</span></div>`;
   }
   return h + "</div>";
 }
@@ -294,7 +296,7 @@ function compare() {
   for (const r of corpus.matrix) {
     if (r.area !== area) { area = r.area; rows += `<tr class="area"><td colspan="${cols.length + 1}">${esc(AREAS[area])}</td></tr>`; }
     const open = st.openCrit.has(r.id);
-    rows += `<tr class="crit" data-act="crit" data-v="${r.id}" tabindex="0" aria-expanded="${open}"><th scope="row" title="${esc(r.question)}">${open ? "▾" : "▸"} ${esc(r.label)}</th>${cols.map((c) => `<td class="c">${cell(r.values[c])}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`;
+    rows += `<tr class="crit" data-act="crit" data-v="${r.id}" tabindex="0" aria-expanded="${open}"><th scope="row" title="${esc(r.question)}">${open ? "▾" : "▸"} ${esc(r.label)}</th>${cols.map((c) => `<td class="c">${ctxCell(r, c)}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`;
     if (open) {
       const critKey = r.id;
       rows += `<tr class="detail"><td colspan="${cols.length + 1}"><p class="lede" style="margin-top:0">${esc(r.question)}</p><div class="cols">${cols.map((c) => {
@@ -305,7 +307,7 @@ function compare() {
     }
   }
   const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
-  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a row to read the underlying rules side by side. <span class="matrix"><span class="flag">⚑</span></span> marks a matrix value that disagrees with the report’s own country text and awaits confirmation.</p>${sel}
+  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side. <span class="matrix"><span class="flag">⚑</span></span> marks a matrix value that disagrees with the report’s own country text and awaits confirmation.</p>${sel}
     <div class="tablewrap"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
     <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
 }
@@ -378,6 +380,24 @@ function searchView() {
   }
   if (R && R.results.length > st.shown) h += `<div class="more"><button class="chip" data-act="more">Show ${Math.min(10, R.results.length - st.shown)} more <span class="src">(${R.results.length - st.shown} remaining)</span></button></div>`;
   return h + "</div>";
+}
+
+// ---------- background dialog (criterion x country) ----------
+function openCtx(rowId, code) {
+  const r = corpus.matrix.find((x) => x.id === rowId), c = corpus.context?.[rowId]?.[code];
+  if (!r || !c) return;
+  st.ctx = `${rowId}|${code}`;
+  const src = (s) => { const u = s.ref && REFS[s.ref]?.url; return `<li>${esc(s.cite)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">open source ↗</a>` : s.ref ? "" : ' <span class="src">(not in the reference list)</span>'}</li>`; };
+  const others = CODES.filter((x) => corpus.context[rowId][x]).map((x) => `<button class="chip ${x === code ? "on" : ""}" data-act="ctx" data-v="${rowId}|${x}">${esc(C[x].name)}</button>`).join("");
+  const flag = r.flags?.[code];
+  $("#ctx").innerHTML = `<div class="ctx-head"><div><div class="src">${esc(AREAS[r.area])}</div><h2>${esc(r.label)}: ${esc(C[code].name)}</h2></div><button class="chip" data-act="ctx-close" aria-label="Close">✕</button></div>
+    <p class="lede">${esc(r.question || "")}</p>
+    <p><span class="lbl">Matrix value</span> ${cell(r.values[code])}${flag ? ` <span class="flag-note">⚑ ${esc(flag)}</span>` : ""}</p>
+    <div class="ctx-body">${c.text.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    ${c.sources.length ? `<h3>Sources</h3><ul class="refs">${c.sources.map(src).join("")}</ul>` : '<p class="src">No source is cited for this entry in the background document.</p>'}
+    <div class="ctx-foot"><span class="lbl">Same criterion in</span> ${others}</div>
+    <p><a href="#/country/${code}/requirements" data-act="ctx-close">Open the ${esc(C[code].name)} profile →</a></p>`;
+  const d = $("#ctx"); if (!d.open) d.showModal();
 }
 
 // ---------- render ----------
@@ -458,6 +478,8 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const v = t.dataset.v, act = t.dataset.act, toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
   if (act === "example") { $("#q").value = t.dataset.q; st.q = t.dataset.q; runSearch(); $("#q").focus(); return; }
+  if (act === "ctx") { e.preventDefault(); e.stopPropagation(); const [rid, code] = v.split("|"); openCtx(rid, code); return; }
+  if (act === "ctx-close") { $("#ctx").close(); if (t.tagName !== "A") e.preventDefault(); return; }
   if (act === "retry-model") { try { sessionStorage.setItem("retryQ", st.q); } catch {} location.reload(); return; }
   if (act === "more") { st.shown += 10; const y = window.scrollY; renderPanel(); window.scrollTo({ top: y }); return; }
   if (act === "clear") { $("#q").value = ""; st.q = ""; st.results = null; renderPanel(); return; }
@@ -481,6 +503,7 @@ document.addEventListener("change", (e) => { if (e.target.dataset.act === "rf-sc
 document.addEventListener("keydown", (e) => { const t = e.target.closest?.('tr[data-act="crit"]'); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
 
 initMapControls();
+$("#ctx").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }); // click outside the box closes it
 updateStatus(search.state);
 onRoute();
 // after "Retry" reloaded the page: run the visitor's search again

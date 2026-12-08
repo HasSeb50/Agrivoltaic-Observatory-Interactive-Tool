@@ -27,3 +27,9 @@ each needs a decision from the research team.
 
 ## Rights
 15. The report's colophon states all rights reserved by the authors ("No part … may be reproduced or distributed … without prior consent"). Obtain the authors' / commissioners' consent before publishing the converted content publicly. `scripts/report.gfm.md` is a full text copy of the report; exclude it from a public repository.
+
+## Criteria background document (added 2026-12-08)
+- **DE, National agricultural subsidy eligibility:** matrix says **Yes**, the criteria document says **No.** One of them needs correcting.
+- **DE, Renewable energy share** and **DE, Energy output:** the criteria document confirms the existing ⚑ conflicts (document: 40% target; document: "No.").
+- **General PV subsidies:** in the criteria document but not a row in the comparison matrix, so it is not shown.
+- **ES, Responsible entity:** the citation "art. 53 of Law 24/2013" has no entry in the reference list.
