@@ -316,7 +316,7 @@ function compare() {
   }
   const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
   return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side. <span class="matrix"><span class="flag">⚑</span></span> marks a matrix value that disagrees with the report’s own country text and awaits confirmation.</p>${sel}
-    <div class="tablewrap"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${YES_NOTE}</div>
+    <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${YES_NOTE}</div>
     <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
 }
 
@@ -553,6 +553,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("change", (e) => { if (e.target.dataset.act === "rf-scope") { st.rf.scope = e.target.value; renderPanel(); } });
 document.addEventListener("keydown", (e) => { const t = e.target.closest?.('tr[data-act="crit"]'); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
 
+// keep the page header height in a CSS variable, so sticky table headers sit just below it
+new ResizeObserver(([e]) => document.documentElement.style.setProperty("--toph", e.target.offsetHeight + "px")).observe($(".top"));
 initMapControls();
 initCtxWindows();
 updateStatus(search.state);
