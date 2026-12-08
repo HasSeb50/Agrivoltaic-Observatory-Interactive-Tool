@@ -52,7 +52,7 @@ function parseHash() {
   const [path, qs = ""] = location.hash.replace(/^#/, "").split("?");
   const p = path.split("/").filter(Boolean);
   const params = new URLSearchParams(qs);
-  const topic = AREAS[params.get("topic")] ? params.get("topic") : null;
+  const topic = AREAS[params.get("topic")] && corpus.matrix.some((r) => r.area === params.get("topic")) ? params.get("topic") : null;
   const metric = topic && corpus.matrix.some((r) => r.id === params.get("metric") && r.area === topic) ? params.get("metric") : "";
   const ex = { focus: params.get("focus"), topic, metric };
   if (p[0] === "country" && C[p[1]]) return { view: "country", code: p[1], tab: TABS.some((t) => t[0] === p[2]) ? p[2] : "overview", ...ex };
@@ -125,6 +125,7 @@ function renderTopics() {
   const out = ['<h2 class="th">Topics</h2>', `<button class="topic ${st.topic ? "" : "on"}" data-act="topic" data-v="" aria-pressed="${!st.topic}">All topics<small>full overview</small></button>`];
   for (const a of AREA_KEYS) {
     const rs = rowsOf(a), on = st.topic === a;
+    if (!rs.length) continue; // topics without comparison criteria (energy market) are not listed
     out.push(`<button class="topic ${on ? "on" : ""}" data-act="topic" data-v="${a}" aria-pressed="${on}">${esc(AREAS[a])}<small>${rs.length ? rs.length + (rs.length === 1 ? " criterion" : " criteria") : "see deep-dive"}</small></button>`);
     if (on && rs.length) {
       out.push(`<div class="crits"><div class="lbl">${rs.length > 1 ? "Colour map by criterion" : "Colour map by"}</div>${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
