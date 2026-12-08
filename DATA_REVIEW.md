@@ -5,7 +5,7 @@ each needs a decision from the research team.
 
 ## Matrix vs. country text (flagged ⚑ in the site; remove the `flags` entry in `data/matrix.json` once resolved)
 1. **Germany – Renewable energy share = No** (matrix) vs. a stated 40 % renewable-share target for 2030 in the Germany text.
-2. **Germany – Energy output = Yes** (matrix) vs. "There is no minimum or maximum energy output for an APV system defined" (Germany text and discussion).
+2. ~~**Germany – Energy output = Yes** (matrix) vs. "There is no minimum or maximum energy output for an APV system defined" (Germany text and discussion).~~ **Resolved 2026-12-08: set to No.**
 3. **France – Responsible entity = Municipal authority** (matrix) vs. text: APV is authorised by the prefect, "rather than by the mayor".
 
 ## Inconsistencies inside the report
@@ -30,6 +30,6 @@ each needs a decision from the research team.
 
 ## Criteria background document (added 2026-12-08)
 - **DE, National agricultural subsidy eligibility:** matrix says **Yes**, the criteria document says **No.** One of them needs correcting.
-- **DE, Renewable energy share** and **DE, Energy output:** the criteria document confirms the existing ⚑ conflicts (document: 40% target; document: "No.").
+- **DE, Renewable energy share:** the criteria document confirms the existing ⚑ conflict (document: 40% target). DE energy output is resolved (No).
 - **General PV subsidies:** in the criteria document but not a row in the comparison matrix, so it is not shown.
 - **ES, Responsible entity:** the citation "art. 53 of Law 24/2013" has no entry in the reference list.
