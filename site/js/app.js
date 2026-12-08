@@ -42,8 +42,8 @@ const valLabel = (v) => (v === "regional" ? "Regionally dependent" : v === "not_
 const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally dependent</span>' : v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
 // A matrix value that opens its background text (criterion x country) when context exists.
 const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show or hide the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
-const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>';
-const YES_INFO = '<span class="info" tabindex="0" title="Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable." aria-label="How to read Yes / No">ⓘ</span>';
+const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable for APV development.</p>';
+const YES_INFO = '<span class="info" tabindex="0" title="Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable for APV development." aria-label="How to read Yes / No">ⓘ</span>';
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
 const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
@@ -347,7 +347,7 @@ function about() {
   return `<div class="card"><h2>About this observatory</h2>
   <p>This tool turns the findings of a pilot study of agrivoltaic (APV) policy in five EU countries into an interactive reference for developers and investors. All content comes from the study’s final report (ACT project 3.730, December 2026): the comparison matrix, per-country requirement tables, policy timelines, country deep-dives, assessments and references.</p>
   <h3>How to read the matrix</h3>
-  <p>The study divides APV regulation into eight assessment areas: ${Object.values(AREAS).map(esc).join(", ")}. Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>
+  <p>The study divides APV regulation into eight assessment areas: ${Object.values(AREAS).map(esc).join(", ")}. Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable for APV development.</p>
   <h3>What “verifiable” means</h3>
   <p>Each requirement is tagged by whether it is <em>quantitatively and unmistakably verifiable</em> (for example “at least 2.10 m above ground”) or qualitative (for example “water availability must be adapted to the crops”). “Conditional” means it becomes verifiable once specifications are provided in the permit application.</p>
   <h3>Rule types</h3>
