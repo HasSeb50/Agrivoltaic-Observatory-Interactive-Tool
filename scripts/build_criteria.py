@@ -72,7 +72,18 @@ def citations(text):
         elif ch == ")" and depth:
             depth -= 1
             if depth == 0: out.append(text[start + 1:i])
-    return [g for g in out if re.search(r"\b(19|20)\d{2}\b|§|art\.|Section", g)]
+    return [g for g in out if re.search(r"\b(19|20)\d{2}[a-z]?\b|n\.d\.|§|art\.|Section", g)]
+
+
+def strip_citations(text):
+    """Remove in-text citation brackets (they are listed under Sources instead) and tidy the spacing."""
+    for g in citations(text):
+        text = text.replace("(" + g + ")", "")
+    text = re.sub(r"\s*\(\d\)", "", text)                  # bare footnote markers such as (3)
+    text = re.sub(r"[ \t]+([.,;:])", r"\1", text)        # "word (cite)." -> "word."
+    text = re.sub(r"([.!?])\s*\.", r"\1", text)           # ". (cite)." -> "."
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    return "\n\n".join(p.strip() for p in text.split("\n\n"))
 
 
 def ref_for(part):
@@ -99,6 +110,7 @@ for row in t.rows:
     if not rid: skipped.append(row[0]); continue
     out[rid] = {}
     for code, text in zip(CODES, row[1:]):
+        text = text.replace("((", "(")  # typo in the background document
         srcs, seen = [], set()
         for g in citations(text):
             for part in re.split(r";\s*", g):
@@ -109,7 +121,7 @@ for row in t.rows:
             if rid not in NO_TEXT: raise SystemExit(f"Add a sentence for {rid} to NO_TEXT")
             out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
             continue
-        out[rid][code] = {"text": text, "sources": srcs}
+        out[rid][code] = {"text": strip_citations(text), "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("criteria:", len(out), "skipped (not in matrix):", skipped)
