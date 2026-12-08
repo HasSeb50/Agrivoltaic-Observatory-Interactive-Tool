@@ -22,6 +22,28 @@ ALIAS = {"national subsidy eligibility": "national_agri_subsidy", "land lost to 
 CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-055"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
 
 
+# Full sentence shown instead of a bare "No." in the document (per criterion)
+NO_TEXT = {
+    "national_agri_subsidy": "There is no national-level agricultural subsidy for which APV systems are eligible.",
+    "land_loss_infrastructure": "There is no national-level maximum for the amount of land that may be used for APV infrastructure.",
+    "energy_output": "There is no national-level minimum or maximum energy output defined for APV systems.",
+    "panel_coverage": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
+    "agro_land_area": "There is no national-level minimum percentage of land that must be used for agriculture.",
+    "yield_loss": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
+    "approved_crops": "There is no national-level list of crops that are or are not allowed under APV systems.",
+    "decommissioning": "There are no national-level legal obligations for APV developers regarding decommissioning and site restoration.",
+    "monitoring": "There is no national-level mechanism for monitoring compliance with APV regulations.",
+    "penalties": "There are no national-level penalties defined for non-compliance with APV regulations.",
+    "renewable_share": "There is no national-level renewable energy share target.",
+    "solar_generation": "There is no national-level solar energy generation target.",
+    "cap_eligibility": "There is no national-level provision making APV systems eligible for CAP subsidies.",
+    "apv_support_subsidy": "There is no national-level support subsidy for APV systems.",
+    "legal_definition": "There is no national-level legal definition of agrivoltaics.",
+    "module_height": "There is no national-level requirement for module height.",
+    "land_use_restrictions": "There are no national-level land use restrictions for APV systems.",
+}
+
+
 class Table(HTMLParser):
     def __init__(self):
         super().__init__(); self.rows, self.row, self.cell = [], None, None
@@ -83,6 +105,9 @@ for row in t.rows:
                 part = part.strip()
                 if part and part not in seen:
                     seen.add(part); srcs.append({"cite": part, "ref": ref_for(part)})
+        if re.fullmatch(r"No\.?", text.strip()):
+            if rid not in NO_TEXT: raise SystemExit(f"Add a sentence for {rid} to NO_TEXT")
+            text = NO_TEXT[rid]
         out[rid][code] = {"text": text, "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

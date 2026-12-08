@@ -183,11 +183,11 @@
  },
  "national_agri_subsidy": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
    "sources": []
   },
   "CZ": {
-   "text": "No.",
+   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
    "sources": []
   },
   "FR": {
@@ -195,11 +195,11 @@
    "sources": []
   },
   "DE": {
-   "text": "No.",
+   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
    "sources": []
   },
   "ES": {
-   "text": "No.",
+   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
    "sources": []
   }
  },
@@ -305,7 +305,7 @@
    ]
   },
   "CZ": {
-   "text": "No.",
+   "text": "There is no national-level maximum for the amount of land that may be used for APV infrastructure.",
    "sources": []
   },
   "FR": {
@@ -333,11 +333,11 @@
  },
  "energy_output": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
    "sources": []
   },
   "CZ": {
-   "text": "No.",
+   "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
    "sources": []
   },
   "FR": {
@@ -350,7 +350,7 @@
    ]
   },
   "DE": {
-   "text": "No.",
+   "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
    "sources": []
   },
   "ES": {
@@ -365,11 +365,11 @@
  },
  "panel_coverage": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
    "sources": []
   },
   "CZ": {
-   "text": "No.",
+   "text": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
    "sources": []
   },
   "FR": {
@@ -442,17 +442,17 @@
    ]
   },
   "ES": {
-   "text": "No.",
+   "text": "There is no national-level minimum percentage of land that must be used for agriculture.",
    "sources": []
   }
  },
  "yield_loss": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
    "sources": []
   },
   "CZ": {
-   "text": "No.",
+   "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
    "sources": []
   },
   "FR": {
@@ -473,13 +473,13 @@
    "sources": []
   },
   "ES": {
-   "text": "No.",
+   "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
    "sources": []
   }
  },
  "approved_crops": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
    "sources": []
   },
   "CZ": {
@@ -492,15 +492,15 @@
    ]
   },
   "FR": {
-   "text": "No.",
+   "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
    "sources": []
   },
   "DE": {
-   "text": "No.",
+   "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
    "sources": []
   },
   "ES": {
-   "text": "No.",
+   "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
    "sources": []
   }
  },
@@ -627,7 +627,7 @@
  },
  "decommissioning": {
   "AT": {
-   "text": "No.",
+   "text": "There are no national-level legal obligations for APV developers regarding decommissioning and site restoration.",
    "sources": []
   },
   "CZ": {
@@ -666,13 +666,13 @@
    ]
   },
   "ES": {
-   "text": "No.",
+   "text": "There are no national-level legal obligations for APV developers regarding decommissioning and site restoration.",
    "sources": []
   }
  },
  "monitoring": {
   "AT": {
-   "text": "No.",
+   "text": "There is no national-level mechanism for monitoring compliance with APV regulations.",
    "sources": []
   },
   "CZ": {
@@ -730,7 +730,7 @@
  },
  "penalties": {
   "AT": {
-   "text": "No.",
+   "text": "There are no national-level penalties defined for non-compliance with APV regulations.",
    "sources": []
   },
   "CZ": {
@@ -760,7 +760,7 @@
    "sources": []
   },
   "ES": {
-   "text": "No.",
+   "text": "There are no national-level penalties defined for non-compliance with APV regulations.",
    "sources": []
   }
  }
