@@ -26,14 +26,6 @@ const STATUS = { in_force: ["In force", "b-ok"], adopted_not_in_force: ["Adopted
 const TYPE = { requirement: "Requirement", timeline: "Timeline", detail: "Deep-dive", assessment: "Assessment" };
 const TAB_FOR = { requirement: "requirements", timeline: "timeline", detail: "deep-dive", assessment: "overview" };
 const TABS = [["overview", "Overview"], ["requirements", "Requirements"], ["timeline", "Timeline"], ["deep-dive", "Deep-dive"], ["sources", "Sources"]];
-const EXAMPLES = [
-  "How high must panels be above the ground?",
-  "Who has to dismantle the installation at end of life?",
-  "Is there a grant specifically for agrivoltaics?",
-  "What happens if yield drops?",
-  "Do I need a building permit?",
-  "Are there fines for non-compliance?",
-];
 
 // ---------- state ----------
 const st = {
@@ -171,16 +163,6 @@ function topicSummary(a) {
 // ---------- panel views ----------
 function home() {
   return `${st.topic ? topicSummary(st.topic) : ""}
-  <div class="card hero">
-    <h1>Agrivoltaic policy &amp; regulation, country by country</h1>
-    <p class="lede">Select a country on the map, or search in plain language across all five: Austria, Czechia, France, Germany and Spain. Each profile covers legal definitions, targets, subsidies, technical and agronomic rules, permitting, energy market access and enforcement.</p>
-    <div class="examples" aria-label="Example questions">${EXAMPLES.map((e) => `<button class="chip" data-act="example" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>
-    <div class="cta">
-      <a href="#/compare"><strong>Compare countries</strong><span>Side-by-side matrix of ${BOOL_N} criteria</span></a>
-      <a href="#/timeline"><strong>Policy timeline</strong><span>${corpus.timeline.length} legislative events, 2013–2027</span></a>
-      <a href="#/about"><strong>About &amp; method</strong><span>Sources, limitations, how to read “verifiable”</span></a>
-    </div>
-  </div>
   ${st.topic ? "" : `<div class="card">
     <h2>At a glance</h2>
     <p class="lede">Number of the ${BOOL_N} yes/no matrix criteria answered “Yes” (a rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
