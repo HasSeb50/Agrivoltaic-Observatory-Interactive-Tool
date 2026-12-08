@@ -345,6 +345,7 @@ function about() {
   ${lim ? `<h3>${esc(lim.heading)}</h3>${lim.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}` : ""}
   <h3>Disclaimer</h3>
   <p>The source report was produced by MSc students of Wageningen University &amp; Research as part of an academic programme. It is not an official publication of Wageningen University &amp; Research. This site is informational and not legal advice: always verify against the primary legal text before making decisions.</p>
+  <p><strong>Device:</strong> this site is designed for use in a browser on a PC or laptop. It works on phones and tablets, but the map and comparison tables are harder to read on small screens, and the semantic search model (~35 MB) is a large download on mobile data.</p>
   <p><strong>AI disclosure:</strong> this interactive tool was built with Claude, an AI model developed by Anthropic. Claude was used to structure the report’s content into this website, write the code, and draft the English translations of timeline event titles. The research findings come from the students’ report. Translations and structured data may contain errors, so check them against the original documents.</p>
   <h3>Updates</h3>
   <ul class="changelog">${changelog.map((c) => `<li><strong>${esc(fmtDate(c.date))}</strong> ${esc(c.text)}</li>`).join("")}</ul></div>`;
