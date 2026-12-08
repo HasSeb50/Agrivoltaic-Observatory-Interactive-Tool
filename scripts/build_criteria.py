@@ -107,7 +107,8 @@ for row in t.rows:
                     seen.add(part); srcs.append({"cite": part, "ref": ref_for(part)})
         if re.fullmatch(r"No\.?", text.strip()):
             if rid not in NO_TEXT: raise SystemExit(f"Add a sentence for {rid} to NO_TEXT")
-            text = NO_TEXT[rid]
+            out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
+            continue
         out[rid][code] = {"text": text, "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

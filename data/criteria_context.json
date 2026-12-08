@@ -184,11 +184,13 @@
  "national_agri_subsidy": {
   "AT": {
    "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "FR": {
    "text": "Not researched.",
@@ -196,11 +198,13 @@
   },
   "DE": {
    "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "ES": {
    "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  },
  "apv_support_subsidy": {
@@ -306,7 +310,8 @@
   },
   "CZ": {
    "text": "There is no national-level maximum for the amount of land that may be used for APV infrastructure.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "FR": {
    "text": "The area that can no longer be farmed, for example because of foundations or zones that machines cannot reach, may not be more than 10% of the total area covered by the APV installation. (Code de l'énergie, 2026, art. R314-118)",
@@ -334,11 +339,13 @@
  "energy_output": {
   "AT": {
    "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "FR": {
    "text": "Proven technology installations are not limited in size. Non-proven technologies can exceed 10MWp, without any MWp cap, as long as their ground coverage does not exceed 40%.(Code de l'énergie, 2026, art. R314-118). However,the list of proven technologies has not yet been published.",
@@ -351,7 +358,8 @@
   },
   "DE": {
    "text": "There is no national-level minimum or maximum energy output defined for APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "ES": {
    "text": "Grouped projects may apply for RENOINN grants together if each exceeds 15 kWp and the total reaches 200 kW, but only when they share one owner and subprogram (Orden TED/765/2024, Anexo 1, 2024).",
@@ -366,11 +374,13 @@
  "panel_coverage": {
   "AT": {
    "text": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "FR": {
    "text": "The coverage rate is the percentage of the plot covered by the panels. It is measured as the largest area the panels project onto the ground under normal use (Code de l'énergie, 2026, art. R314-119). For installations above 10 MWp, it may not exceed 40% (Code de l'énergie, 2026, art. R314-118). Installations using a \"proven technology\" can exceed this 40% rule up to a maximum set for each technology by ministerial order (Code de l'énergie, 2026, art. R314-119). However,the list of proven technologies has not yet been published.",
@@ -443,17 +453,20 @@
   },
   "ES": {
    "text": "There is no national-level minimum percentage of land that must be used for agriculture.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  },
  "yield_loss": {
   "AT": {
    "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "FR": {
    "text": "The average yield per hectare must be more than 90% of the yield on a control zone or a local reference. The prefect can lower this threshold if the project is affected by unforeseeable events, or if the installation clearly improves the quality of the crop (Code de l'énergie, 2026, art. R314-114).\n\n\nYields are compared using a five-year average that leaves out the best and the worst year (Arrêté du 5 juillet 2024, 2024, art. 3).",
@@ -474,13 +487,15 @@
   },
   "ES": {
    "text": "There is no national-level limit on how much agricultural yield may be lost due to an APV installation.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  },
  "approved_crops": {
   "AT": {
    "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "Solar panels can only be placed on specific types of agricultural land with specific agricultural land-use categories, which are vineyards, hopyards, tree nurseries, container-grown crops, or truffle areas (Vyhláška č. 425/2024 Sb. Vyhláška o agrovoltaické výrobně elektřiny, 2024, § 2).",
@@ -493,15 +508,18 @@
   },
   "FR": {
    "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "DE": {
    "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "ES": {
    "text": "There is no national-level list of crops that are or are not allowed under APV systems.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  },
  "responsible_entity": {
@@ -628,7 +646,8 @@
  "decommissioning": {
   "AT": {
    "text": "There are no national-level legal obligations for APV developers regarding decommissioning and site restoration.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "One of the requirements for consent from the Agricultural Land Fund (ZPF) is a reclamation plan for after the removal of the photovoltaic modules. (Zákon č. 334/1992 Sb. Zákon České národní rady o ochraně zemědělského půdního fondu, 2024, § 8a).",
@@ -667,13 +686,15 @@
   },
   "ES": {
    "text": "There are no national-level legal obligations for APV developers regarding decommissioning and site restoration.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  },
  "monitoring": {
   "AT": {
    "text": "There is no national-level mechanism for monitoring compliance with APV regulations.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "ZPF protection authorities run field investigations to check compliance with the issued approval and to assess whether the ZPF has suffered permanent damage.\n\n\nThe Ministry of Agriculture (MZe) verifies that LPIS data matches the actual situation and that land use complies with the agrivoltaics regulations, using remote monitoring, cooperation with SZIF and on-site inspections.\n\n\nThe State Agricultural Intervention Fund (SZIF) inspects only compliance with the conditions for agricultural payments, meaning proper agricultural management and correct LPIS registration under the corresponding land-use category.\n\n\n(Společný metodický pokyn Ministerstva životního prostředí, Ministerstva zemědělství a Ministerstva pro místní rozvoj k otázkám týkajícím se podmínek pro realizaci a provoz agrovoltaické výrobny elektřiny (2026), § 7)",
@@ -731,7 +752,8 @@
  "penalties": {
   "AT": {
    "text": "There are no national-level penalties defined for non-compliance with APV regulations.",
-   "sources": []
+   "sources": [],
+   "none": true
   },
   "CZ": {
    "text": "Operating agrivoltaics without ZPF consent or in breach of the regulations can bring a fine of up to CZK 1,000,000 and an order to end operation immediately, with a further fine of up to CZK 1,000,000 if operation continues. Failing to start reclamation immediately after removing the plant, or to carry it out according to the reclamation plan, also carries a fine of up to CZK 1,000,000. Failing to notify the ZPF protection authority and the MZe within 15 days of the start of construction or the end of operation carries a fine of up to CZK 500,000 each, and damaging agricultural land (physical, chemical or biological) can lead to fines from a maximum of CZK 500,000 up to CZK 10,000,000 depending on the type of damage (Zákon České národní rady č. 334/1992 Sb. (2026), § 20a).",
@@ -761,7 +783,8 @@
   },
   "ES": {
    "text": "There are no national-level penalties defined for non-compliance with APV regulations.",
-   "sources": []
+   "sources": [],
+   "none": true
   }
  }
 }

@@ -394,7 +394,7 @@ function ctxHtml(rowId, code) {
     <div class="ctx-scroll"><p class="q">${esc(r.question || "")}</p>
     <p><span class="lbl">Matrix value</span> ${cell(r.values[code])}${flag ? ` <span class="flag-note">⚑ ${esc(flag)}</span>` : ""}</p>
     <div class="ctx-body">${c.text.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-    ${c.sources.length ? `<h4>Sources</h4><ul class="refs">${c.sources.map(src).join("")}</ul>` : '<p class="src">No source is cited for this entry in the background document.</p>'}
+    ${c.sources.length ? `<h4>Sources</h4><ul class="refs">${c.sources.map(src).join("")}</ul>` : c.none ? "" : '<p class="src">No source is cited for this entry in the background document.</p>'}
     <div class="ctx-foot"><span class="lbl">Other countries</span> ${others}</div>
     <p class="src"><a href="#/country/${code}/requirements">Open the ${esc(C[code].name)} profile →</a></p></div>`;
 }
