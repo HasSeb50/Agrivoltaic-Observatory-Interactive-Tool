@@ -290,6 +290,13 @@ function sources(code) {
   <details class="dd"><summary>General and background references (${gen.length})</summary><div class="body"><ol class="refs">${gen.map(li).join("")}</ol></div></details>`;
 }
 
+// Background text for a criterion x country (used where the report lists no requirement entry).
+function ctxInline(rowId, code) {
+  const c = corpus.context?.[rowId]?.[code];
+  if (!c) return '<span class="src" style="color:var(--muted)">No requirement entry listed in the report for this criterion.</span>';
+  const srcs = c.sources.map((x) => { const u = x.ref && REFS[x.ref]?.url; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.cite)} ↗</a>` : esc(x.cite); }).join("; ");
+  return `${c.text.split(/\n\n+/).map((p) => `<p style="margin:0 0 6px">${esc(p)}</p>`).join("")}${srcs ? `<p class="src">Source: ${srcs}</p>` : ""}`;
+}
 function compare() {
   const cols = CODES.filter((c) => st.compare.has(c));
   const sel = `<div class="filters"><div class="grp"><span class="lbl">Countries</span>${CODES.map((c) => `<button class="chip ${st.compare.has(c) ? "on" : ""}" data-act="cmp" data-v="${c}">${esc(C[c].name)}</button>`).join("")}</div></div>`;
@@ -303,7 +310,7 @@ function compare() {
       rows += `<tr class="detail"><td colspan="${cols.length + 1}"><p class="lede" style="margin-top:0">${esc(r.question)}</p><div class="cols">${cols.map((c) => {
         const rs = corpus.requirements.filter((q) => q.country === c && q.criterion === critKey);
         const flag = r.flags?.[c];
-        return `<div class="col"><h6>${esc(C[c].name)}</h6>${rs.length ? rs.map((q) => `<p style="margin:0 0 6px">${esc(q.text)} ${verBadge(q.verifiable)}</p>`).join("") : '<span class="src" style="color:var(--muted)">No requirement entry listed in the report for this criterion.</span>'}${flag ? `<p class="src" style="color:var(--warn)">⚑ ${esc(flag)}</p>` : ""}<a href="#/country/${c}/requirements">Open ${esc(C[c].name)} →</a></div>`;
+        return `<div class="col"><h6>${esc(C[c].name)}</h6>${rs.length ? rs.map((q) => `<p style="margin:0 0 6px">${esc(q.text)} ${verBadge(q.verifiable)}</p>`).join("") : ctxInline(r.id, c)}${flag ? `<p class="src" style="color:var(--warn)">⚑ ${esc(flag)}</p>` : ""}<a href="#/country/${c}/requirements">Open ${esc(C[c].name)} →</a></div>`;
       }).join("")}</div></td></tr>`;
     }
   }
