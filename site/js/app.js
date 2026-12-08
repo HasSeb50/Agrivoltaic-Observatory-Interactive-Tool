@@ -161,7 +161,7 @@ function topicSummary(a) {
   const rs = rowsOf(a);
   if (!rs.length) return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">The comparison matrix has no criteria for this topic. Open a country to read its ${esc(AREAS[a].toLowerCase())} text in the Deep-dive tab.</p></div>`;
   const body = rs.map((r) => `<tr><th scope="row" title="${esc(r.question)}">${esc(r.label)}</th>${CODES.map((c) => `<td class="c">${ctxCell(r, c)}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<div class="card"><h2>${esc(AREAS[a])} ${YES_INFO}</h2><p class="lede">All five countries side by side. Click a value for its background and sources.</p>
+  return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">All five countries side by side. Click a value for its background and sources.</p>${YES_NOTE}
   <div class="tablewrap"><table class="matrix small"><thead><tr><th></th>${CODES.map((c) => `<th class="c"><a href="#/country/${c}/requirements">${c}</a></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
   <p style="margin:10px 0 0"><a href="#/compare">Open the full comparison →</a></p></div>`;
 }
@@ -315,8 +315,8 @@ function compare() {
     }
   }
   const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
-  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side.</p>${sel}
-    <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${YES_NOTE}</div>
+  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side.</p>${YES_NOTE}${sel}
+    <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
     <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
 }
 
