@@ -43,6 +43,7 @@ const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally de
 // A matrix value that opens its background text (criterion x country) when context exists.
 const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
 const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>';
+const YES_INFO = '<span class="info" tabindex="0" title="Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable." aria-label="How to read Yes / No">ⓘ</span>';
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
 const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
@@ -118,7 +119,6 @@ function renderMap() {
       : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
   $("#mapTitle").textContent = st.route.view === "country" ? C[st.route.code].name : "Click a country";
   $("#mapSub").textContent = metric ? `Colour: ${metric.label}` : byTopic ? `Colour: ${AREAS[st.topic]} coverage` : st.topic ? `${AREAS[st.topic]}: no matrix criteria` : "";
-  $("#countryChips").innerHTML = CODES.map((c) => `<button class="chip ${c === sel ? "on" : ""}" data-act="goto" data-v="${c}" aria-pressed="${c === sel}" title="${c === sel ? "Click again to close" : "Open country profile"}">${esc(C[c].name)}</button>`).join("");
 }
 
 function renderTopics() {
@@ -160,8 +160,8 @@ function topicSummary(a) {
   const rs = rowsOf(a);
   if (!rs.length) return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">The comparison matrix has no criteria for this topic. Open a country to read its ${esc(AREAS[a].toLowerCase())} text in the Deep-dive tab.</p></div>`;
   const body = rs.map((r) => `<tr><th scope="row" title="${esc(r.question)}">${esc(r.label)}</th>${CODES.map((c) => `<td class="c">${ctxCell(r, c)}${r.flags?.[c] ? `<span class="flag" title="${esc(r.flags[c])}">⚑</span>` : ""}</td>`).join("")}</tr>`).join("");
-  return `<div class="card"><h2>${esc(AREAS[a])}</h2><p class="lede">All five countries side by side. Click a value for its background and sources.</p>
-  <div class="tablewrap"><table class="matrix small"><thead><tr><th></th>${CODES.map((c) => `<th class="c"><a href="#/country/${c}/requirements">${c}</a></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${YES_NOTE}
+  return `<div class="card"><h2>${esc(AREAS[a])} ${YES_INFO}</h2><p class="lede">All five countries side by side. Click a value for its background and sources.</p>
+  <div class="tablewrap"><table class="matrix small"><thead><tr><th></th>${CODES.map((c) => `<th class="c"><a href="#/country/${c}/requirements">${c}</a></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
   <p style="margin:10px 0 0"><a href="#/compare">Open the full comparison →</a></p></div>`;
 }
 
@@ -198,8 +198,8 @@ function overview(code) {
   const paras = corpus.discussion.countries[code] || [];
   const flagged = corpus.matrix.some((r) => r.flags?.[code]);
   return `<h2>Assessment</h2>${paras.map((p, i) => `<p data-id="disc-${code.toLowerCase()}-${i}">${esc(p)}</p>`).join("") || "<p>No assessment available.</p>"}
-    <h2 style="margin-top:22px">Criteria at a glance</h2>
-    <p class="lede">Hover a label for the full question. Full definitions are in the <a href="#/about">method notes</a>.</p>${topicBanner()}${glance(code)}${YES_NOTE}
+    <h2 style="margin-top:22px">Criteria at a glance ${YES_INFO}</h2>
+    <p class="lede">Hover a label for the full question. Full definitions are in the <a href="#/about">method notes</a>.</p>${topicBanner()}${glance(code)}
     ${flagged ? '<div class="note"><span class="matrix"><span class="flag">⚑</span></span> The matrix value differs from the report’s own country text. See the flagged item and check the deep-dive.</div>' : ""}`;
 }
 
@@ -315,7 +315,7 @@ function compare() {
     }
   }
   const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
-  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side. <span class="matrix"><span class="flag">⚑</span></span> marks a matrix value that disagrees with the report’s own country text and awaits confirmation.</p>${sel}
+  return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side.</p>${sel}
     <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${YES_NOTE}</div>
     <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
 }
@@ -400,7 +400,7 @@ function ctxHtml(rowId, code) {
   const flag = r.flags?.[code];
   return `<div class="ctx-head" title="Drag to move"><div><div class="src">${esc(AREAS[r.area])}</div><h3>${esc(r.label)}: ${esc(C[code].name)}</h3></div><button class="x" data-act="ctx-close" aria-label="Close">✕</button></div>
     <div class="ctx-scroll"><p class="q">${esc(r.question || "")}</p>
-    <p><span class="lbl">Matrix value</span> ${cell(r.values[code])}${flag ? ` <span class="flag-note">⚑ ${esc(flag)}</span>` : ""}</p>${YES_NOTE}
+    <p><span class="lbl">Matrix value</span> ${cell(r.values[code])}${flag ? ` <span class="flag-note">⚑ ${esc(flag)}</span>` : ""} ${YES_INFO}</p>
     <div class="ctx-body">${c.text.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
     ${c.sources.length ? `<h4>Sources</h4><ul class="refs">${c.sources.map(src).join("")}</ul>` : c.none ? "" : '<p class="src">No source is cited for this entry in the background document.</p>'}
     <div class="ctx-foot"><span class="lbl">Other countries</span> ${others}</div>
@@ -480,10 +480,10 @@ function renderScopeChips() {
 function updateStatus(state, detail) {
   const el = $("#modelStatus");
   const map = {
-    idle: ['<span class="dot"></span>Semantic search loads on first search (~35 MB, cached afterwards)'],
+    idle: [""], // shown only while loading or on failure
     loading: [`<span class="dot load"></span>Loading semantic model… ${detail?.pct ?? 0}%`],
-    ready: ['<span class="dot ok"></span>Semantic search ready'],
-    unavailable: ['<span class="dot"></span>Keyword search'],
+    ready: [""],
+    unavailable: [""],
     error: [`<span class="dot"></span>Semantic search could not load, using keyword search <button class="linkbtn" data-act="retry-model" title="Reloads the page and downloads the model again. Details: ${esc(detail?.message || "")}">Retry</button>`],
   };
   el.innerHTML = map[state][0];

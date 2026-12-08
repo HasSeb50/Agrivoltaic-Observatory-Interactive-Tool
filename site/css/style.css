@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 .layout{max-width:1640px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(360px,440px);gap:20px;align-items:start}
 .layout>*{min-width:0}
 .layout.wide{grid-template-columns:minmax(0,1fr)}.layout.wide .mapcol,.layout.wide .topics{display:none}
-.topics,.mapcol{position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto}
+.topics,.mapcol{position:sticky;top:calc(var(--toph,132px) + 12px);max-height:calc(100vh - var(--toph,132px) - 24px);overflow:auto}
 .topics{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
 .topics .th{margin:2px 6px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .topic{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600;line-height:1.25;border-left:3px solid transparent}
@@ -197,3 +197,5 @@ table.matrix.reportt{min-width:0;font-size:13px}.reportt th,.reportt td{padding:
 /* Compare: country names stay visible while scrolling (wide screens; narrow screens keep horizontal scrolling) */
 @media (min-width:900px){.tablewrap.stickyhead{overflow:visible}.tablewrap.stickyhead thead th{top:var(--toph,132px);z-index:5}.tablewrap.stickyhead thead th:first-child{border-top-left-radius:var(--radius)}.tablewrap.stickyhead thead th:last-child{border-top-right-radius:var(--radius)}}
 @media (min-width:900px){.tablewrap.stickyhead table.matrix{border-collapse:separate;border-spacing:0}}
+.info{display:inline-block;font-size:14px;font-weight:400;color:var(--muted);cursor:help;vertical-align:2px;margin-left:2px}.info:hover,.info:focus{color:var(--teal-d)}
+.searchmeta:not(:has(> span:not(:empty))){display:none}
