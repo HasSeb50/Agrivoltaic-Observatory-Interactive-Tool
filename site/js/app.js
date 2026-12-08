@@ -41,7 +41,7 @@ const verBadge = (v) => `<span class="badge ${VER[v]?.[1] || "b-grey"}" title="Q
 const valLabel = (v) => (v === "regional" ? "Regionally dependent" : v === "not_researched" ? "Not researched" : v === "yes" ? "Yes" : v === "no" ? "No" : v);
 const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally dependent</span>' : v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
 // A matrix value that opens its background text (criterion x country) when context exists.
-const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
+const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show or hide the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
 const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>';
 const YES_INFO = '<span class="info" tabindex="0" title="Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable." aria-label="How to read Yes / No">ⓘ</span>';
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
@@ -410,7 +410,8 @@ function openCtx(rowId, code) {
   if (!corpus.context?.[rowId]?.[code]) return;
   const key = `${rowId}|${code}`, layer = $("#ctxLayer");
   let w = layer.querySelector(`.ctxwin[data-key="${key}"]`);
-  if (!w) {
+  if (w) { w.remove(); return; } // clicking the same value again closes its window
+  {
     w = document.createElement("section");
     w.className = "ctxwin"; w.dataset.key = key; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Background and sources");
     w.innerHTML = ctxHtml(rowId, code);
