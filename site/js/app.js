@@ -189,8 +189,7 @@ function countryView(code) {
   const { tab } = st.route, c = C[code];
   const tabs = TABS.map(([k, l]) => `<a href="#/country/${code}/${k}" class="${k === tab ? "on" : ""}">${l}</a>`).join("");
   const body = { overview, requirements, timeline, "deep-dive": deepDive, sources }[tab](code);
-  return `<div class="card"><div class="country-head"><div><h1>${esc(c.name)}</h1>${c.native !== c.name ? `<small>${esc(c.native)}</small>` : ""}</div>
-    <span class="badge b-type" title="Matrix criteria answered Yes (a national-level rule or target exists)">${pctYes(code)} criteria covered</span></div>
+  return `<div class="card"><div class="country-head"><div><h1>${esc(c.name)}</h1>${c.native !== c.name ? `<small>${esc(c.native)}</small>` : ""}</div></div>
     <nav class="tabs" aria-label="Sections">${tabs}</nav>${body}</div>`;
 }
 
