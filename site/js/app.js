@@ -95,7 +95,7 @@ function renderMap() {
     if (metric) { const v = metric.values[c.code]; cls += v === "yes" ? " m-yes" : v === "no" ? " m-no" : v === "not_researched" ? " m-na" : v === "regional" ? " m-reg" : " m-text"; }
     else if (byTopic) { const t = topicStat(st.topic, c.code); style = ` style="fill:${shade(t.y / t.n)}"`; }
     if (c.code === sel) cls += " sel";
-    return `<path class="${cls}"${style} d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: open country profile"></path>`;
+    return `<path class="${cls}"${style} d="${c.d}" data-code="${c.code}" tabindex="0" role="link" aria-label="${esc(C[c.code].name)}: ${c.code === sel ? "close" : "open"} country profile"></path>`;
   }).join("");
   const labels = mapData.countries.filter((c) => c.code).map((c) => {
     const sub = byTopic ? (({ y, n }) => `<tspan class="sub" x="${c.c[0]}" dy="1.15em">${y}/${n}</tspan>`)(topicStat(st.topic, c.code))
@@ -115,7 +115,7 @@ function renderMap() {
       : `<span><i style="background:#9fd0da"></i>Covered country (click to open)</span><span><i style="background:#e3e9eb"></i>Not covered</span>`;
   $("#mapTitle").textContent = st.route.view === "country" ? C[st.route.code].name : "Click a country";
   $("#mapSub").textContent = metric ? `Colour: ${metric.label}` : byTopic ? `Colour: ${AREAS[st.topic]} coverage` : st.topic ? `${AREAS[st.topic]}: no matrix criteria` : "";
-  $("#countryChips").innerHTML = CODES.map((c) => `<button class="chip ${c === sel ? "on" : ""}" data-act="goto" data-v="${c}">${esc(C[c].name)}</button>`).join("");
+  $("#countryChips").innerHTML = CODES.map((c) => `<button class="chip ${c === sel ? "on" : ""}" data-act="goto" data-v="${c}" aria-pressed="${c === sel}" title="${c === sel ? "Click again to close" : "Open country profile"}">${esc(C[c].name)}</button>`).join("");
 }
 
 function renderTopics() {
@@ -130,6 +130,8 @@ function renderTopics() {
   $("#topics").innerHTML = out.join("");
 }
 
+// Clicking the open country again (on the map or its name button) closes it and returns to the overview.
+const toggleCountry = (code) => go(st.route.view === "country" && st.route.code === code ? "#/" : `#/country/${code}`);
 function initMapControls() {
   const map = $("#map"), tip = $("#mapTip");
   map.addEventListener("mousemove", (e) => {
@@ -144,7 +146,7 @@ function initMapControls() {
     tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.hidden = false;
   });
   map.addEventListener("mouseleave", () => (tip.hidden = true));
-  const open = (e) => { const t = e.target.closest("[data-code]"); if (t) go(`#/country/${t.dataset.code}`); };
+  const open = (e) => { const t = e.target.closest("[data-code]"); if (t) toggleCountry(t.dataset.code); };
   map.addEventListener("click", open);
   map.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
 }
@@ -465,7 +467,7 @@ document.addEventListener("click", (e) => {
   if (act === "topic") { st.topic = v || null; const one = st.topic ? rowsOf(st.topic) : []; st.metric = one.length === 1 ? one[0].id : ""; syncHash(); renderMap(); renderTopics(); renderPanel(); return; }
   if (act === "metric") { st.metric = st.metric === v && rowsOf(st.topic).length > 1 ? "" : v; // clicking the active criterion again returns to topic coverage
     syncHash(); renderMap(); renderTopics(); return; }
-  if (act === "goto") { go(`#/country/${v}`); return; }
+  if (act === "goto") { toggleCountry(v); return; }
   if (act === "rf-ver") st.rf.ver = v;
   else if (act === "rf-view") st.rf.view = v;
   else if (act === "tf") st.tf = v;
