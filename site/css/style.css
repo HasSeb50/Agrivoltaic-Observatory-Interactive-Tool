@@ -193,3 +193,4 @@ table.matrix.reportt{min-width:0;font-size:13px}.reportt th,.reportt td{padding:
 .ctx-foot{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.ctx-foot .chip{padding:2px 8px;font-size:12px}
 .flag-note{font-size:13px;color:var(--warn)}
 .yesnote{font-size:12px;font-style:italic;color:var(--muted);margin:8px 0 0}.ctxwin .yesnote{margin:-4px 0 8px}
+.reqitem{margin:0 0 10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.reqitem:last-of-type{border-bottom:0}.reqitem p{margin:0 0 4px}.verline{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}

@@ -310,7 +310,7 @@ function compare() {
       rows += `<tr class="detail"><td colspan="${cols.length + 1}"><p class="lede" style="margin-top:0">${esc(r.question)}</p><div class="cols">${cols.map((c) => {
         const rs = corpus.requirements.filter((q) => q.country === c && q.criterion === critKey);
         const flag = r.flags?.[c];
-        return `<div class="col"><h6>${esc(C[c].name)}</h6>${rs.length ? rs.map((q) => `<p style="margin:0 0 6px">${esc(q.text)} ${verBadge(q.verifiable)}</p>`).join("") : ctxInline(r.id, c)}${flag ? `<p class="src" style="color:var(--warn)">⚑ ${esc(flag)}</p>` : ""}<a href="#/country/${c}/requirements">Open ${esc(C[c].name)} →</a></div>`;
+        return `<div class="col"><h6>${esc(C[c].name)}</h6>${rs.length ? rs.map((q) => `<div class="reqitem"><p>${esc(q.text)}</p><div class="verline"><span>Quantitatively verifiable:</span> ${verBadge(q.verifiable)}</div></div>`).join("") : ctxInline(r.id, c)}${flag ? `<p class="src" style="color:var(--warn)">⚑ ${esc(flag)}</p>` : ""}<a href="#/country/${c}/requirements">Open ${esc(C[c].name)} →</a></div>`;
       }).join("")}</div></td></tr>`;
     }
   }
