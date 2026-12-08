@@ -19,7 +19,7 @@ CODES = ["AT", "CZ", "FR", "DE", "ES"]
 # document row label -> matrix row id, where the wording differs
 ALIAS = {"national subsidy eligibility": "national_agri_subsidy", "land lost to infrastructure": "land_loss_infrastructure"}
 # citations whose wording does not match the reference list automatically
-CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
+CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-055"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
 
 
 class Table(HTMLParser):
