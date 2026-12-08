@@ -383,21 +383,58 @@ function searchView() {
 }
 
 // ---------- background dialog (criterion x country) ----------
-function openCtx(rowId, code) {
-  const r = corpus.matrix.find((x) => x.id === rowId), c = corpus.context?.[rowId]?.[code];
-  if (!r || !c) return;
-  st.ctx = `${rowId}|${code}`;
-  const src = (s) => { const u = s.ref && REFS[s.ref]?.url; return `<li>${esc(s.cite)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">open source ↗</a>` : s.ref ? "" : ' <span class="src">(not in the reference list)</span>'}</li>`; };
-  const others = CODES.filter((x) => corpus.context[rowId][x]).map((x) => `<button class="chip ${x === code ? "on" : ""}" data-act="ctx" data-v="${rowId}|${x}">${esc(C[x].name)}</button>`).join("");
+// Small floating windows: several can be open at once, each can be dragged by its title bar.
+let ctxZ = 50, ctxN = 0;
+function ctxHtml(rowId, code) {
+  const r = corpus.matrix.find((x) => x.id === rowId), c = corpus.context[rowId][code];
+  const src = (s) => { const u = s.ref && REFS[s.ref]?.url; return `<li>${esc(s.cite)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">open ↗</a>` : s.ref ? "" : ' <span class="src">(not in the reference list)</span>'}</li>`; };
+  const others = CODES.filter((x) => corpus.context[rowId][x]).map((x) => `<button class="chip ${x === code ? "on" : ""}" data-act="ctx-swap" data-v="${rowId}|${x}">${x}</button>`).join("");
   const flag = r.flags?.[code];
-  $("#ctx").innerHTML = `<div class="ctx-head"><div><div class="src">${esc(AREAS[r.area])}</div><h2>${esc(r.label)}: ${esc(C[code].name)}</h2></div><button class="chip" data-act="ctx-close" aria-label="Close">✕</button></div>
-    <p class="lede">${esc(r.question || "")}</p>
+  return `<div class="ctx-head" title="Drag to move"><div><div class="src">${esc(AREAS[r.area])}</div><h3>${esc(r.label)}: ${esc(C[code].name)}</h3></div><button class="x" data-act="ctx-close" aria-label="Close">✕</button></div>
+    <div class="ctx-scroll"><p class="q">${esc(r.question || "")}</p>
     <p><span class="lbl">Matrix value</span> ${cell(r.values[code])}${flag ? ` <span class="flag-note">⚑ ${esc(flag)}</span>` : ""}</p>
     <div class="ctx-body">${c.text.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-    ${c.sources.length ? `<h3>Sources</h3><ul class="refs">${c.sources.map(src).join("")}</ul>` : '<p class="src">No source is cited for this entry in the background document.</p>'}
-    <div class="ctx-foot"><span class="lbl">Same criterion in</span> ${others}</div>
-    <p><a href="#/country/${code}/requirements" data-act="ctx-close">Open the ${esc(C[code].name)} profile →</a></p>`;
-  const d = $("#ctx"); if (!d.open) d.showModal();
+    ${c.sources.length ? `<h4>Sources</h4><ul class="refs">${c.sources.map(src).join("")}</ul>` : '<p class="src">No source is cited for this entry in the background document.</p>'}
+    <div class="ctx-foot"><span class="lbl">Other countries</span> ${others}</div>
+    <p class="src"><a href="#/country/${code}/requirements">Open the ${esc(C[code].name)} profile →</a></p></div>`;
+}
+function openCtx(rowId, code) {
+  if (!corpus.context?.[rowId]?.[code]) return;
+  const key = `${rowId}|${code}`, layer = $("#ctxLayer");
+  let w = layer.querySelector(`.ctxwin[data-key="${key}"]`);
+  if (!w) {
+    w = document.createElement("section");
+    w.className = "ctxwin"; w.dataset.key = key; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Background and sources");
+    w.innerHTML = ctxHtml(rowId, code);
+    const n = layer.children.length, off = (ctxN++ % 6) * 28;
+    w.style.left = Math.max(8, window.innerWidth - 400 - 24 - off) + "px";
+    w.style.top = 90 + off + "px";
+    layer.appendChild(w);
+    if (n >= 6) layer.firstElementChild.remove(); // keep at most six open
+  }
+  w.style.zIndex = ++ctxZ;
+}
+function initCtxWindows() {
+  const layer = $("#ctxLayer");
+  layer.addEventListener("pointerdown", (e) => {
+    const w = e.target.closest(".ctxwin"); if (!w) return;
+    w.style.zIndex = ++ctxZ;
+    const head = e.target.closest(".ctx-head"); if (!head || e.target.closest("button")) return;
+    e.preventDefault();
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    head.setPointerCapture(e.pointerId);
+    const move = (m) => {
+      w.style.left = Math.min(Math.max(0, m.clientX - sx), window.innerWidth - 80) + "px";
+      w.style.top = Math.min(Math.max(0, m.clientY - sy), window.innerHeight - 40) + "px";
+    };
+    const up = () => { head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); };
+    head.addEventListener("pointermove", move); head.addEventListener("pointerup", up);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const ws = [...layer.children]; if (!ws.length) return;
+    ws.sort((a, b) => b.style.zIndex - a.style.zIndex)[0].remove(); // Esc closes the front window
+  });
 }
 
 // ---------- render ----------
@@ -479,7 +516,13 @@ document.addEventListener("click", (e) => {
   const v = t.dataset.v, act = t.dataset.act, toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
   if (act === "example") { $("#q").value = t.dataset.q; st.q = t.dataset.q; runSearch(); $("#q").focus(); return; }
   if (act === "ctx") { e.preventDefault(); e.stopPropagation(); const [rid, code] = v.split("|"); openCtx(rid, code); return; }
-  if (act === "ctx-close") { $("#ctx").close(); if (t.tagName !== "A") e.preventDefault(); return; }
+  if (act === "ctx-close") { t.closest(".ctxwin").remove(); return; }
+  if (act === "ctx-swap") { // show another country in the same window
+    const w = t.closest(".ctxwin"), [rid, code] = v.split("|"), key = `${rid}|${code}`;
+    const dup = $("#ctxLayer").querySelector(`.ctxwin[data-key="${key}"]`);
+    if (dup && dup !== w) { dup.style.zIndex = ++ctxZ; return; }
+    w.dataset.key = key; w.innerHTML = ctxHtml(rid, code); return;
+  }
   if (act === "retry-model") { try { sessionStorage.setItem("retryQ", st.q); } catch {} location.reload(); return; }
   if (act === "more") { st.shown += 10; const y = window.scrollY; renderPanel(); window.scrollTo({ top: y }); return; }
   if (act === "clear") { $("#q").value = ""; st.q = ""; st.results = null; renderPanel(); return; }
@@ -503,7 +546,7 @@ document.addEventListener("change", (e) => { if (e.target.dataset.act === "rf-sc
 document.addEventListener("keydown", (e) => { const t = e.target.closest?.('tr[data-act="crit"]'); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
 
 initMapControls();
-$("#ctx").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }); // click outside the box closes it
+initCtxWindows();
 updateStatus(search.state);
 onRoute();
 // after "Retry" reloaded the page: run the visitor's search again
