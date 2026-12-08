@@ -455,7 +455,6 @@ function renderPanel() {
   else if (r.view === "about") h = about();
   else h = home();
   $("#panel").innerHTML = h;
-  const sh = $(".stickyhead thead"); if (sh) sh.closest("table").style.setProperty("--thh", sh.offsetHeight + "px"); // area rows stick below the country row
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === (r.view === "country" ? "home" : r.view)));
   $(".layout").classList.toggle("wide", ["compare", "timeline", "about"].includes(r.view) && !st.q);
   renderTopics();
