@@ -23,6 +23,11 @@ CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-05
 
 
 # Full sentence shown instead of a bare "No." in the document (per criterion)
+# Sources added on request that the background document does not cite: (rowId, country) -> [(cite, ref id)]
+EXTRA_SOURCES = {
+    ("cap_eligibility", "DE"): [("GAP-Direktzahlungen-Verordnung (GAPDZV), 2022", "ref-051")],
+}
+
 NO_TEXT = {
     "national_agri_subsidy": "There is no national-level agricultural subsidy for which APV systems are eligible.",
     "land_loss_infrastructure": "There is no national-level maximum for the amount of land that may be used for APV infrastructure.",
@@ -121,6 +126,7 @@ for row in t.rows:
             if rid not in NO_TEXT: raise SystemExit(f"Add a sentence for {rid} to NO_TEXT")
             out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
             continue
+        srcs += [{"cite": c, "ref": r} for c, r in EXTRA_SOURCES.get((rid, code), [])]
         out[rid][code] = {"text": strip_citations(text), "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

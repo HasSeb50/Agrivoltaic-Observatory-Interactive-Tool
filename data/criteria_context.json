@@ -169,7 +169,12 @@
   },
   "DE": {
    "text": "APV systems are eligible for direct CAP payments.",
-   "sources": []
+   "sources": [
+    {
+     "cite": "GAP-Direktzahlungen-Verordnung (GAPDZV), 2022",
+     "ref": "ref-051"
+    }
+   ]
   },
   "ES": {
    "text": "From 2025, Spanish APV systems are eligible for CAP subsidies, provided the priority of agricultural activity is maintained. Under this regulation, the entire area of the arable-land or permanent-crop parcel is considered eligible for CAP subsidies. Spain has no further national-level agricultural subsidies which may be blocked due to the presence of an APV system.",
