@@ -42,7 +42,7 @@ const valLabel = (v) => (v === "regional" ? "Regionally dependent" : v === "not_
 const cell = (v) => (v === "regional" ? '<span class="badge b-reg">Regionally dependent</span>' : v === "yes" ? '<span class="badge b-yes">Yes</span>' : v === "no" ? '<span class="badge b-no">No</span>' : v === "not_researched" ? '<span class="badge b-grey">Not researched</span>' : `<span class="badge b-cond">${esc(v)}</span>`);
 // A matrix value that opens its background text (criterion x country) when context exists.
 const ctxCell = (r, c) => (corpus.context?.[r.id]?.[c] ? `<button class="cellbtn" data-act="ctx" data-v="${r.id}|${c}" title="Show the background and sources">${cell(r.values[c])}</button>` : cell(r.values[c]));
-const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a rule or target exists, not that it is favourable.</p>';
+const YES_NOTE = '<p class="yesnote">Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>';
 const matrixVal = (rowId, code) => corpus.matrix.find((r) => r.id === rowId)?.values[code];
 const countryName = (c) => (c === "ALL" ? "All countries" : C[c]?.name || c);
 const pctYes = (code) => { const rs = corpus.matrix.filter(isBool); return `${rs.filter((r) => r.values[code] === "yes").length}/${rs.length}`; };
@@ -170,7 +170,7 @@ function home() {
   return `${st.topic ? topicSummary(st.topic) : ""}
   ${st.topic ? "" : `<div class="card">
     <h2>At a glance</h2>
-    <p class="lede">Number of the ${BOOL_N} yes/no matrix criteria answered “Yes” (a rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
+    <p class="lede">Number of the ${BOOL_N} yes/no matrix criteria answered “Yes” (a national-level rule, target or scheme exists), per country. This indicates how much is regulated, not how favourable it is.</p>
     <div class="glance">${CODES.map((c) => `<a class="row" href="#/country/${c}" style="text-decoration:none;color:inherit"><span><strong>${esc(C[c].name)}</strong></span><span class="v badge b-type">${pctYes(c)}</span></a>`).join("")}</div>
   </div>`}`;
 }
@@ -190,7 +190,7 @@ function countryView(code) {
   const tabs = TABS.map(([k, l]) => `<a href="#/country/${code}/${k}" class="${k === tab ? "on" : ""}">${l}</a>`).join("");
   const body = { overview, requirements, timeline, "deep-dive": deepDive, sources }[tab](code);
   return `<div class="card"><div class="country-head"><div><h1>${esc(c.name)}</h1>${c.native !== c.name ? `<small>${esc(c.native)}</small>` : ""}</div>
-    <span class="badge b-type" title="Matrix criteria answered Yes (a rule or target exists)">${pctYes(code)} criteria covered</span></div>
+    <span class="badge b-type" title="Matrix criteria answered Yes (a national-level rule or target exists)">${pctYes(code)} criteria covered</span></div>
     <nav class="tabs" aria-label="Sections">${tabs}</nav>${body}</div>`;
 }
 
@@ -340,7 +340,7 @@ function about() {
   return `<div class="card"><h2>About this observatory</h2>
   <p>This tool turns the findings of a pilot study of agrivoltaic (APV) policy in five EU countries into an interactive reference for developers and investors. All content comes from the study’s final report (ACT project 3.730, December 2026): the comparison matrix, per-country requirement tables, policy timelines, country deep-dives, assessments and references.</p>
   <h3>How to read the matrix</h3>
-  <p>The study divides APV regulation into eight assessment areas: ${Object.values(AREAS).map(esc).join(", ")}. Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a rule or target exists, not that it is favourable.</p>
+  <p>The study divides APV regulation into eight assessment areas: ${Object.values(AREAS).map(esc).join(", ")}. Each area has criteria answered Yes / No (or a short descriptor). A “Yes” means a national-level rule or target exists, not that it is favourable.</p>
   <h3>What “verifiable” means</h3>
   <p>Each requirement is tagged by whether it is <em>quantitatively and unmistakably verifiable</em> (for example “at least 2.10 m above ground”) or qualitative (for example “water availability must be adapted to the crops”). “Conditional” means it becomes verifiable once specifications are provided in the permit application.</p>
   <h3>Rule types</h3>
