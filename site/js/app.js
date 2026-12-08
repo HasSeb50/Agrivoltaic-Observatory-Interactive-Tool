@@ -124,7 +124,7 @@ function renderTopics() {
     const rs = rowsOf(a), on = st.topic === a;
     out.push(`<button class="topic ${on ? "on" : ""}" data-act="topic" data-v="${a}" aria-pressed="${on}">${esc(AREAS[a])}<small>${rs.length ? rs.length + (rs.length === 1 ? " criterion" : " criteria") : "see deep-dive"}</small></button>`);
     if (on && rs.length) {
-      out.push(`<div class="crits"><div class="lbl">Colour map by</div>${rs.length > 1 ? `<button class="crit ${st.metric ? "" : "on"}" data-act="metric" data-v="">Topic coverage</button>` : ""}${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
+      out.push(`<div class="crits"><div class="lbl">${rs.length > 1 ? "Colour map by criterion" : "Colour map by"}</div>${rs.map((r) => `<button class="crit ${st.metric === r.id ? "on" : ""}" data-act="metric" data-v="${r.id}" title="${esc(r.question)}">${esc(r.label)}</button>`).join("")}</div>`);
     }
   }
   $("#topics").innerHTML = out.join("");
@@ -463,7 +463,8 @@ document.addEventListener("click", (e) => {
   if (act === "sf-type") { toggle(st.sf.types, v); runSearch(); return; }
   if (act === "sf-area") { toggle(st.sf.areas, v); runSearch(); return; }
   if (act === "topic") { st.topic = v || null; const one = st.topic ? rowsOf(st.topic) : []; st.metric = one.length === 1 ? one[0].id : ""; syncHash(); renderMap(); renderTopics(); renderPanel(); return; }
-  if (act === "metric") { st.metric = v; syncHash(); renderMap(); renderTopics(); return; }
+  if (act === "metric") { st.metric = st.metric === v && rowsOf(st.topic).length > 1 ? "" : v; // clicking the active criterion again returns to topic coverage
+    syncHash(); renderMap(); renderTopics(); return; }
   if (act === "goto") { go(`#/country/${v}`); return; }
   if (act === "rf-ver") st.rf.ver = v;
   else if (act === "rf-view") st.rf.view = v;
