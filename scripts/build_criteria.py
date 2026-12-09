@@ -24,6 +24,11 @@ CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-05
 
 # Full sentence shown instead of a bare "No." in the document (per criterion)
 # Sources added on request that the background document does not cite: (rowId, country) -> [(cite, ref id)]
+# Text replaced on request (rowId, country) -> new text; sources are still taken from the document.
+TEXT_OVERRIDE = {
+    ("module_height", "ES"): "For RENOINN grants, Orden TED/765/2024 defines three subprograms by structure height. These are: interspersed with the crop, raised 2–4m over the crop, and raised more than 4m above the crop.\n\nThese heights are measured from the base of the agricultural surface to the lower panel edge, or to the rotation axis for trackers.",
+}
+
 EXTRA_SOURCES = {
     ("cap_eligibility", "DE"): [("GAP-Direktzahlungen-Verordnung (GAPDZV), 2022", "ref-051")],
 }
@@ -127,7 +132,7 @@ for row in t.rows:
             out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
             continue
         srcs += [{"cite": c, "ref": r} for c, r in EXTRA_SOURCES.get((rid, code), [])]
-        out[rid][code] = {"text": strip_citations(text), "sources": srcs}
+        out[rid][code] = {"text": TEXT_OVERRIDE.get((rid, code)) or strip_citations(text), "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("criteria:", len(out), "skipped (not in matrix):", skipped)
