@@ -511,7 +511,10 @@ async function runSearch() {
 
 // ---------- events ----------
 function onRoute() {
+  const prev = st.route?.view;
   st.route = parseHash();
+  const page = (v) => (v === "country" ? "home" : v); // the map and country profiles share one page
+  if (prev && page(prev) !== page(st.route.view)) $("#ctxLayer").replaceChildren(); // a new page closes all background windows
   if (st.route.topic) { st.topic = st.route.topic; st.metric = st.route.metric; }
   syncHash(); setTitle();
   st.scopeAll = st.route.view !== "country"; // inside a country, search that country by default
