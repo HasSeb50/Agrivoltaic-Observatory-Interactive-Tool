@@ -143,14 +143,19 @@ function initMapControls() {
     if (!t) { tip.hidden = true; return; }
     const code = t.dataset.code, r = st.metric && corpus.matrix.find((x) => x.id === st.metric);
     let extra = "";
-    if (r) extra = `: ${valLabel(r.values[code])}`;
+    if (r) extra = `: ${valLabel(r.values[code])}${corpus.context?.[r.id]?.[code] ? " (click for background)" : ""}`;
     else if (st.topic && rowsOf(st.topic).some(isBool)) { const { y, n } = topicStat(st.topic, code); extra = `: ${y}/${n} criteria`; }
     tip.textContent = C[code].name + extra;
     const b = map.parentElement.getBoundingClientRect();
     tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.hidden = false;
   });
   map.addEventListener("mouseleave", () => (tip.hidden = true));
-  const open = (e) => { const t = e.target.closest("[data-code]"); if (t) toggleCountry(t.dataset.code); };
+  // With a criterion selected, a click opens that criterion's background window (same as a matrix value); otherwise it opens the country.
+  const open = (e) => {
+    const t = e.target.closest("[data-code]"); if (!t) return;
+    const code = t.dataset.code;
+    if (st.metric && corpus.context?.[st.metric]?.[code]) openCtx(st.metric, code); else toggleCountry(code);
+  };
   map.addEventListener("click", open);
   map.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
 }
