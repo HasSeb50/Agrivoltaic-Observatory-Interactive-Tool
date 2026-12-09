@@ -202,9 +202,13 @@
    "sources": []
   },
   "DE": {
-   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
-   "sources": [],
-   "none": true
+   "text": "National agricultural financial support is paid for the first 20 years after an APV system is commissioned.\n\nThe report does not name the law that provides this support; this entry rests on the Fraunhofer ISE agrivoltaics guide.",
+   "sources": [
+    {
+     "cite": "Fraunhofer Institute for Solar Energy Systems ISE, et al., 2024",
+     "ref": "ref-024"
+    }
+   ]
   },
   "ES": {
    "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
@@ -416,8 +420,12 @@
    ]
   },
   "DE": {
-   "text": "The land that can be covered with PV systems must not exceed 25.000 square meters.",
+   "text": "An APV installation of up to 25,000 m² (2.5 ha) that is functionally and spatially connected to a farm only needs a building permit.\n\nFor installations larger than 2.5 ha, the municipality must first amend the development plan (Bebauungsplan) before the installation can be permitted.",
    "sources": [
+    {
+     "cite": "Baugesetzbuch [BauGB], 2023, §35",
+     "ref": "ref-004"
+    },
     {
      "cite": "Fraunhofer Institute for Solar Energy Systems ISE, et al., 2024",
      "ref": "ref-024"
@@ -463,8 +471,12 @@
    ]
   },
   "DE": {
-   "text": "15% of the agricultural use of the land is allowed to be lost.\n\nThe remaining 85% of the area is eligible for CAP direct payments.",
+   "text": "For category I systems (elevated, with farming under the panels), at most 10% of the land may be lost to agricultural use. For category II systems (ground-level, with farming between the rows), the limit is 15%.\n\nThe GAPDZV applies the 15% limit for CAP purposes: the remaining 85% of the area is eligible for CAP direct payments.",
    "sources": [
+    {
+     "cite": "DIN Media Standards Solutions, n.d.",
+     "ref": "ref-018"
+    },
     {
      "cite": "GAP-Direktzahlungen-Verordnung [GAPDZV], 2022, §12",
      "ref": "ref-051"

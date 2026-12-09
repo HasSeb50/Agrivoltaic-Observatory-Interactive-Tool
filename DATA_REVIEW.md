@@ -29,7 +29,7 @@ each needs a decision from the research team.
 15. The report's colophon states all rights reserved by the authors ("No part … may be reproduced or distributed … without prior consent"). Obtain the authors' / commissioners' consent before publishing the converted content publicly. `scripts/report.gfm.md` is a full text copy of the report; exclude it from a public repository.
 
 ## Criteria background document (added 2026-12-08)
-- **DE, National agricultural subsidy eligibility:** matrix says **Yes**, the criteria document says **No.** One of them needs correcting.
+- **DE, National agricultural subsidy eligibility:** resolved as **Yes**, based on the report's statement (Fraunhofer ISE, 2024) that national agricultural support is paid for the first 20 years. Still open: the report names no law for this support; the background window says so.
 - DE renewable energy share (now Yes) and DE energy output (now No) are resolved.
 - **General PV subsidies:** in the criteria document but not a row in the comparison matrix, so it is not shown.
 - **ES, Responsible entity:** the citation "art. 53 of Law 24/2013" has no entry in the reference list.

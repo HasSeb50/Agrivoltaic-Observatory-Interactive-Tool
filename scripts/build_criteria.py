@@ -30,6 +30,13 @@ TEXT_OVERRIDE = {
     ("module_height", "ES"): "For RENOINN grants, Orden TED/765/2024 defines three subprograms by structure height. These are: interspersed with the crop, raised 2–4m over the crop, and raised more than 4m above the crop.\n\nThese heights are measured from the base of the agricultural surface to the lower panel edge, or to the rotation axis for trackers.",
 }
 
+# Cells rewritten on request, with in-text citations: replaces the document's cell before sources are extracted.
+REWRITE = {
+    ("national_agri_subsidy", "DE"): "National agricultural financial support is paid for the first 20 years after an APV system is commissioned (Fraunhofer Institute for Solar Energy Systems ISE, et al., 2024).\n\nThe report does not name the law that provides this support; this entry rests on the Fraunhofer ISE agrivoltaics guide.",
+    ("panel_coverage", "DE"): "An APV installation of up to 25,000 m² (2.5 ha) that is functionally and spatially connected to a farm only needs a building permit (Baugesetzbuch [BauGB], 2023, §35; Fraunhofer Institute for Solar Energy Systems ISE, et al., 2024).\n\nFor installations larger than 2.5 ha, the municipality must first amend the development plan (Bebauungsplan) before the installation can be permitted.",
+    ("agro_land_area", "DE"): "For category I systems (elevated, with farming under the panels), at most 10% of the land may be lost to agricultural use. For category II systems (ground-level, with farming between the rows), the limit is 15% (DIN Media Standards Solutions, n.d.).\n\nThe GAPDZV applies the 15% limit for CAP purposes: the remaining 85% of the area is eligible for CAP direct payments (GAP-Direktzahlungen-Verordnung [GAPDZV], 2022, §12).",
+}
+
 EXTRA_SOURCES = {
     ("cap_eligibility", "DE"): [("GAP-Direktzahlungen-Verordnung (GAPDZV), 2022", "ref-051")],
 }
@@ -122,6 +129,7 @@ for row in t.rows:
     out[rid] = {}
     for code, text in zip(CODES, row[1:]):
         text = text.replace("((", "(")  # typo in the background document
+        text = REWRITE.get((rid, code), text)
         srcs, seen = [], set()
         for g in citations(text):
             for part in re.split(r";\s*", g):
