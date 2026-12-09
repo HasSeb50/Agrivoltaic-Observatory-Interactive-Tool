@@ -199,3 +199,9 @@ table.matrix.reportt{min-width:0;font-size:13px}.reportt th,.reportt td{padding:
 @media (min-width:900px){.tablewrap.stickyhead table.matrix{border-collapse:separate;border-spacing:0}}
 .info{display:inline-block;font-size:14px;font-weight:400;color:var(--muted);cursor:help;vertical-align:2px;margin-left:2px}.info:hover,.info:focus{color:var(--teal-d)}
 .searchmeta:not(:has(> span:not(:empty))){display:none}
+
+.req .reqtitle{margin:0 0 4px;font-size:15px}
+.reqfacts{margin:10px 0 0;padding:8px 10px;background:#f6f9fa;border-radius:8px;display:grid;gap:4px;font-size:12.5px}
+.reqfacts>div{display:grid;grid-template-columns:170px 1fr;gap:8px;align-items:baseline}
+.reqfacts dt{color:var(--muted)}.reqfacts dd{margin:0}.reqfacts a{color:inherit;text-decoration:underline}
+.reqfacts .vnote{color:var(--muted);font-style:italic}

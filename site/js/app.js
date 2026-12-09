@@ -211,11 +211,11 @@ function requirements(code) {
   const rt = (corpus.tables || []).find((t) => t.country === code && t.kind === "requirements");
   const viewSwitch = rt ? `<div class="filters"><div class="grp"><span class="lbl">View</span><span class="seg"><button class="${f.view === "cards" ? "on" : ""}" data-act="rf-view" data-v="cards">Cards</button><button class="${f.view === "table" ? "on" : ""}" data-act="rf-view" data-v="table">Report table</button></span></div></div>` : "";
   if (rt && f.view === "table") return viewSwitch + reportTable(rt, true);
-  let h = viewSwitch + `<p class="lede">${all.length} requirements listed in the report for this country. “Verifiable” means the rule is quantitative and can be checked unambiguously (e.g. a height or percentage), as opposed to a qualitative obligation.</p>
+  let h = viewSwitch + `<p class="lede">${all.length} requirements listed in the report for this country. Each card gives the rule, its type (binding law, technical standard or subsidy condition) and whether it is <em>quantitatively verifiable</em>: measurable and checkable without interpretation, such as a height or a percentage.</p>
   ${topicBanner()}
   <div class="filters">
-    <div class="grp"><span class="lbl">Verifiable</span><span class="seg">${[["all", "All"], ["yes", "Yes"], ["no", "No"], ["conditional", "Conditional"]].map(([k, l]) => `<button class="${f.ver === k ? "on" : ""}" data-act="rf-ver" data-v="${k}">${l}</button>`).join("")}</span></div>
-    ${scopes.length > 1 ? `<div class="grp"><span class="lbl">Type</span><select data-act="rf-scope" aria-label="Rule type"><option value="all">All</option>${scopes.map((s) => `<option value="${s}" ${f.scope === s ? "selected" : ""}>${SCOPE[s][0]}</option>`).join("")}</select></div>` : ""}
+    <div class="grp"><span class="lbl">Quantitatively verifiable</span><span class="seg">${[["all", "All"], ["yes", "Yes"], ["no", "No"], ["conditional", "Conditional"]].map(([k, l]) => `<button class="${f.ver === k ? "on" : ""}" data-act="rf-ver" data-v="${k}">${l}</button>`).join("")}</span></div>
+    ${scopes.length > 1 ? `<div class="grp"><span class="lbl">Rule type</span><select data-act="rf-scope" aria-label="Rule type"><option value="all">All</option>${scopes.map((s) => `<option value="${s}" ${f.scope === s ? "selected" : ""}>${SCOPE[s][0]}</option>`).join("")}</select></div>` : ""}
   </div>`;
   if (!list.length) return h + (st.topic && !all.some((r) => r.area === st.topic) ? `<div class="empty">The report lists no requirement entries for ${esc(AREAS[st.topic].toLowerCase())} in ${esc(C[code].name)}. <a href="#/country/${code}/deep-dive">Read the deep-dive text →</a></div>` : '<div class="empty">No requirements match these filters.</div>');
   for (const a of AREA_KEYS) {
@@ -240,8 +240,13 @@ function reportTable(t, withCaption) {
   ${t.notes.map((n) => `<p class="src">${esc(n)}</p>`).join("")}<p class="src">Reproduced from the report.${withCaption ? " Switch to “Cards” for filters, source links and the rule type." : ""}</p></figure>`;
 }
 const verCell = (v) => { const k = v.replace(/\*+$/, "").toLowerCase(), star = v.slice(k.length); return VER[k] ? `<span class="badge ${VER[k][1]}">${VER[k][0]}</span>${esc(star)}` : esc(v); };
-const reqCard = (r) => `<article class="req" data-id="${r.id}"><div class="meta"><strong>${esc(corpus.criteria[r.criterion] || "Requirement")}</strong>${verBadge(r.verifiable)}<span class="badge ${SCOPE[r.scope][1]}">${SCOPE[r.scope][0]}</span></div>
-  <p>${esc(r.text)}</p>${r.verifiable_note ? `<p class="src">* ${esc(r.verifiable_note)}</p>` : ""}${r.instrument ? `<p class="src">Source: ${instrument(r.instrument)}</p>` : ""}</article>`;
+const reqCard = (r) => `<article class="req" data-id="${r.id}"><h4 class="reqtitle">${esc(corpus.criteria[r.criterion] || "Requirement")}</h4>
+  <p>${esc(r.text)}</p>
+  <dl class="reqfacts">
+    <div><dt>Rule type</dt><dd>${esc(SCOPE[r.scope][0])}</dd></div>
+    <div><dt>Quantitatively verifiable</dt><dd>${verBadge(r.verifiable)}${r.verifiable_note ? ` <span class="vnote">${esc(r.verifiable_note)}</span>` : ""}</dd></div>
+    ${r.instrument ? `<div><dt>Source</dt><dd>${instrument(r.instrument)}</dd></div>` : ""}
+  </dl></article>`;
 
 function tlCard(t, showCountry) {
   const [sl, sc] = STATUS[t.status];
@@ -372,7 +377,7 @@ function searchView() {
   const shown = R ? R.results.slice(0, st.shown) : [];
   let h = `<div class="card"><div class="country-head"><h2>Results for “${esc(q)}”</h2><button class="chip" data-act="clear">✕ Clear search</button></div>
   <p class="lede">${R ? `${R.results.length > st.shown ? `Showing ${st.shown} of ${R.results.length} results` : `${R.results.length} result${R.results.length === 1 ? "" : "s"}`} in ${esc(scopeLabel)} · ${R.mode === "hybrid" ? "semantic + keyword" : "keyword"} ranking` : "Searching…"}</p>
-  <div class="filters"><div class="grp"><span class="lbl">Type</span>${typeChips}</div><div class="grp"><span class="lbl">Area</span>${areaChips}</div></div>`;
+  <div class="filters"><div class="grp"><span class="lbl">Rule type</span>${typeChips}</div><div class="grp"><span class="lbl">Area</span>${areaChips}</div></div>`;
   if (R?.suggestion && R.suggestion !== norm(q)) h += `<div class="note">Did you mean <button class="chip" data-act="example" data-q="${esc(R.suggestion)}">${esc(R.suggestion)}</button>?</div>`;
   if (R && search.state !== "ready" && search.state !== "unavailable" && search.state !== "error") h += '<div class="note">Semantic search is still loading; showing keyword results for now. They will refresh automatically.</div>';
   if (R && search.state === "unavailable") h += '<div class="note">Keyword search only: the semantic model is not included in this build.</div>';
