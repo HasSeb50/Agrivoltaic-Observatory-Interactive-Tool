@@ -26,6 +26,7 @@ CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-05
 # Sources added on request that the background document does not cite: (rowId, country) -> [(cite, ref id)]
 # Text replaced on request (rowId, country) -> new text; sources are still taken from the document.
 TEXT_OVERRIDE = {
+    ("responsible_entity", "FR"): "France has a permitting framework for APV which has been introduced by the law on accelerating renewable energy production (Loi n° 2023-175, 2023, art. 54) and detailed in a decree and an implementing order (Arrêté du 5 juillet 2024, 2024; Décret n° 2024-318, 2024).\n\nThe departmental commission for the preservation of natural, agricultural and forest areas (CDPENAF) must first give a binding opinion, and if they reject it, the prefect also has to refuse the project. Afterwards, APV installations are authorised by the prefect (the national government's representative in the department). Finally, a building permit must be applied for from the local municipality.",
     ("module_height", "ES"): "For RENOINN grants, Orden TED/765/2024 defines three subprograms by structure height. These are: interspersed with the crop, raised 2–4m over the crop, and raised more than 4m above the crop.\n\nThese heights are measured from the base of the agricultural surface to the lower panel edge, or to the rotation axis for trackers.",
 }
 
@@ -132,7 +133,7 @@ for row in t.rows:
             out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
             continue
         srcs += [{"cite": c, "ref": r} for c, r in EXTRA_SOURCES.get((rid, code), [])]
-        out[rid][code] = {"text": TEXT_OVERRIDE.get((rid, code)) or strip_citations(text), "sources": srcs}
+        out[rid][code] = {"text": strip_citations(TEXT_OVERRIDE.get((rid, code)) or text), "sources": srcs}
 
 (ROOT / "data" / "criteria_context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("criteria:", len(out), "skipped (not in matrix):", skipped)

@@ -571,7 +571,7 @@
    ]
   },
   "FR": {
-   "text": "France has a permitting framework for APV which has been introduced by the law on accelerating renewable energy production and detailed in a decree and an implementing order.\n\nThe departmental commission for the preservation of natural, agricultural and forest areas (CDPENAF) must then give a binding opinion, and if they reject it, the prefect also has to refuse the project.\n\nFinally, APV installations are authorised by the prefect (the national government's representative in the department) rather than by the mayor.",
+   "text": "France has a permitting framework for APV which has been introduced by the law on accelerating renewable energy production and detailed in a decree and an implementing order.\n\nThe departmental commission for the preservation of natural, agricultural and forest areas (CDPENAF) must first give a binding opinion, and if they reject it, the prefect also has to refuse the project. Afterwards, APV installations are authorised by the prefect (the national government's representative in the department). Finally, a building permit must be applied for from the local municipality.",
    "sources": [
     {
      "cite": "Loi n° 2023-175, 2023, art. 54",
