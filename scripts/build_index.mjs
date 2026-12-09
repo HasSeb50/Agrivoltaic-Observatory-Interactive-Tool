@@ -71,7 +71,8 @@ for (const [code, paras] of Object.entries(discussion.countries)) {
       title: "Assessment", text: c, index: `${CN[code]}. Assessment. ${c}`,
     })));
 }
-for (const sec of discussion.cross) {
+// Cross-country discussion is not shown on the site (only Limitations, on About), so it is not indexed for search.
+for (const sec of []) {
   sec.paragraphs.forEach((p, i) =>
     chunk(p).forEach((c, j) => docs.push({
       id: `cross-${sec.heading.toLowerCase().replace(/\W+/g, "-")}-${i}${j ? "-" + j : ""}`, type: "assessment", country: "ALL", area: null,

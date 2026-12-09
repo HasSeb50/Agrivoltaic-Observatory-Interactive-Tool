@@ -62,12 +62,124 @@
    "paragraphs": [
     "The agrivoltaic sector in Europe is marked by a rapidly changing policy and regulatory environment. Many of the countries studied in this report had little to no policy just a few years ago and have since developed increasingly complex regulatory systems in the meantime. Since this process will likely continue, it will be critical to keep track of these changing policies as they happen, and to keep the observatory updated.",
     "Monitoring official government publications directly is inefficient as a discovery method for regulatory changes as national journals publish high volumes of articles, most of which have no relation to agrivoltaics. Newly published documents relevant to agrivoltaics may also address them indirectly or have information buried deep within the document. Separating signal detection from legal verification resolves both challenges. We therefore recommend the first step of signal detection to go through publicly available search engines using pre-made search strings which can be searched at a high frequency, perhaps once a week. To verify the information that is in there, we give a recommendation to verify the legality of the findings.",
-    "<table> <colgroup> <col style=\"width: 24%\" /> <col style=\"width: 24%\" /> <col style=\"width: 24%\" /> <col style=\"width: 26%\" /> </colgroup> <thead> <tr class=\"header\"> <th>Country</th> <th>Search string</th> <th>Items covered</th> <th>Legal verification</th> </tr> </thead> <tbody> <tr class=\"odd\"> <td>Austria</td> <td>(\"Agri-PV\" OR \"Agri-Photovoltaik\") AND (EAG OR ÖMAG OR OeMAG OR GAP OR Fördercall OR Raumordnung)</td> <td><p>- Renewable Energy Expansion Act</p> <p>- Obwicklungsstelle für Ökostrom AG</p> <p>- CAP and national subsidies</p> <p>- Spatial planning</p></td> <td><p>- Bundesgesetzblatt</p> <p>- Verordnungsblätter</p> <p>- Verlautbarungs- und Informationsplattform des Bundes</p> <p>-Rechtsinformationssystem des Bundes</p></td> </tr> <tr class=\"even\"> <td>Czechia</td> <td>(agrovoltaika OR agrovoltaická OR agrovoltaické) AND (vyhláška OR zákon OR SZIF OR MŽP OR MZe OR dotace)</td> <td><p>- Executive orders and statutes</p> <p>- State Agricultural Intervention Fund</p> <p>- Ministry of the Environment</p> <p>- Ministry of Agriculture - EU funds</p></td> <td><p>- Sbírka zákonů</p> <p>č. 458/2000 Sb., energetický</p> <p>- Věstník vlády</p> <p>o agrovoltaické výrobně elektřiny</p></td> </tr> <tr class=\"odd\"> <td>France</td> <td>(\"agrivoltaïque\" OR \"agrivoltaïsme\") AND (décret OR arrêté OR CRE OR CDPENAF OR \"appel d'offres\" OR PPE)</td> <td><p>- Decrees and administrative orders</p> <p>- Energy Regulatory Commission</p> <p>- Urban planning and land use body</p> <p>- Tenders</p> <p>- Multi-Year Energy Programme</p></td> <td><p>-Journal officiel de la République française (Jorf)</p> <p>-Légifrance</p> <p>- Code de l'énergie 314-36 et seq. and R. 314-108 to R. 314-121</p> <p>-Code de l'urbanisme</p> <p>- Bulletin officiel</p></td> </tr> <tr class=\"even\"> <td>Germany</td> <td>(\"Agri-PV\" OR \"Agri-Photovoltaik\") AND (EEG OR BNetzA OR \"DIN SPEC 91434\" OR GAP OR Ausschreibung OR Gesetzentwurf)</td> <td><p>- Renewable Energy Sources Act</p> <p>- Federal Network Agency</p> <p>- Technical requirements</p> <p>- CAP subsidies</p> <p>- Tenders</p> <p>- Draft bills</p></td> <td><p>Bundesgesetzblatt</p> <p>-Erneuerbare-Energien-Gesetz – EEG<br /> 37, 37d, 38a/38b, and 48<br /> -BauGB<br /> 35</p></td> </tr> <tr class=\"odd\"> <td>Spain</td> <td>(\"agrovoltaica\" OR \"agrivoltaica\") AND (\"Real Decreto\" OR ORDEN OR PAC OR IDAE OR MITECO OR MAPA OR convocatoria)</td> <td><p>- Royal decrees and orders</p> <p>- CAP subsidies</p> <p>- Institute for the Diversification and Saving of Energy</p> <p>- Ministry for Ecological Transition and the Demographic Challenge</p> <p>- Ministry of Agriculture, Fisheries and Food, national grants</p></td> <td><p>- Boletín Nacional del Estado</p> <p>- Referencia del Consejo de Ministros</p> <p>- Portal de Transparencia</p></td> </tr> </tbody> </table>",
     "The right ambitions on sustainable energy production make space for increased attention to Agri-PV as a useful tool that needs to be given its place.",
     "Slovenia, Portugal and the Netherlands are countries worth adding in the future based on interviews. Spain and Portugal may be very relevant due to their climate beneficial for APV, whereas the Netherlands may be relevant due to incentives based on the multi-use purpose of land with APV. Slower APV-developing countries can be waiting to learn from others and might be concerned about the trade-off between food and energy. Having other countries with experience on Agri-PV makes a sudden increase in Agri-PV policy inclusions across Europe more likely. (Interview 2, November 27, 2026; see Appendix A.2). Based on policy changes that are currently in progress, Denmark could be added as a possible future research topic. Regulatory changes are being put in place to keep the land still eligible for CAP-subsidies after placing Agri-PV systems on it (SolarPower Europe, 2025).",
-    "Agrivoltaics in Europe suffers from a lack of consistency in the amount of policy between countries. Some countries like France have robust regulations which, while strict, still facilitate the development of APV projects better than an absence of regulation. Other countries, like Spain, are steadily developing their policy environment, but the potential for change makes investors wary. Finally, countries like the Netherlands lack any meaningful policies, making investment rare and risky. This discrepancy has a number of causes, one of which is simply a lack of information and interest from national governments in the APV sector. We therefore recommend that the European Union sets baseline definitions and regulations applicable in all European countries to provide some basis for APV development.",
     "We further recommend that future regulations should learn from the shortcomings of APV regulations in existing legal frameworks. Early frameworks were often developed before sufficient practical experience was developed, and the issues that followed, whether in enforceability or alignment with on-farm practice, have only become visible as a result of implementation. This provides lessons that other governments can use to avoid repeating the same mistakes. This is particularly important for countries without established APV frameworks, since these are effectively starting from a blank slate and can build new regulations based on lessons learned elsewhere. Such countries have the advantage of designing policy with the benefit of hindsight, rather than having to fix it after problems have already emerged.",
     "Future studies on APV policy should therefore focus on the practicality and real-world implementation of existing regulations, examining not only what rules are there, but also how they function in practice. Comparative analysis of this practicality across different countries would further help identify which approaches can be applied in different contexts, and which depend on conditions specific to the country in which they were developed. This would allow policymakers to make better-informed decisions on how new policy should be designed and would reduce the risk of adopting regulations that seem to work on paper but prove impractical when applied."
+   ],
+   "tables": [
+    {
+     "at": 2,
+     "header": [
+      "Country",
+      "Search string",
+      "Items covered",
+      "Legal verification"
+     ],
+     "rows": [
+      [
+       [
+        "Austria"
+       ],
+       [
+        "(\"Agri-PV\" OR \"Agri-Photovoltaik\") AND (EAG OR ÖMAG OR OeMAG OR GAP OR Fördercall OR Raumordnung)"
+       ],
+       [
+        "Renewable Energy Expansion Act",
+        "Obwicklungsstelle für Ökostrom AG",
+        "CAP and national subsidies",
+        "Spatial planning"
+       ],
+       [
+        "Bundesgesetzblatt",
+        "Verordnungsblätter",
+        "Verlautbarungs- und Informationsplattform des Bundes",
+        "Rechtsinformationssystem des Bundes"
+       ]
+      ],
+      [
+       [
+        "Czechia"
+       ],
+       [
+        "(agrovoltaika OR agrovoltaická OR agrovoltaické) AND (vyhláška OR zákon OR SZIF OR MŽP OR MZe OR dotace)"
+       ],
+       [
+        "Executive orders and statutes",
+        "State Agricultural Intervention Fund",
+        "Ministry of the Environment",
+        "Ministry of Agriculture - EU funds"
+       ],
+       [
+        "Sbírka zákonů: č. 458/2000 Sb., energetický",
+        "Věstník vlády: o agrovoltaické výrobně elektřiny"
+       ]
+      ],
+      [
+       [
+        "France"
+       ],
+       [
+        "(\"agrivoltaïque\" OR \"agrivoltaïsme\") AND (décret OR arrêté OR CRE OR CDPENAF OR \"appel d'offres\" OR PPE)"
+       ],
+       [
+        "Decrees and administrative orders",
+        "Energy Regulatory Commission",
+        "Urban planning and land use body",
+        "Tenders",
+        "Multi-Year Energy Programme"
+       ],
+       [
+        "Journal officiel de la République française (Jorf)",
+        "Légifrance",
+        "Code de l'énergie 314-36 et seq. and R. 314-108 to R. 314-121",
+        "Code de l'urbanisme",
+        "Bulletin officiel"
+       ]
+      ],
+      [
+       [
+        "Germany"
+       ],
+       [
+        "(\"Agri-PV\" OR \"Agri-Photovoltaik\") AND (EEG OR BNetzA OR \"DIN SPEC 91434\" OR GAP OR Ausschreibung OR Gesetzentwurf)"
+       ],
+       [
+        "Renewable Energy Sources Act",
+        "Federal Network Agency",
+        "Technical requirements",
+        "CAP subsidies",
+        "Tenders",
+        "Draft bills"
+       ],
+       [
+        "Bundesgesetzblatt",
+        "Erneuerbare-Energien-Gesetz – EEG § 37, 37d, 38a/38b, and 48",
+        "BauGB § 35"
+       ]
+      ],
+      [
+       [
+        "Spain"
+       ],
+       [
+        "(\"agrovoltaica\" OR \"agrivoltaica\") AND (\"Real Decreto\" OR ORDEN OR PAC OR IDAE OR MITECO OR MAPA OR convocatoria)"
+       ],
+       [
+        "Royal decrees and orders",
+        "CAP subsidies",
+        "Institute for the Diversification and Saving of Energy",
+        "Ministry for Ecological Transition and the Demographic Challenge",
+        "Ministry of Agriculture, Fisheries and Food, national grants"
+       ],
+       [
+        "Boletín Nacional del Estado",
+        "Referencia del Consejo de Ministros",
+        "Portal de Transparencia"
+       ]
+      ]
+     ]
+    }
    ]
   }
  ]

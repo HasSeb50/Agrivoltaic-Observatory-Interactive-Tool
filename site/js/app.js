@@ -319,10 +319,8 @@ function compare() {
       }).join("")}</div></td></tr>`;
     }
   }
-  const cross = corpus.discussion.cross.filter((s) => !/limitations/i.test(s.heading));
   return `<div class="card"><h2>Compare countries</h2><p class="lede">Click a value for its background and sources, or a criterion name to read the underlying rules side by side.</p>${YES_NOTE}${sel}
-    <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>
-    <div class="card"><h2>Cross-country findings</h2>${cross.map((s, si) => `<details class="dd" ${st.route.focus?.startsWith("cross-") && st.route.focus.includes(s.heading.toLowerCase().replace(/\W+/g, "-")) ? "open" : ""}><summary>${esc(s.heading)}</summary><div class="body">${s.paragraphs.map((p, i) => `<p data-cross="${esc(s.heading.toLowerCase().replace(/\W+/g, "-"))}-${i}">${esc(p)}</p>`).join("")}</div></details>`).join("")}</div>`;
+    <div class="tablewrap stickyhead"><table class="matrix"><thead><tr><th>Criterion</th>${cols.map((c) => `<th class="c"><a href="#/country/${c}">${esc(C[c].name)}</a></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 function timelineAll() {

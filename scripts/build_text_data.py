@@ -140,6 +140,7 @@ for lvl, head, body in blocks:
     else:
         disc["cross"].append({"heading": re.sub(r"^\d+(\.\d+)*\s*", "", head), "paragraphs": paras})
 # Recommendation section contains a large table: paragraphs() already drops table rows.
+sys.path.insert(0, str(ROOT / "scripts")); from fix_discussion import fix; fix(disc)  # tables + removed paragraphs
 (OUT / "discussion.json").write_text(json.dumps(disc, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # ---------- references ----------
