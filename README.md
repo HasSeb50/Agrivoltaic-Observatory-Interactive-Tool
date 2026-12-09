@@ -3,6 +3,11 @@
 A static website (no server): a clickable map of five countries, per-country profiles, a comparison matrix,
 a policy timeline, and natural-language search that runs entirely in the visitor's browser.
 
+> **AI disclosure:** this tool was created using Claude AI (Anthropic). The code, data processing and
+> site text were produced with Claude, based on a student report from Wageningen University & Research
+> (ACT 3.730, 2026). Content was reviewed by the project team, but may contain errors; check the cited
+> sources before relying on any entry.
+
 ## Folder guide
 | Path | What it is |
 |---|---|
