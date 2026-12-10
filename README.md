@@ -1,107 +1,85 @@
 # European Agrivoltaics Policy & Regulatory Observatory
 
-This is a static website (it needs no server) that presents agrivoltaic policy in Austria, Czechia,
-France, Germany and Spain. It has a clickable map, a profile for each country, a comparison matrix,
-a policy timeline and a search function that runs in the visitor's browser.
+A static website (no server): a clickable map of five countries, per-country profiles, a comparison matrix,
+a policy timeline, and natural-language search that runs entirely in the visitor's browser.
 
-The tool was created using Claude AI (Anthropic). The code, data processing and site text were
-produced with Claude, based on a student report from Wageningen University & Research
-(ACT 3.730, 2026). The project team reviewed the content, but errors are possible, so check the
-cited sources before relying on any entry.
+> **AI disclosure:** this tool was created using Claude AI (Anthropic). The code, data processing and
+> site text were produced with Claude, based on a student report from Wageningen University & Research
+> (ACT 3.730, 2026). Content was reviewed by the project team, but may contain errors; check the cited
+> sources before relying on any entry.
 
-## What is in this repository
-
-| Folder or file | Contents |
+## Folder guide
+| Path | What it is |
 |---|---|
-| `data/` | All the site's content. This is where changes are made. |
-| `site/` | The website itself, which is what gets published. |
-| `site/data/corpus.json`, `embeddings.bin` | The search index. It is rebuilt automatically, so leave these files alone. |
-| `site/vendor/` | The search model, served from the site itself. |
-| `scripts/` | The scripts that originally built the data from the report. |
+| `site/` | The website. This is what gets published. |
+| `site/data/corpus.json` | All content the site shows, plus the search index (generated). |
+| `site/data/embeddings.bin` | Pre-computed "meaning fingerprints" for semantic search (generated). |
+| `site/vendor/` | The search model runtime and model files (served from the site itself). |
+| `data/` | **Source of truth.** Edit these files to update content. |
+| `scripts/` | Build scripts that turn `data/` into `site/data/`. |
 
-## Updating the content
+## Updating and maintaining the tool
+No software is needed: every content change can be made in the browser on github.com.
 
-You don't need to install anything: all changes can be made on github.com.
+### Making a change
+1. Open the file in `data/` (see the table below) and click the **pencil icon** (Edit this file).
+2. Use Ctrl+F to find the entry. Change only the text between the quotation marks.
+3. Click **Commit changes** and write a short description, e.g. "DE: energy output changed to No".
+4. Open the **Actions** tab. A green tick (after about 2–3 minutes) means the change is live;
+   reload the site with Ctrl+F5. A red cross means the file has an error: the live site keeps the
+   previous version until it is fixed.
+5. Add a line at the top of `site/data/changelog.json` (date and one sentence). This updates the
+   "Updated" date in the footer and keeps a record of what changed.
 
-Open the file you want to change in the `data/` folder and click the pencil icon ("Edit this file").
-Ctrl+F helps to find the right entry. Change only the text between the quotation marks, then click
-"Commit changes" and add a short note on what you changed, for example "DE: energy output changed
-to No".
-
-GitHub then rebuilds and republishes the site, which takes two to three minutes. You can follow
-this in the Actions tab. A green tick means the change is live (reload the site with Ctrl+F5 if you
-still see the old version). A red cross usually means a typing error in the file. In that case
-the site keeps showing the previous version until the error is fixed.
-
-Finally, add a line at the top of `site/data/changelog.json` with the date and a sentence on what
-changed. This updates the date in the site's footer and keeps a record of changes.
-
-### Where to find things
-
-| What you want to change | File | Good to know |
+### Which file holds what
+| To change | File | Notes |
 |---|---|---|
-| Yes/No values in the matrix and on the map | `data/matrix.json` | Use `"yes"`, `"no"`, `"regional"`, `"not_researched"` or a short description. |
-| Text and sources in the Yes/No pop-up windows | `data/criteria_context.json` | Grouped by criterion, then by country code (`AT`, `CZ`, `FR`, `DE`, `ES`). |
-| Requirement cards | `data/requirements.json` | `verifiable` is `yes`, `no` or `conditional`; `scope` is `binding`, `standard`, `subsidy_condition` or `optional_scored`. |
-| Timeline events | `data/timeline.json` | Dates are written as `YYYY-MM-DD`; `status` is `in_force`, `adopted_not_in_force` or `planned`. |
-| Deep-dive text | `data/sections.json` | One block per country and topic. |
-| Report tables | `data/tables.json` | Rows as printed in the report. |
-| Reference list and source links | `data/references.json` | Each reference has an id such as `ref-051`. |
-| Limitations on the About page | `data/discussion.json` | The other discussion sections are not shown on the site. |
+| Yes/No values (matrix, map colours) | `data/matrix.json` | Values: `"yes"`, `"no"`, `"regional"`, `"not_researched"`, or a short descriptive text. |
+| Text and sources in the Yes/No pop-up windows | `data/criteria_context.json` | Per criterion, then per country code (`AT`, `CZ`, `FR`, `DE`, `ES`). |
+| Requirement cards (Requirements tab) | `data/requirements.json` | `verifiable`: `yes` / `no` / `conditional`. `scope`: `binding`, `standard`, `subsidy_condition`, `optional_scored`. |
+| Timeline events | `data/timeline.json` | `date` as `YYYY-MM-DD`; `status`: `in_force`, `adopted_not_in_force`, `planned`. |
+| Deep-dive text per country | `data/sections.json` | One block per country and topic. |
+| Report tables ("Report table" view) | `data/tables.json` | Rows as printed in the report. |
+| Reference list and "open ↗" links | `data/references.json` | Each reference has an `id` such as `ref-051`. |
+| Limitations (About page) | `data/discussion.json` | Other discussion sections are not shown on the site. |
 
-### Avoiding errors
+### Rules that keep files valid
+- Keep every value inside straight double quotes and keep the commas between items. One missing
+  quote or comma breaks the file. To check a file, paste it into a JSON checker such as jsonlint.com.
+- New paragraph inside a text: write `\n\n`. Do not press Enter inside the quotes.
+- A quotation mark inside a text: use curly quotes (“ ”) or write `\"`.
+- Sources in the pop-up windows go in the `sources` list, not in brackets in the text:
+  `{"cite": "GAPDZV, 2022, §12", "ref": "ref-051"}`. `ref` must be an `id` from
+  `data/references.json` (that creates the link); use `null` if there is none.
+- To add a new source: first add it to `data/references.json` with a new `id`, text and `url`.
 
-The data files use a format called JSON, which is strict about punctuation. Every value sits between
-straight double quotes, and items are separated by commas. A single missing quote or comma is enough
-to stop the update. If you are unsure, paste the whole file into a checker such as jsonlint.com,
-which points to the line with the problem.
+### Regular maintenance
+- **Check the content periodically** (e.g. every quarter): new laws, subsidy calls that open or close,
+  targets that change. The search strings in the report's Recommendation section are a good starting point.
+- **Check for broken links**: government websites move pages. Fix a `url` in `data/references.json`.
+- **Open questions** are tracked in `DATA_REVIEW.md`; move items to "resolved" once settled.
+- **Do not rerun the build scripts in `scripts/`** (`build_criteria.py`, `build_text_data.py`,
+  `build_tables.py`) after editing data by hand: they regenerate the files from the original report
+  and criteria documents and would overwrite manual edits. Changes made on request so far are stored
+  inside `scripts/build_criteria.py` (`TEXT_OVERRIDE`, `REWRITE`, `EXTRA_SOURCES`), so they would
+  survive a rerun; hand edits to the JSON would not. The source documents are not in this repository.
+- The search index (`site/data/corpus.json`, `embeddings.bin`) is rebuilt automatically on every
+  commit; never edit those files by hand.
 
-A few other things to keep in mind:
+To preview locally before publishing, run `npm run build:index` and `npm run serve`.
 
-- To start a new paragraph inside a text, type `\n\n` rather than pressing Enter.
-- For a quotation mark inside a text, use curly quotes (“ ”) or type `\"`.
-- Sources for the pop-up windows go in the `sources` list, not in brackets in the text. An entry
-  looks like `{"cite": "GAPDZV, 2022, §12", "ref": "ref-051"}`. The `ref` must match an id in
-  `data/references.json`, which is what makes the link work. Use `null` if there is no matching
-  reference.
-- To cite a new source, first add it to `data/references.json` with a new id, its full reference
-  and its web address.
-
-## Keeping the tool up to date
-
-Policy in this field changes quickly, so the content should be checked regularly, for example once
-a quarter. Look for new laws, subsidy calls that have opened or closed, and targets that have been
-revised. The search strings in the report's recommendation chapter are a useful starting point.
-
-Government websites also move pages from time to time, so check now and then that the source links
-still work. A broken link can be fixed by changing the `url` in `data/references.json`.
-
-Open questions about the data are listed in `DATA_REVIEW.md`. Move an item to the resolved list
-once it has been settled.
-
-Don't run the scripts in `scripts/` (`build_criteria.py`, `build_text_data.py`,
-`build_tables.py`) after you have edited data by hand. They rebuild the files from the original
-report and criteria document, and anything changed directly in the data files would be lost. The
-corrections made so far are also stored in `scripts/build_criteria.py`, so they would survive a
-rerun, but later hand edits would not. The original documents are not stored in this repository.
-
-## Running the site on your own computer
-
-This is only needed to preview changes before publishing, or for technical work on the site.
-
+## First-time setup
 ```bash
 npm install --onnxruntime-node-install-cuda=skip
-./scripts/fetch_model.sh      # downloads the search model (about 35 MB) into site/vendor/models
-npm run build:index           # builds the search index
+./scripts/fetch_model.sh      # downloads the ~35 MB search model into site/vendor/models
+npm run build:index           # builds corpus.json and embeddings.bin
 npm run serve                 # preview at http://localhost:8080
 ```
-
-Without the model files the site still works, but search then matches keywords only.
+Without the model files the site still works with keyword search only.
 
 ## Publishing on GitHub Pages
+1. Create a repository on GitHub and upload this folder (the `site/` folder must be included).
+2. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push to `main`. The workflow in `.github/workflows/pages.yml` publishes `site/`.
 
-To publish the site from a new repository, upload this folder including `site/`. Then go to
-Settings, Pages, Build and deployment, and set the source to GitHub Actions. Every push to `main`
-then publishes the site through the workflow in `.github/workflows/pages.yml`.
-
-Before publishing, also read `DATA_REVIEW.md` for open data questions and the note on rights.
+See `DATA_REVIEW.md` for open data questions and the rights note before publishing.
