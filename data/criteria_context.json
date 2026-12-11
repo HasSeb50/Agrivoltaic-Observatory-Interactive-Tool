@@ -420,17 +420,9 @@
    ]
   },
   "DE": {
-   "text": "An APV installation of up to 25,000 m² (2.5 ha) that is functionally and spatially connected to a farm only needs a building permit.\n\nFor installations larger than 2.5 ha, the municipality must first amend the development plan (Bebauungsplan) before the installation can be permitted.",
-   "sources": [
-    {
-     "cite": "Baugesetzbuch [BauGB], 2023, §35",
-     "ref": "ref-004"
-    },
-    {
-     "cite": "Fraunhofer Institute for Solar Energy Systems ISE, et al., 2024",
-     "ref": "ref-024"
-    }
-   ]
+   "text": "There is no national-level limit on the proportion of land that may be covered with APV panels.",
+   "sources": [],
+   "none": true
   },
   "ES": {
    "text": "For RENOINN grants, ground cover must remain under 40% of the project area. This is increased to 80% for installations with transparent panels.",
@@ -604,11 +596,15 @@
    ]
   },
   "DE": {
-   "text": "The national government oversees establishing the EEG and the Baugesetzbuch (BauGB), and defining the eligibility of APV for agricultural direct payments, which is organized through the GAPDZV. The regional government determines if construction projects need a building permit and are responsible for enforcing the regulations relating to environment and spatial planning. The municipal government determine if certain land is allowed to be used for APV, which they do through development plans.",
+   "text": "The national government oversees establishing the EEG and the Baugesetzbuch (BauGB), and defining the eligibility of APV for agricultural direct payments, which is organized through the GAPDZV. The regional government determines if construction projects need a building permit and are responsible for enforcing the regulations relating to environment and spatial planning. The municipal government determine if certain land is allowed to be used for APV, which they do through development plans.\n\nThe permit route depends on the size of the installation. An APV installation of up to 2.5 ha (25,000 m²) that is functionally and spatially connected to a farm only needs a building permit. For larger installations, the municipality must first amend the development plan (Bebauungsplan).",
    "sources": [
     {
      "cite": "Administrative Authorization Process, n.d.",
      "ref": "ref-001"
+    },
+    {
+     "cite": "Baugesetzbuch [BauGB], 2023, §35",
+     "ref": "ref-004"
     }
    ]
   },

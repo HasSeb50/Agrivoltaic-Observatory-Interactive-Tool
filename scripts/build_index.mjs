@@ -19,6 +19,7 @@ const CN = Object.fromEntries(countries.map((c) => [c.code, c.name]));
 const AREA = matrix.areas;
 const CRIT = Object.fromEntries(matrix.rows.map((r) => [r.id, r.label]));
 CRIT.other = "Other requirement";
+CRIT.permit_route = "Permit route";
 
 // split long paragraphs on sentence boundaries into chunks of roughly <= maxWords
 function chunk(text, maxWords = 110) {

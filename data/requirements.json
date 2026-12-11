@@ -353,9 +353,9 @@
  {
   "id": "de-05",
   "country": "DE",
-  "area": "technical",
-  "criterion": "panel_coverage",
-  "text": "At most 25,000 square metres of land may be covered with PV systems.",
+  "area": "permitting",
+  "criterion": "permit_route",
+  "text": "Farm-linked installations up to 2.5 ha (25,000 m²) need only a building permit. Larger installations require the municipality to amend the development plan (Bebauungsplan) first.",
   "verifiable": "yes",
   "scope": "binding",
   "instrument": "BauGB § 35 Abs. 1 Nr. 9"
