@@ -107,7 +107,10 @@ function renderMap() {
     return `<text x="${c.c[0]}" y="${c.c[1] - (byTopic ? 5 : 0)}"><tspan x="${c.c[0]}">${c.code}</tspan>${sub}</text>`;
   }).join("");
   $("#mapTip").hidden = true;
-  $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${labels}</svg>`;
+  // The selected country's outline is drawn on top of all countries, so neighbours cannot cover half of it.
+  const selC = sel && mapData.countries.find((c) => c.code === sel);
+  const outline = selC ? `<path class="seloutline" d="${selC.d}"></path>` : "";
+  $("#map").innerHTML = `<svg viewBox="${mapData.viewBox}" role="group" aria-label="Map of Europe">${paths}${outline}${labels}</svg>`;
   const LEG = { yes: ["#6fbf8f", "Yes"], no: ["#e2c98b", "No"], regional: ["#b9a3de", "Regionally dependent"], text: ["#8fb3de", "Other / descriptive"], not_researched: ["#c9d0d3", "Not researched"] };
   const present = metric ? [...new Set(CODES.map((c) => { const v = metric.values[c]; return LEG[v] ? v : "text"; }))] : [];
   const ORDER = Object.keys(LEG); // fixed order: Yes, No, Regionally dependent, Other, Not researched

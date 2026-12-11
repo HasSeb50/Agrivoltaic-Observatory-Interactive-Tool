@@ -53,7 +53,8 @@ button,select,input{font:inherit;color:inherit}
 .map path{stroke:#fff;stroke-width:.7;fill:#e3e9eb;transition:fill .15s}
 .map path.apv{fill:#9fd0da;cursor:pointer;stroke:#fff;stroke-width:1}
 .map path.apv:hover,.map path.apv:focus{filter:brightness(.9);outline:none}
-.map path.apv.sel{fill:var(--teal);stroke:#0a3f4a;stroke-width:2.2}
+.map path.apv.sel{fill:var(--teal)}
+.map path.seloutline{fill:none;stroke:#0a3f4a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .map path.m-yes{fill:#6fbf8f}.map path.m-no{fill:#e2c98b}.map path.m-text{fill:#8fb3de}.map path.m-reg{fill:#b9a3de}.map path.m-na{fill:#c9d0d3}
 .map text{font-size:14px;font-weight:800;fill:#0a3f4a;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#ffffffd9;stroke-width:3.5px}
 .map text .sub{font-size:12px;font-weight:700}
