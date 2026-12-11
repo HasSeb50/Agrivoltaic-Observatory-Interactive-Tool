@@ -227,12 +227,8 @@
    ]
   },
   "CZ": {
-   "text": "An investment support was introduced specifically for agrivoltaics. It applied to agrivoltaic plants with a minimum capacity of 10 kWp and a maximum capacity of 1 MWp. The grants contributed up to 30% of the eligible project expenses and had a total budget of CZK 100 million. Applications closed on 30 November 2026. As of December 2026, no subsequent dedicated agrivoltaics funding call has been officially confirmed.",
+   "text": "Investment support was introduced specifically for APV through RES+ Call No. 6/2025. It applied to APV plants with a minimum capacity of 10 kWp and a maximum capacity of 1 MWp. The grants contributed up to 30% of the eligible project expenses and had a total budget of CZK 100 million.\n\nApplications closed on 30 November 2026. As of December 2026, no subsequent dedicated agrivoltaics funding call has been officially confirmed.",
    "sources": [
-    {
-     "cite": "RES+ Call No. 6/2025",
-     "ref": "ref-053"
-    },
     {
      "cite": "Výzva RES+ č. 6/2025 – Agrofotovoltaické elektrárny, 2025",
      "ref": "ref-053"
@@ -527,11 +523,15 @@
    "none": true
   },
   "CZ": {
-   "text": "Solar panels can only be placed on specific types of agricultural land with specific agricultural land-use categories, which are vineyards, hopyards, tree nurseries, container-grown crops, or truffle areas.",
+   "text": "Solar panels can only be placed on specific types of agricultural land with specific agricultural land-use categories, which are vineyards, hopyards, tree nurseries, container-grown crops, or truffle areas.\n\nAn amendment effective 1 December 2026 also allows APV installations on standard arable land if the land has recently been used to grow certain high-labour crops. In the three subsidy periods preceding the start of the APV project, at least 90% of the land area intended for the installation must have received agricultural subsidies for growing crops classified as very high labour intensity or crop species with high labour intensity. This requirement must be maintained throughout the lifetime of the APV installation.",
    "sources": [
     {
      "cite": "Vyhláška č. 425/2024 Sb. Vyhláška o agrovoltaické výrobně elektřiny, 2024, § 2",
      "ref": "ref-052"
+    },
+    {
+     "cite": "Vyhláška o agrovoltaické výrobně elektřiny, 2026",
+     "ref": "ref-058"
     }
    ]
   },

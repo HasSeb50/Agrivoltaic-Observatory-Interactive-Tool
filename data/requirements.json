@@ -125,10 +125,10 @@
   "country": "CZ",
   "area": "agronomic",
   "criterion": "approved_crops",
-  "text": "APV is only allowed in specified agricultural land-use categories: vineyards, hopyards, tree nurseries, container-grown crops or truffle areas.",
+  "text": "APV is only allowed in specified agricultural land-use categories: vineyards, hopyards, tree nurseries, container-grown crops or truffle areas. Since 1 December 2026, standard arable land also qualifies if, in the three subsidy periods before the project starts, at least 90% of the area received subsidies for crops of (very) high labour intensity; this must be maintained for the lifetime of the installation.",
   "verifiable": "no",
   "scope": "binding",
-  "instrument": "Decree No. 425/2024 Coll."
+  "instrument": "Decree No. 425/2024 Coll.; amendment to Decree No. 425/2024 Coll. (2026)"
  },
  {
   "id": "cz-06",

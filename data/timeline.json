@@ -190,7 +190,7 @@
   "category": "Dedicated grant",
   "status": "in_force",
   "actor": "State Environmental Fund (SFŽP)",
-  "text": "First grant call for agrivoltaics (Modernisation Fund): 10 kWp to 1 MWp, up to 30% of eligible costs; CZK 300 million, later cut to CZK 100 million.",
+  "text": "First grant call for agrivoltaics (Modernisation Fund): 10 kWp to 1 MWp, up to 30% of eligible costs; CZK 300 million, later cut to CZK 100 million. Applications closed on 30 November 2026; no follow-up call had been confirmed as of December 2026.",
   "ref": "ref-053",
   "title_en": "RES+ Call No. 6/2025: agrivoltaic power plants (grant call)"
  },
@@ -209,6 +209,21 @@
   "text": "Joint guideline of the Environment, Agriculture and Regional Development ministries on how authorities approve agrivoltaic plants, and how MZe and SZIF inspect them.",
   "ref": "ref-049",
   "title_en": "Joint methodological guideline of the environment, agriculture and regional development ministries"
+ },
+ {
+  "id": "cz-t8",
+  "country": "CZ",
+  "date": "2026-12-01",
+  "date_label": "1 December 2026",
+  "title": "Vyhláška o agrovoltaické výrobně elektřiny (amendment)",
+  "citation": "Amendment to Decree No. 425/2024 Coll.",
+  "phase": "Rule updates",
+  "category": "Arable land opened",
+  "status": "in_force",
+  "actor": "Czech State",
+  "text": "APV allowed on standard arable land if at least 90% of the area received subsidies for (very) high labour-intensity crops in the three preceding subsidy periods; to be maintained for the installation's lifetime.",
+  "ref": "ref-058",
+  "title_en": "Decree on agrovoltaic electricity production plants: amendment"
  },
  {
   "id": "fr-t1",

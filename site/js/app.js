@@ -233,7 +233,7 @@ function requirements(code) {
   return h;
 }
 // Instrument text -> entry in the report's reference list (only where a matching reference exists).
-const INSTR_REF = [[/Investitionszuschüsse/, "ref-021"], [/425\/2024/, "ref-052"], [/334\/1992/, "ref-055"], [/283\/2021/, "ref-044"], [/458\/2000/, "ref-031"], [/2023-175|APER/, "ref-033"], [/DGPE instruction/, "ref-017"], [/5 juillet 2024/, "ref-003"], [/2026-674/, "ref-015"], [/DIN SPEC 91434/, "ref-018"], [/GAPDZV/, "ref-051"], [/BauGB/, "ref-004"], [/TED\/765\/2024/, "ref-040"]];
+const INSTR_REF = [[/amendment to Decree No\. 425\/2024/, "ref-058"], [/Investitionszuschüsse/, "ref-021"], [/425\/2024/, "ref-052"], [/334\/1992/, "ref-055"], [/283\/2021/, "ref-044"], [/458\/2000/, "ref-031"], [/2023-175|APER/, "ref-033"], [/DGPE instruction/, "ref-017"], [/5 juillet 2024/, "ref-003"], [/2026-674/, "ref-015"], [/DIN SPEC 91434/, "ref-018"], [/GAPDZV/, "ref-051"], [/BauGB/, "ref-004"], [/TED\/765\/2024/, "ref-040"]];
 const instrument = (s) => s.split(";").map((part) => {
   const m = INSTR_REF.find(([re]) => re.test(part)), u = m && REFS[m[1]]?.url;
   return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Open the source listed in the report’s references (new tab)">${esc(part.trim())} ↗</a>` : esc(part.trim());
