@@ -19,7 +19,7 @@ CODES = ["AT", "CZ", "FR", "DE", "ES"]
 # document row label -> matrix row id, where the wording differs
 ALIAS = {"national subsidy eligibility": "national_agri_subsidy", "land lost to infrastructure": "land_loss_infrastructure"}
 # citations whose wording does not match the reference list automatically
-CITE_REF = [(r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-055"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
+CITE_REF = [(r"DIN Media Standards|DIN SPEC 91434", "ref-018"), (r"Loi n° 2023-175", "ref-033"), (r"334/1992.*fondu, 2024", "ref-055"), (r"334/1992", "ref-056"), (r"283/2021", "ref-044"), (r"TED/765/2024", "ref-040"), (r"RES\+", "ref-053"), (r"916/2025", "ref-046")]
 
 
 # Full sentence shown instead of a bare "No." in the document (per criterion)
@@ -37,6 +37,9 @@ REWRITE = {
     ("responsible_entity", "DE"): "The national government oversees establishing the EEG and the Baugesetzbuch (BauGB), and defining the eligibility of APV for agricultural direct payments, which is organized through the GAPDZV. The regional government determines if construction projects need a building permit and are responsible for enforcing the regulations relating to environment and spatial planning (Administrative Authorization Process, n.d.). The municipal government determine if certain land is allowed to be used for APV, which they do through development plans.\n\nThe permit route depends on the size of the installation. An APV installation of up to 2.5 ha (25,000 m²) that is functionally and spatially connected to a farm only needs a building permit (Baugesetzbuch [BauGB], 2023, §35). For larger installations, the municipality must first amend the development plan (Bebauungsplan).",
     ("agro_land_area", "DE"): "For category I systems (elevated, with farming under the panels), at most 10% of the land may be lost to agricultural use. For category II systems (ground-level, with farming between the rows), the limit is 15% (DIN Media Standards Solutions, n.d.).\n\nThe GAPDZV applies the 15% limit for CAP purposes: the remaining 85% of the area is eligible for CAP direct payments (GAP-Direktzahlungen-Verordnung [GAPDZV], 2022, §12).",
 }
+
+# Source labels shown in the windows, replaced where the reference itself was changed on request.
+CITE_LABEL = {"DIN Media Standards Solutions, n.d.": "DIN SPEC 91434:2021-05 (copy hosted by LAVES Niedersachsen)"}
 
 EXTRA_SOURCES = {
     ("cap_eligibility", "DE"): [("GAP-Direktzahlungen-Verordnung (GAPDZV), 2022", "ref-051")],
@@ -136,7 +139,7 @@ for row in t.rows:
             for part in re.split(r";\s*", g):
                 part = part.strip()
                 if part and part not in seen:
-                    seen.add(part); srcs.append({"cite": part, "ref": ref_for(part)})
+                    seen.add(part); srcs.append({"cite": CITE_LABEL.get(part, part), "ref": ref_for(part)})
         if re.fullmatch(r"No\.?", text.strip()):
             if rid not in NO_TEXT: raise SystemExit(f"Add a sentence for {rid} to NO_TEXT")
             out[rid][code] = {"text": NO_TEXT[rid], "sources": srcs, "none": True}  # "none": no rule exists, so no source is expected
