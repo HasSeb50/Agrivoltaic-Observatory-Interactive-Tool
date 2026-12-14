@@ -9,6 +9,16 @@ import json, re
 from html.parser import HTMLParser
 from pathlib import Path
 
+# Country assessments replaced on request: country code -> paragraphs
+COUNTRY_TEXT = {
+    "CZ": [
+        "Czechia’s regulatory framework provides a clear legal definition for APV systems. It outlines the technical requirements for installing PV modules and the agricultural specifications for APVs, clarifying what is required of developers.",
+        "Nevertheless, one of Czechia’s main barriers was that the crops APV installations were allowed to grow were very limited. Under Decree No. 425/2024 Coll., agrivoltaic installations were initially only permitted on specific agricultural land-use categories, including vineyards, hopyards, tree nurseries, container-grown crops and truffle areas. This excluded arable crops and grasslands, potentially preventing the installation of APVs on land where it would have made economic or agronomic sense. However, an amendment from December 2025 now allows APVs on arable land under certain conditions. Eligibility is restricted to crops classified as very high labor intensity or vegetable species with high labor intensity. Although this amendment does reduce the barrier, the range of available crops for APVs remains relatively narrow in Czechia.",
+        "Another challenge is the complexity of administrative work associated with APV projects. A developer needs to obtain consent from the ZPF protection authority and needs to comply with six requirements, in addition to submitting a reclamation plan. Depending on the capacity and location of the APV plant, you also need additional building permits, electricity generation licenses, environmental approvals, and grid connection approvals. These procedures all involve different authorities and regulatory frameworks, increasing the administrative burden and potentially extending project development timelines.",
+        "The final barrier concerns financial support. Czechia did offer investment support specifically for APVs through the RES+ Call No. 6/2025, which offered grants of up to 30% of the eligible project expenditure. However, the registration period has recently closed, and no replacement program has been announced. Thus, APV projects currently lack any dedicated national investment support beyond the financial support provided by CAP, leaving APVs with no additional subsidies besides CAP, potentially limiting the economic attractiveness and wider implementation of APVs."
+    ],
+}
+
 DROP = [r"We therefore recommend that the European Union sets baseline definitions"]
 
 
@@ -43,6 +53,7 @@ def items(lines):
 
 
 def fix(disc):
+    disc["countries"].update(COUNTRY_TEXT)
     for sec in disc["cross"]:
         paras, tables = [], []
         for p in sec["paragraphs"]:
