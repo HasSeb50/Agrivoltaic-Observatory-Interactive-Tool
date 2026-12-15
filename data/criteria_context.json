@@ -198,8 +198,9 @@
    "none": true
   },
   "FR": {
-   "text": "Not researched.",
-   "sources": []
+   "text": "There is no national-level agricultural subsidy for which APV systems are eligible.",
+   "sources": [],
+   "none": true
   },
   "DE": {
    "text": "National agricultural financial support is paid for the first 20 years after an APV system is commissioned.\n\nThe report does not name the law that provides this support; this entry rests on the Fraunhofer ISE agrivoltaics guide.",
